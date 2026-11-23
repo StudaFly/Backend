@@ -1,13 +1,11 @@
-import base64
 import hashlib
 import hmac
 import secrets
 
 import pyotp
-from cryptography.fernet import Fernet
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.app.core.config import settings
+from src.app.core.crypto import decrypt_secret, encrypt_secret
 from src.app.core.exceptions import ConflictError, StudaFlyException
 from src.app.models.user import User
 from src.app.services import audit_service, cache_service
@@ -19,24 +17,6 @@ MAX_ATTEMPTS = 5
 ATTEMPT_WINDOW_SECONDS = 300
 _USED_CODE_TTL_SECONDS = 90
 _BACKUP_CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
-
-
-def _fernet() -> Fernet:
-    key = settings.MFA_ENCRYPTION_KEY
-    if not key:
-        if settings.APP_ENV == "production":
-            raise RuntimeError("MFA_ENCRYPTION_KEY must be set in production")
-        digest = hashlib.sha256(settings.SECRET_KEY.encode()).digest()
-        key = base64.urlsafe_b64encode(digest).decode()
-    return Fernet(key)
-
-
-def encrypt_secret(secret: str) -> str:
-    return _fernet().encrypt(secret.encode()).decode()
-
-
-def decrypt_secret(encrypted: str) -> str:
-    return _fernet().decrypt(encrypted.encode()).decode()
 
 
 def _normalize(code: str) -> str:

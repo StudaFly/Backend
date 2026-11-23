@@ -55,6 +55,14 @@ class User(Base):
     google_id: Mapped[str | None] = mapped_column(
         String(255), unique=True, nullable=True, index=True
     )
+    # Apple account identifier ("sub" claim): the email may be a private relay address.
+    apple_id: Mapped[str | None] = mapped_column(
+        String(255), unique=True, nullable=True, index=True
+    )
+    # Apple refresh token (encrypted) and the client ID it was issued to (bundle ID or
+    # Services ID): needed to revoke the token when the account is deleted.
+    apple_refresh_token: Mapped[str | None] = mapped_column(Text, nullable=True)
+    apple_token_client_id: Mapped[str | None] = mapped_column(String(255), nullable=True)
     avatar_emoji: Mapped[str | None] = mapped_column(String(10), nullable=True)
     phone: Mapped[str | None] = mapped_column(String(20), nullable=True)
     enable_notifications: Mapped[bool] = mapped_column(

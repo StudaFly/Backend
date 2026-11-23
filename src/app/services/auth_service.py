@@ -8,6 +8,7 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from src.app.core.crypto import decrypt_secret, encrypt_secret
 from src.app.core.exceptions import (
     ConflictError,
     NotFoundError,
@@ -24,8 +25,19 @@ from src.app.core.security import (
 )
 from src.app.models.enums import AccountType, UserStatus
 from src.app.models.user import User
-from src.app.schemas.user import AuthResponse, GoogleAuthRequest, UserCreate, UserLogin
-from src.app.services import cache_service, google_oauth_service, user_service
+from src.app.schemas.user import (
+    AppleAuthRequest,
+    AuthResponse,
+    GoogleAuthRequest,
+    UserCreate,
+    UserLogin,
+)
+from src.app.services import (
+    apple_oauth_service,
+    cache_service,
+    google_oauth_service,
+    user_service,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -264,4 +276,82 @@ async def _find_or_create_google_user(
     return user, True
 
 
-# TODO: Microsoft / Apple sign-in, same shape as google_login.
+async def apple_login(db: AsyncSession, payload: AppleAuthRequest) -> AuthResponse:
+    identity = await apple_oauth_service.verify_id_token(payload.id_token, payload.nonce)
+    # The code is single-use: exchanging it also proves it came with this identity token.
+    refresh_token = await apple_oauth_service.exchange_code(
+        payload.authorization_code, identity.client_id
+    )
+    name = " ".join(part.strip() for part in (payload.first_name, payload.last_name) if part)
+
+    try:
+        user, is_new_user = await _find_or_create_apple_user(db, identity, name)
+    except IntegrityError:
+        # Two simultaneous first sign-ins: the other request created the account.
+        await db.rollback()
+        user, is_new_user = await _find_or_create_apple_user(db, identity, name)
+
+    # Kept only to revoke the Apple authorization when the account is deleted.
+    user.apple_refresh_token = encrypt_secret(refresh_token)
+    user.apple_token_client_id = identity.client_id
+    user.last_login_at = datetime.now(UTC)
+    await db.commit()
+    await db.refresh(user)
+    return await issue_tokens(db, user, is_new_user=is_new_user)
+
+
+async def _find_or_create_apple_user(
+    db: AsyncSession, identity: apple_oauth_service.AppleIdentity, name: str
+) -> tuple[User, bool]:
+    user = await db.scalar(select(User).where(User.apple_id == identity.sub))
+    if user:
+        _ensure_can_sign_in(user)
+        return user, False
+
+    if not identity.email:
+        raise UnauthorizedError("Apple did not share the email address of this account")
+
+    # Same email as an existing account: Apple verified the address, so the Apple
+    # account is linked to it (a private relay address never matches an existing one).
+    if identity.email_verified:
+        user = await db.scalar(select(User).where(func.lower(User.email) == identity.email.lower()))
+        if user:
+            _ensure_can_sign_in(user)
+            user.apple_id = identity.sub
+            user.email_verified = True
+            user.oauth_provider = user.oauth_provider or "apple"
+            await db.commit()
+            await db.refresh(user)
+            return user, False
+
+    user = User(
+        email=identity.email,
+        name=name or identity.email.split("@")[0],
+        password_hash=None,
+        account_type=AccountType.STUDENT,
+        email_verified=identity.email_verified,
+        oauth_provider="apple",
+        apple_id=identity.sub,
+    )
+    db.add(user)
+    await db.commit()
+    await db.refresh(user)
+    return user, True
+
+
+async def revoke_apple_authorization(user: User) -> None:
+    """Best effort: revoke the stored Apple token (account deletion). Never raises."""
+    if not (user.apple_refresh_token and user.apple_token_client_id):
+        return
+    try:
+        await apple_oauth_service.revoke_token(
+            decrypt_secret(user.apple_refresh_token), user.apple_token_client_id
+        )
+    except Exception:  # deleting the account must not depend on Apple
+        logger.warning("Apple token of user %s could not be revoked", user.id, exc_info=True)
+        return
+    user.apple_refresh_token = None
+    user.apple_token_client_id = None
+
+
+# TODO: Microsoft sign-in, same shape as google_login.

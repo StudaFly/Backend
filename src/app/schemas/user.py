@@ -87,6 +87,18 @@ class GoogleAuthRequest(StudaFlyBaseModel):
         return self
 
 
+class AppleAuthRequest(StudaFlyBaseModel):
+    """What Sign in with Apple returns to the client (iOS native sheet or web popup)."""
+
+    id_token: str = Field(min_length=1)
+    authorization_code: str = Field(min_length=1)
+    # Raw nonce: Apple received its SHA-256 and put it in the identity token.
+    nonce: str = Field(min_length=16, max_length=128)
+    # Apple shares the name with the client on the very first authorization only.
+    first_name: str | None = Field(default=None, max_length=100)
+    last_name: str | None = Field(default=None, max_length=100)
+
+
 class RefreshRequest(StudaFlyBaseModel):
     refresh_token: str
 

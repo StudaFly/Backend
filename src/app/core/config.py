@@ -31,10 +31,15 @@ class Settings(BaseSettings):
     GOOGLE_CLIENT_SECRET: str = ""
     MICROSOFT_CLIENT_ID: str = ""
     MICROSOFT_CLIENT_SECRET: str = ""
-    APPLE_CLIENT_ID: str = ""
+    # Sign in with Apple. Native iOS tokens are issued for the app bundle ID, web ones for
+    # the Services ID. The "Sign in with Apple" key (.p8) signs the client secret used to
+    # exchange authorization codes and revoke tokens (account deletion).
+    APPLE_CLIENT_ID: str = ""  # App bundle ID, e.g. com.studafly.mobile
+    APPLE_WEB_CLIENT_ID: str = ""  # Services ID, e.g. com.studafly.web
+    APPLE_WEB_REDIRECT_URI: str = ""  # Return URL registered on the Services ID
     APPLE_TEAM_ID: str = ""
     APPLE_KEY_ID: str = ""
-    APPLE_PRIVATE_KEY: str = ""
+    APPLE_PRIVATE_KEY: str = ""  # Content of the .p8 file ("\n" escapes accepted)
 
     STRIPE_SECRET_KEY: str = ""
     STRIPE_WEBHOOK_SECRET: str = ""
