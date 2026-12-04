@@ -1,15 +1,15 @@
 """
 Unit tests for task_generation_service.py (parcours generation).
-Templates are the real JSON file; the AI and the DB session are mocked.
+Templates are the real JSON file; the DB session is mocked.
 """
 
-import json
 import uuid
 from datetime import date
 from types import SimpleNamespace
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
+from src.app.core.locale import SUPPORTED_LOCALES
 from src.app.services import task_generation_service as svc
 
 MOBILITY_ID = uuid.UUID("00000000-0000-0000-0000-000000000001")
@@ -21,8 +21,12 @@ def _titles(tasks):
     return {t.title for t in tasks}
 
 
-def _build(mobility_type="erasmus", country="Espagne", departure=DEPARTURE, today=TODAY):
-    return svc.build_template_tasks(MOBILITY_ID, mobility_type, departure, country, today=today)
+def _build(
+    mobility_type="erasmus", country="Espagne", departure=DEPARTURE, today=TODAY, locale="fr"
+):
+    return svc.build_template_tasks(
+        MOBILITY_ID, mobility_type, departure, country, today=today, locale=locale
+    )
 
 
 def _mobility(mobility_type="erasmus"):
@@ -36,8 +40,11 @@ def _destination(country="Espagne"):
 def test_template_file_is_consistent():
     data = svc.load_templates()
     valid_types = {"erasmus", "stage", "semestre", "double_diplome"}
+    assert len(data["tasks"]) == 30
     for task in data["tasks"]:
-        assert task["title"].strip()
+        for field in ("title", "description"):
+            assert set(task[field]) == set(SUPPORTED_LOCALES)
+            assert all(text.strip() for text in task[field].values())
         assert task["category"] in svc.VALID_CATEGORIES
         assert task["priority"] in (1, 2, 3)
         assert isinstance(task["days_before_departure"], int)
@@ -95,64 +102,28 @@ def test_compute_deadline_past_departure_is_not_clamped():
     assert svc.compute_deadline(date(2026, 1, 1), 30, TODAY) == date(2025, 12, 2)
 
 
-AI_JSON = json.dumps(
-    {
-        "tasks": [
-            {
-                "title": "Get passport",
-                "category": "admin",
-                "priority": 5,
-                "deadline_weeks_before": 2,
-            },
-            {"title": "Weird category", "category": "unknown", "priority": 1},
-            {"title": "  ", "category": "admin"},
-        ]
-    }
-)
+@pytest.mark.parametrize("locale", SUPPORTED_LOCALES)
+def test_templates_are_available_in_every_locale(locale):
+    french = _build(locale="fr")
+    translated = _build(locale=locale)
+    assert len(translated) == len(french)
+    assert [t.category for t in translated] == [t.category for t in french]
+    assert [t.deadline for t in translated] == [t.deadline for t in french]
+    assert all(t.title and t.description for t in translated)
 
 
-@pytest.mark.asyncio
-async def test_build_tasks_uses_templates_when_ai_disabled():
-    with (
-        patch.object(svc.settings, "AI_TASK_GENERATION_ENABLED", False),
-        patch.object(svc.ai_service, "generate_checklist", new_callable=AsyncMock) as mock_ai,
-    ):
-        tasks = await svc.build_tasks(_mobility(), _destination())
-    mock_ai.assert_not_called()
+def test_default_locale_is_french():
+    tasks = svc.build_template_tasks(MOBILITY_ID, "erasmus", DEPARTURE, "Espagne", today=TODAY)
     assert "Trouver un logement" in _titles(tasks)
 
 
-@pytest.mark.asyncio
-async def test_build_tasks_uses_ai_when_enabled():
-    with (
-        patch.object(svc.settings, "AI_TASK_GENERATION_ENABLED", True),
-        patch.object(
-            svc.ai_service, "generate_checklist", new_callable=AsyncMock, return_value=AI_JSON
-        ),
-    ):
-        tasks = await svc.build_tasks(_mobility(), _destination())
-    assert [t.title for t in tasks] == ["Get passport", "Weird category"]
-    assert tasks[0].priority == 3
-    assert tasks[0].deadline == date(2027, 5, 18)
-    assert tasks[1].category == "practical"
-    assert tasks[1].deadline is None
+def test_english_templates():
+    assert "Find accommodation" in _titles(_build(locale="en-GB"))
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize(
-    "ai_mock",
-    [
-        AsyncMock(side_effect=RuntimeError("credit balance is too low")),
-        AsyncMock(return_value="not json at all"),
-        AsyncMock(return_value='{"tasks": []}'),
-    ],
-)
-async def test_build_tasks_falls_back_to_templates(ai_mock):
-    with (
-        patch.object(svc.settings, "AI_TASK_GENERATION_ENABLED", True),
-        patch.object(svc.ai_service, "generate_checklist", ai_mock),
-    ):
-        tasks = await svc.build_tasks(_mobility(), _destination())
+async def test_build_tasks_uses_the_french_templates():
+    tasks = await svc.build_tasks(_mobility(), _destination())
     assert "Trouver un logement" in _titles(tasks)
 
 
@@ -178,8 +149,7 @@ async def test_ensure_tasks_generates_parcours_when_empty():
     mobility = _mobility()
     mobility.destination = _destination()
 
-    with patch.object(svc.settings, "AI_TASK_GENERATION_ENABLED", False):
-        await svc.ensure_tasks(mock_db, mobility)
+    await svc.ensure_tasks(mock_db, mobility)
 
     added = mock_db.add_all.call_args.args[0]
     assert len(added) >= 15

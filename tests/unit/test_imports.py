@@ -48,22 +48,22 @@ def test_import_services():
 
 def test_import_ai():
     for mod in [
-        "src.app.services.ai.ai_service",
-        "src.app.services.ai.cache",
-        "src.app.services.ai.client",
-        "src.app.services.ai.prompts.base",
-        "src.app.services.ai.prompts.budget",
+        "src.app.services.ai.benchmark",
+        "src.app.services.ai.errors",
         "src.app.services.ai.prompts.checklist",
-        "src.app.services.ai.prompts.day_zero",
-        "src.app.services.ai.prompts.guide",
-        "src.app.services.ai.prompts.timeline",
+        "src.app.services.ai.prompts.common",
+        "src.app.services.ai.providers",
+        "src.app.services.ai.quota",
+        "src.app.services.ai.router",
+        "src.app.services.ai.safety",
+        "src.app.services.ai.schemas",
+        "src.app.services.ai.types",
     ]:
         importlib.import_module(mod)
 
 
 def test_import_workers():
     for mod in [
-        "src.app.workers.ai_prefetch_worker",
         "src.app.workers.notification_worker",
     ]:
         importlib.import_module(mod)

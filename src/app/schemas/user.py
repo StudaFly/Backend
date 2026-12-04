@@ -4,6 +4,7 @@ from typing import Literal
 
 from pydantic import EmailStr, Field, field_validator, model_validator
 
+from src.app.core.locale import Locale
 from src.app.models.enums import AccountType, OrgRole
 from src.app.schemas.common import StudaFlyBaseModel
 from src.app.schemas.organization import OrganizationSummary
@@ -52,6 +53,7 @@ class UserRead(StudaFlyBaseModel):
     avatar_emoji: str | None
     phone: str | None
     enable_notifications: bool
+    locale: Locale | None = None
     created_at: datetime
 
 
@@ -63,6 +65,7 @@ class UserUpdate(StudaFlyBaseModel):
     enable_notifications: bool | None = None
     avatar_emoji: str | None = None
     profile_picture_uri: str | None = None
+    locale: Locale | None = None
 
 
 class AuthResponse(StudaFlyBaseModel):
