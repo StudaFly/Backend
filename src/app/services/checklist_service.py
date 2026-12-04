@@ -5,6 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from src.app.core.exceptions import NotFoundError
+from src.app.core.locale import DEFAULT_LOCALE
 from src.app.models.mobility import Mobility
 from src.app.models.task import Task
 from src.app.schemas.task import TaskCreate, TaskRead, TaskUpdate
@@ -36,9 +37,11 @@ async def _get_task_for_user(db: AsyncSession, user_id: UUID, task_id: UUID) -> 
     return task
 
 
-async def list_tasks(db: AsyncSession, user_id: UUID, mobility_id: UUID) -> list[TaskRead]:
+async def list_tasks(
+    db: AsyncSession, user_id: UUID, mobility_id: UUID, locale: str = DEFAULT_LOCALE
+) -> list[TaskRead]:
     mobility = await _get_mobility_for_user(db, user_id, mobility_id)
-    await task_generation_service.ensure_tasks(db, mobility)
+    await task_generation_service.ensure_tasks(db, mobility, locale=locale)
 
     result = await db.execute(
         select(Task)

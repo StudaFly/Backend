@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from src.app.core.exceptions import NotFoundError
+from src.app.core.locale import DEFAULT_LOCALE
 from src.app.core.reference import TASK_CATEGORIES
 from src.app.models.mobility import Mobility
 from src.app.models.task import Task
@@ -17,7 +18,11 @@ NEXT_TASKS_COUNT = 3
 
 
 async def get_progress(
-    db: AsyncSession, user_id: UUID, mobility_id: UUID, today: date | None = None
+    db: AsyncSession,
+    user_id: UUID,
+    mobility_id: UUID,
+    today: date | None = None,
+    locale: str = DEFAULT_LOCALE,
 ) -> MobilityProgress:
     today = today or date.today()
     result = await db.execute(
@@ -29,7 +34,7 @@ async def get_progress(
     if not mobility:
         raise NotFoundError("Mobility not found")
 
-    await task_generation_service.ensure_tasks(db, mobility)
+    await task_generation_service.ensure_tasks(db, mobility, locale=locale)
     tasks_result = await db.execute(
         select(Task)
         .where(Task.mobility_id == mobility_id)

@@ -1,9 +1,11 @@
+import uuid
 from uuid import UUID
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.app.core.exceptions import NotFoundError
+from src.app.core.locale import DEFAULT_LOCALE
 from src.app.models.destination import Destination
 from src.app.models.mobility import Mobility
 from src.app.schemas.mobility import MobilityCreate, MobilityRead, MobilityUpdate
@@ -18,12 +20,15 @@ async def list_by_user(db: AsyncSession, user_id: UUID) -> list[MobilityRead]:
     return [MobilityRead.model_validate(m) for m in mobilities]
 
 
-async def create(db: AsyncSession, user_id: UUID, payload: MobilityCreate) -> MobilityRead:
+async def create(
+    db: AsyncSession, user_id: UUID, payload: MobilityCreate, locale: str = DEFAULT_LOCALE
+) -> MobilityRead:
     destination = await db.get(Destination, payload.destination_id)
     if not destination:
         raise NotFoundError("Destination not found")
 
     mobility = Mobility(
+        id=uuid.uuid4(),
         user_id=user_id,
         destination_id=payload.destination_id,
         type=payload.type,
@@ -32,9 +37,12 @@ async def create(db: AsyncSession, user_id: UUID, payload: MobilityCreate) -> Mo
         school=payload.school,
         status="preparing",
     )
+    tasks = await task_generation_service.build_tasks(
+        db, mobility, destination, locale=locale, user_id=user_id
+    )
     db.add(mobility)
     await db.flush()
-    db.add_all(await task_generation_service.build_tasks(mobility, destination))
+    db.add_all(tasks)
     await db.commit()
     await db.refresh(mobility)
     return MobilityRead.model_validate(mobility)

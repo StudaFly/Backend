@@ -5,13 +5,16 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from src.app.core.exceptions import NotFoundError
+from src.app.core.locale import DEFAULT_LOCALE
 from src.app.models.mobility import Mobility
 from src.app.models.task import Task
 from src.app.schemas.task import TaskRead
 from src.app.services import task_generation_service
 
 
-async def get_timeline(db: AsyncSession, user_id: UUID, mobility_id: UUID) -> list[TaskRead]:
+async def get_timeline(
+    db: AsyncSession, user_id: UUID, mobility_id: UUID, locale: str = DEFAULT_LOCALE
+) -> list[TaskRead]:
     result = await db.execute(
         select(Mobility)
         .options(selectinload(Mobility.destination))
@@ -22,7 +25,7 @@ async def get_timeline(db: AsyncSession, user_id: UUID, mobility_id: UUID) -> li
     if not mobility:
         raise NotFoundError("Mobility not found")
 
-    await task_generation_service.ensure_tasks(db, mobility)
+    await task_generation_service.ensure_tasks(db, mobility, locale=locale)
 
     tasks_result = await db.execute(
         select(Task)

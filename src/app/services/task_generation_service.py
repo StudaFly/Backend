@@ -1,16 +1,23 @@
 import json
+import logging
 from datetime import date, timedelta
 from functools import lru_cache
 from pathlib import Path
 from uuid import UUID
 
+from pydantic import ValidationError
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from src.app.core.config import settings
 from src.app.core.locale import DEFAULT_LOCALE
 from src.app.models.destination import Destination
 from src.app.models.mobility import Mobility
 from src.app.models.task import Task
+from src.app.services import ai_content_service
+from src.app.services.ai.schemas import ChecklistPayload
+
+logger = logging.getLogger(__name__)
 
 TEMPLATES_PATH = Path(__file__).resolve().parents[1] / "data" / "task_templates.json"
 VALID_CATEGORIES = {"admin", "finance", "housing", "health", "practical"}
@@ -67,18 +74,70 @@ def build_template_tasks(
     ]
 
 
-async def build_tasks(mobility: Mobility, destination: Destination) -> list[Task]:
+def build_checklist_tasks(
+    mobility_id: UUID,
+    departure_date: date,
+    payload: ChecklistPayload,
+    today: date | None = None,
+) -> list[Task]:
+    today = today or date.today()
+    return [
+        Task(
+            mobility_id=mobility_id,
+            title=item.title,
+            description=item.description,
+            category=item.category,
+            deadline=compute_deadline(departure_date, item.days_before_departure, today),
+            is_completed=False,
+            priority=item.priority,
+        )
+        for item in payload.tasks
+    ]
+
+
+async def build_tasks(
+    db: AsyncSession,
+    mobility: Mobility,
+    destination: Destination,
+    *,
+    locale: str = DEFAULT_LOCALE,
+    user_id: UUID | None = None,
+) -> list[Task]:
+    content = await ai_content_service.get_or_generate(
+        db,
+        kind="checklist",
+        destination=destination,
+        locale=locale,
+        mobility_type=mobility.type,
+        budget_s=settings.AI_SYNC_BUDGET_S,
+        user_id=user_id,
+    )
+    if content is not None:
+        try:
+            payload = ChecklistPayload.model_validate(content.payload)
+        except ValidationError:
+            logger.warning(
+                "Stored checklist %s does not match the schema, using templates", content.id
+            )
+        else:
+            return build_checklist_tasks(mobility.id, mobility.departure_date, payload)
     return build_template_tasks(
         mobility_id=mobility.id,
         mobility_type=mobility.type,
         departure_date=mobility.departure_date,
         country=destination.country,
+        locale=locale,
     )
 
 
-async def ensure_tasks(db: AsyncSession, mobility: Mobility) -> None:
+async def ensure_tasks(
+    db: AsyncSession, mobility: Mobility, *, locale: str = DEFAULT_LOCALE
+) -> None:
     count = await db.scalar(select(func.count(Task.id)).where(Task.mobility_id == mobility.id))
     if count:
         return
-    db.add_all(await build_tasks(mobility, mobility.destination))
+    tasks = await build_tasks(
+        db, mobility, mobility.destination, locale=locale, user_id=mobility.user_id
+    )
+    db.add_all(tasks)
     await db.commit()
