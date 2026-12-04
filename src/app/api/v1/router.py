@@ -4,6 +4,7 @@ from src.app.api.v1 import (
     auth,
     budget,
     checklist,
+    departure_plan,
     destinations,
     documents,
     guide,
@@ -33,6 +34,7 @@ api_router.include_router(budget.router, prefix="/destinations", tags=["Budget"]
 api_router.include_router(guide.router, prefix="/destinations", tags=["Guide"])
 api_router.include_router(tips.destination_router, prefix="/destinations", tags=["Tips"])
 api_router.include_router(tips.mobility_router, prefix="/mobilities", tags=["Tips"])
+api_router.include_router(departure_plan.router, prefix="/mobilities", tags=["Departure plan"])
 api_router.include_router(documents.router, prefix="", tags=["Documents"])
 api_router.include_router(notifications.router, prefix="/notifications", tags=["Notifications"])
 api_router.include_router(platform_admin.router, prefix="/admin", tags=["Platform admin"])
