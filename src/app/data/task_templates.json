@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Parcours de base (mode dégradé, sans IA). days_before_departure > 0 : avant le départ ; < 0 : après l'arrivée. mobility_types absent = tous les types. zone absent = toutes les destinations. priority : 1 = haute, 2 = moyenne, 3 = basse.",
+  "description": "Parcours de base (mode dégradé, sans IA). days_before_departure > 0 : avant le départ ; < 0 : après l'arrivée. mobility_types absent = tous les types. zone absent = toutes les destinations. document_category : la tâche se fait en ajoutant un document de cette catégorie. priority : 1 = haute, 2 = moyenne, 3 = basse.",
   "zones": {
     "eu": [
       "Allemagne", "Autriche", "Belgique", "Bulgarie", "Chypre", "Croatie", "Danemark",
@@ -113,11 +113,37 @@
       "days_before_departure": 21
     },
     {
-      "title": "Numériser ses documents importants",
-      "description": "Passeport, visa, assurance, contrats : garder une copie accessible hors-ligne dans l'espace documents.",
-      "category": "practical",
+      "title": "Scanner son passeport ou sa carte d'identité",
+      "description": "L'ajouter dans l'espace documents depuis cette tâche pour l'avoir sur soi, même hors-ligne. Le document reste privé : l'établissement voit seulement que la tâche est faite.",
+      "category": "admin",
+      "priority": 1,
+      "days_before_departure": 60,
+      "document_category": "identity"
+    },
+    {
+      "title": "Scanner son visa ou son titre de séjour",
+      "description": "Dès qu'il est délivré, l'ajouter dans l'espace documents avec sa date d'expiration pour être prévenu avant qu'il expire. Le document reste privé : l'établissement voit seulement que la tâche est faite.",
+      "category": "admin",
+      "priority": 1,
+      "days_before_departure": 21,
+      "zone": "non_eu",
+      "document_category": "visa_admin"
+    },
+    {
+      "title": "Scanner son attestation d'assurance",
+      "description": "Assurance santé, rapatriement ou CEAM : l'ajouter dans l'espace documents pour la présenter en cas de besoin. Le document reste privé : l'établissement voit seulement que la tâche est faite.",
+      "category": "health",
       "priority": 2,
-      "days_before_departure": 14
+      "days_before_departure": 21,
+      "document_category": "insurance"
+    },
+    {
+      "title": "Scanner sa lettre d'admission ou sa convention",
+      "description": "Souvent demandée à la frontière et à l'arrivée : l'ajouter dans l'espace documents. Le document reste privé : l'établissement voit seulement que la tâche est faite.",
+      "category": "admin",
+      "priority": 2,
+      "days_before_departure": 30,
+      "document_category": "university"
     },
     {
       "title": "Choisir un forfait téléphone adapté",

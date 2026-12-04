@@ -7,6 +7,7 @@ from sqlalchemy.dialects.postgresql import UUID as PGUUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.app.db.base import Base
+from src.app.models.enums import DocumentCategory, pg_enum
 
 if TYPE_CHECKING:
     from src.app.models.mobility import Mobility
@@ -27,5 +28,10 @@ class Task(Base):
     deadline: Mapped[date | None] = mapped_column(Date, nullable=True)
     is_completed: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     priority: Mapped[int] = mapped_column(Integer, nullable=False)
+    # Set when the task is done by adding a document (e.g. "Scanner son passeport"): the apps
+    # offer to add it with this category. The school only sees whether the task is done.
+    document_category: Mapped[DocumentCategory | None] = mapped_column(
+        pg_enum(DocumentCategory, "document_category"), nullable=True
+    )
 
     mobility: Mapped["Mobility"] = relationship("Mobility", back_populates="tasks")

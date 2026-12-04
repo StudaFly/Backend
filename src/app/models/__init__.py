@@ -2,7 +2,12 @@ from src.app.models.advisor_perimeter import AdvisorPerimeter
 from src.app.models.audit_log import AuditLog
 from src.app.models.contract import Contract
 from src.app.models.destination import Destination
-from src.app.models.document import Document
+from src.app.models.document import (
+    Document,
+    DocumentAccessLog,
+    DocumentReminder,
+    UserDocumentKey,
+)
 from src.app.models.invitation import Invitation
 from src.app.models.mobility import Mobility
 from src.app.models.mobility_advisor_override import MobilityAdvisorOverride
@@ -22,6 +27,8 @@ __all__ = [
     "Contract",
     "Destination",
     "Document",
+    "DocumentAccessLog",
+    "DocumentReminder",
     "Invitation",
     "Mobility",
     "MobilityAdvisorOverride",
@@ -34,4 +41,5 @@ __all__ = [
     "StudentNote",
     "Task",
     "User",
+    "UserDocumentKey",
 ]

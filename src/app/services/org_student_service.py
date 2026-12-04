@@ -14,7 +14,6 @@ from src.app.authz.scopes import (
 from src.app.core.exceptions import NotFoundError
 from src.app.core.zones import COUNTRY_ZONES
 from src.app.models.destination import Destination
-from src.app.models.document import Document
 from src.app.models.enums import EnrollmentStatus, OrgRole
 from src.app.models.mobility import Mobility
 from src.app.models.organization_member import OrganizationMember
@@ -25,7 +24,6 @@ from src.app.models.user import User
 from src.app.schemas.org import (
     AdvisorRef,
     CategoryProgress,
-    DocumentStatus,
     FollowUp,
     NoteRead,
     StudentDetail,
@@ -232,7 +230,6 @@ async def get_student(
     ).get(user.id, [])
     mobility_ids = [m.id for m in mobilities]
     categories: dict[uuid.UUID, list[CategoryProgress]] = {}
-    documents: dict[uuid.UUID, list[DocumentStatus]] = {}
     if mobility_ids:
         rows = await db.execute(
             select(
@@ -249,15 +246,6 @@ async def get_student(
             categories.setdefault(mobility_id, []).append(
                 CategoryProgress(category=category, done=done or 0, total=total)
             )
-        rows = await db.execute(
-            select(Document.id, Document.mobility_id, Document.category, Document.uploaded_at)
-            .where(Document.mobility_id.in_(mobility_ids))
-            .order_by(Document.uploaded_at)
-        )
-        for document_id, mobility_id, category, uploaded_at in rows.all():
-            documents.setdefault(mobility_id, []).append(
-                DocumentStatus(id=document_id, category=category, uploaded_at=uploaded_at)
-            )
 
     return StudentDetail(
         id=user.id,
@@ -271,7 +259,6 @@ async def get_student(
             StudentMobilityDetail(
                 **m.model_dump(),
                 categories=categories.get(m.id, []),
-                documents=documents.get(m.id, []),
             )
             for m in mobilities
         ],

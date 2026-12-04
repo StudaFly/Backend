@@ -20,10 +20,6 @@ FAKE_ID = "00000000-0000-0000-0000-000000000001"
     "method,path",
     [
         ("post", f"{PREFIX}/auth/oauth/microsoft"),
-        ("get", f"{PREFIX}/mobilities/{FAKE_ID}/documents"),
-        ("post", f"{PREFIX}/mobilities/{FAKE_ID}/documents"),
-        ("get", f"{PREFIX}/documents/{FAKE_ID}"),
-        ("delete", f"{PREFIX}/documents/{FAKE_ID}"),
     ],
 )
 def test_unimplemented_endpoint_returns_501(method, path):
@@ -48,6 +44,13 @@ def test_unimplemented_endpoint_returns_501(method, path):
         ("get", f"{PREFIX}/mobilities/{FAKE_ID}/tasks"),
         ("patch", f"{PREFIX}/tasks/{FAKE_ID}"),
         ("delete", f"{PREFIX}/tasks/{FAKE_ID}"),
+        ("get", f"{PREFIX}/mobilities/{FAKE_ID}/documents"),
+        ("post", f"{PREFIX}/mobilities/{FAKE_ID}/documents"),
+        ("get", f"{PREFIX}/documents/usage"),
+        ("get", f"{PREFIX}/documents/{FAKE_ID}"),
+        ("get", f"{PREFIX}/documents/{FAKE_ID}/content"),
+        ("patch", f"{PREFIX}/documents/{FAKE_ID}"),
+        ("delete", f"{PREFIX}/documents/{FAKE_ID}"),
         ("get", f"{PREFIX}/notifications"),
         ("get", f"{PREFIX}/notifications/unread-count"),
         ("post", f"{PREFIX}/notifications/read-all"),

@@ -16,7 +16,7 @@ from sqlalchemy.pool import NullPool
 from src.app.core.config import settings
 from src.app.db.session import get_db
 from src.app.main import app
-from src.app.services import cache_service
+from src.app.services import cache_service, notification_service
 
 from tests.db.school import build_school
 
@@ -118,8 +118,9 @@ async def db() -> AsyncIterator[AsyncSession]:
         await truncate_all()
 
 
-@pytest.fixture
+@pytest.fixture(autouse=True)
 def fake_cache(monkeypatch) -> dict[str, str]:
+    """Redis is not available in the CI: every DB test uses this in-memory cache."""
     store: dict[str, str] = {}
 
     async def get(key: str) -> str | None:
@@ -170,3 +171,31 @@ async def api(db: AsyncSession, fake_cache) -> AsyncIterator[AsyncClient]:
 @pytest.fixture
 async def school(db):
     return await build_school(db)
+
+
+class FakeExpo(list):
+    """Messages sent to Expo; `errors` maps a token to the ticket error Expo answers for it."""
+
+    def __init__(self):
+        super().__init__()
+        self.errors: dict[str, str] = {}
+
+
+@pytest.fixture
+def expo(monkeypatch) -> FakeExpo:
+    """Fake Expo push API: records the messages and answers "ok" unless told otherwise."""
+    sent = FakeExpo()
+    errors = sent.errors
+
+    async def post(messages):
+        sent.extend(messages)
+        return [
+            {"status": "error", "message": "nope", "details": {"error": errors[m["to"]]}}
+            if m["to"] in errors
+            else {"status": "ok", "id": "ticket"}
+            for m in messages
+        ]
+
+    monkeypatch.setattr(notification_service, "_post_to_expo", post)
+    monkeypatch.setattr(settings, "PUSH_NOTIFICATIONS_ENABLED", True)
+    return sent

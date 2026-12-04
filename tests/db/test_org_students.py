@@ -5,9 +5,8 @@ from datetime import date, timedelta
 import pytest
 from sqlalchemy import select
 from src.app.models.audit_log import AuditLog
-from src.app.models.document import Document
 
-from tests.db.factories import auth_headers
+from tests.db.factories import auth_headers, make_document
 from tests.db.school import add_tasks
 
 
@@ -178,13 +177,10 @@ async def test_completed_mobilities_leave_the_advisor_scope(api, db, school):
     assert await _visible(api, school, "europe") == set()
 
 
-async def test_student_record_shows_progress_and_document_status_only(api, db, school):
+async def test_student_record_shows_progress_but_nothing_about_documents(api, db, school):
     mobility = school.mobilities["madrid"]
     await add_tasks(db, mobility, done=1, todo=1)
-    db.add(
-        Document(mobility_id=mobility.id, file_url="s3://private/passport.pdf", category="identity")
-    )
-    await db.commit()
+    await make_document(db, mobility, display_name="Passeport Emma")
 
     response = await api.get(
         f"/org/students/{school.students['madrid'].id}", headers=school.headers("europe")
@@ -197,8 +193,10 @@ async def test_student_record_shows_progress_and_document_status_only(api, db, s
         "admin": (1, 1),
         "finance": (0, 1),
     }
-    assert detail["documents"][0]["category"] == "identity"
-    assert "s3://" not in response.text
+    # Documents are private to the student, metadata included.
+    assert "documents" not in detail
+    assert "Passeport" not in response.text
+    assert "identity" not in response.text
 
 
 async def test_follow_up_status(api, db, school):

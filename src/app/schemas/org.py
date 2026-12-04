@@ -89,15 +89,10 @@ class CategoryProgress(StudaFlyBaseModel):
     total: int
 
 
-class DocumentStatus(StudaFlyBaseModel):
-    id: uuid.UUID
-    category: str | None = None
-    uploaded_at: datetime
-
-
 class StudentMobilityDetail(StudentMobility):
     categories: list[CategoryProgress] = []
-    documents: list[DocumentStatus] = []
+    # No document data at all: documents are private to the student. The school follows
+    # the checklist tasks instead (e.g. "Scanner ton passeport").
 
 
 class StudentDetail(StudaFlyBaseModel):

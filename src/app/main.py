@@ -31,6 +31,8 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    # Lets the web app read the file name of a download (GDPR archive, document).
+    expose_headers=["Content-Disposition"],
 )
 
 add_exception_handlers(app)
