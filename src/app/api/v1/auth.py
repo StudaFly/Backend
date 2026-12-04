@@ -8,6 +8,7 @@ from src.app.models.enums import AccountType
 from src.app.models.user import User
 from src.app.schemas.common import ResponseBase
 from src.app.schemas.user import (
+    AppleAuthRequest,
     AuthResponse,
     ForgotPasswordRequest,
     GoogleAuthRequest,
@@ -74,10 +75,10 @@ async def oauth_microsoft():
     raise NotImplementedError
 
 
-@router.post("/oauth/apple")
-async def oauth_apple():
-    # TODO: implement like oauth_google
-    raise NotImplementedError
+@router.post("/oauth/apple", response_model=ResponseBase[AuthResponse])
+async def oauth_apple(payload: AppleAuthRequest, db: AsyncSession = Depends(get_db)):
+    auth = await auth_service.apple_login(db, payload)
+    return ResponseBase(data=auth, message="Login successful")
 
 
 @router.post("/forgot-password")

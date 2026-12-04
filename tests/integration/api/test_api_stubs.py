@@ -20,7 +20,6 @@ FAKE_ID = "00000000-0000-0000-0000-000000000001"
     "method,path",
     [
         ("post", f"{PREFIX}/auth/oauth/microsoft"),
-        ("post", f"{PREFIX}/auth/oauth/apple"),
         ("get", f"{PREFIX}/mobilities/{FAKE_ID}/documents"),
         ("post", f"{PREFIX}/mobilities/{FAKE_ID}/documents"),
         ("get", f"{PREFIX}/documents/{FAKE_ID}"),

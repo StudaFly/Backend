@@ -43,6 +43,8 @@ async def schedule_deletion(
     user.status = UserStatus.PENDING_DELETION
     user.deletion_scheduled_at = scheduled_at
     await auth_service.revoke_all_sessions(user)
+    # App Store requirement: deleting the account also revokes Sign in with Apple.
+    await auth_service.revoke_apple_authorization(user)
     audit_service.record(
         db,
         actor=actor,
