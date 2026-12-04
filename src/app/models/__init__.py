@@ -1,4 +1,5 @@
 from src.app.models.advisor_perimeter import AdvisorPerimeter
+from src.app.models.ai_content import AIContent
 from src.app.models.audit_log import AuditLog
 from src.app.models.contract import Contract
 from src.app.models.destination import Destination
@@ -18,6 +19,7 @@ from src.app.models.user import User
 
 __all__ = [
     "AdvisorPerimeter",
+    "AIContent",
     "AuditLog",
     "Contract",
     "Destination",

@@ -93,7 +93,7 @@ def test_migration_round_trip():
     run(truncate_all())
     try:
         assert run(_locale_column_exists())
-        alembic("downgrade", "-1")
+        alembic("downgrade", "b4c5d6e7f8a9")
         assert not run(_locale_column_exists())
     finally:
         alembic("upgrade", "head")

@@ -64,7 +64,7 @@ async def test_list_tasks_ensures_parcours_then_returns_tasks():
     ) as mock_ensure:
         result = await checklist_service.list_tasks(mock_db, USER_ID, MOBILITY_ID)
 
-    mock_ensure.assert_awaited_once_with(mock_db, mobility)
+    mock_ensure.assert_awaited_once_with(mock_db, mobility, locale="fr")
     assert len(result) == 1
     assert result[0].title == "Get passport"
 

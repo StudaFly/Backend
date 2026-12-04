@@ -104,14 +104,16 @@ def _make_task_read():
 
 @pytest.fixture
 def auth_client():
-    from src.app.core.dependencies import get_current_user
+    from src.app.core.dependencies import get_current_user, get_optional_user
 
     fake_user = _make_fake_user()
+    fake_user.locale = None
 
     async def override():
         return fake_user
 
     app.dependency_overrides[get_current_user] = override
+    app.dependency_overrides[get_optional_user] = override
     yield client, fake_user
     app.dependency_overrides.clear()
 

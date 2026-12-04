@@ -26,6 +26,8 @@ def test_import_schemas():
 
 def test_import_services():
     for mod in [
+        "src.app.services.ai_content_service",
+        "src.app.services.ai_content_tools",
         "src.app.services.audit_service",
         "src.app.services.auth_service",
         "src.app.services.google_oauth_service",

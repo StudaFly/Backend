@@ -50,7 +50,9 @@ async def test_create_generates_parcours_in_same_transaction():
 
     mock_db.flush.assert_awaited_once()
     mobility = mock_db.add.call_args.args[0]
-    mock_build.assert_awaited_once_with(mobility, destination)
+    mock_build.assert_awaited_once_with(
+        mock_db, mobility, destination, locale="fr", user_id=USER_ID
+    )
     mock_db.add_all.assert_called_once_with(generated)
     mock_db.commit.assert_awaited_once()
     assert result.status == "preparing"

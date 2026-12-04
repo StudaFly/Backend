@@ -1,18 +1,21 @@
 """
 Unit tests for task_generation_service.py (parcours generation).
-Templates are the real JSON file; the DB session is mocked.
+Templates are the real JSON file; the DB session and the AI content service are mocked.
 """
 
 import uuid
 from datetime import date
 from types import SimpleNamespace
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from src.app.core.locale import SUPPORTED_LOCALES
 from src.app.services import task_generation_service as svc
 
+from tests.unit.ai.fakes import checklist_data
+
 MOBILITY_ID = uuid.UUID("00000000-0000-0000-0000-000000000001")
+USER_ID = uuid.UUID("00000000-0000-0000-0000-000000000002")
 TODAY = date(2026, 9, 30)
 DEPARTURE = date(2027, 6, 1)
 
@@ -30,7 +33,9 @@ def _build(
 
 
 def _mobility(mobility_type="erasmus"):
-    return SimpleNamespace(id=MOBILITY_ID, type=mobility_type, departure_date=DEPARTURE)
+    return SimpleNamespace(
+        id=MOBILITY_ID, user_id=USER_ID, type=mobility_type, departure_date=DEPARTURE
+    )
 
 
 def _destination(country="Espagne"):
@@ -121,10 +126,74 @@ def test_english_templates():
     assert "Find accommodation" in _titles(_build(locale="en-GB"))
 
 
+def _content(payload):
+    return SimpleNamespace(id=uuid.uuid4(), payload=payload)
+
+
+def _stored(content):
+    return patch.object(
+        svc.ai_content_service, "get_or_generate", new_callable=AsyncMock, return_value=content
+    )
+
+
 @pytest.mark.asyncio
-async def test_build_tasks_uses_the_french_templates():
-    tasks = await svc.build_tasks(_mobility(), _destination())
+async def test_build_tasks_falls_back_to_templates_in_the_requested_locale():
+    db = AsyncMock()
+    with _stored(None) as get_or_generate:
+        tasks = await svc.build_tasks(
+            db, _mobility("stage"), _destination(), locale="es", user_id=USER_ID
+        )
+
+    assert "Encuentra alojamiento" in _titles(tasks)
+    get_or_generate.assert_awaited_once_with(
+        db,
+        kind="checklist",
+        destination=_destination(),
+        locale="es",
+        mobility_type="stage",
+        budget_s=svc.settings.AI_SYNC_BUDGET_S,
+        user_id=USER_ID,
+    )
+
+
+@pytest.mark.asyncio
+async def test_build_tasks_defaults_to_french():
+    with _stored(None):
+        tasks = await svc.build_tasks(AsyncMock(), _mobility(), _destination())
+
     assert "Trouver un logement" in _titles(tasks)
+
+
+@pytest.mark.asyncio
+async def test_build_tasks_uses_the_stored_checklist():
+    with _stored(_content(checklist_data(18))):
+        tasks = await svc.build_tasks(AsyncMock(), _mobility(), _destination(), locale="en-GB")
+
+    assert len(tasks) == 18
+    first = tasks[1]
+    assert (first.title, first.category, first.priority) == ("Prepare step 1", "finance", 2)
+    assert first.description == "Do this carefully before you leave."
+    assert first.deadline == date(2027, 5, 22)
+    assert all(t.mobility_id == MOBILITY_ID and t.is_completed is False for t in tasks)
+
+
+@pytest.mark.asyncio
+async def test_build_tasks_ignores_a_stored_checklist_that_no_longer_matches_the_schema():
+    with _stored(_content({"tasks": [{"title": "Old format"}]})):
+        tasks = await svc.build_tasks(AsyncMock(), _mobility(), _destination())
+
+    assert "Trouver un logement" in _titles(tasks)
+
+
+def test_checklist_deadlines_follow_the_template_rule():
+    payload = svc.ChecklistPayload.model_validate(checklist_data(20))
+    late_departure = date(2026, 10, 30)
+
+    tasks = svc.build_checklist_tasks(MOBILITY_ID, late_departure, payload, today=TODAY)
+
+    assert tasks[0].deadline == late_departure
+    assert tasks[2].deadline == date(2026, 10, 10)
+    assert tasks[19].deadline == TODAY
 
 
 @pytest.mark.asyncio
@@ -149,8 +218,11 @@ async def test_ensure_tasks_generates_parcours_when_empty():
     mobility = _mobility()
     mobility.destination = _destination()
 
-    await svc.ensure_tasks(mock_db, mobility)
+    with _stored(None) as get_or_generate:
+        await svc.ensure_tasks(mock_db, mobility, locale="en-GB")
 
+    assert get_or_generate.call_args.kwargs["locale"] == "en-GB"
+    assert get_or_generate.call_args.kwargs["user_id"] == USER_ID
     added = mock_db.add_all.call_args.args[0]
     assert len(added) >= 15
     mock_db.commit.assert_awaited_once()

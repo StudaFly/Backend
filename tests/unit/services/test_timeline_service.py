@@ -61,7 +61,7 @@ async def test_get_timeline_ensures_parcours_then_returns_tasks():
     ) as mock_ensure:
         result = await timeline_service.get_timeline(mock_db, USER_ID, MOBILITY_ID)
 
-    mock_ensure.assert_awaited_once_with(mock_db, mobility)
+    mock_ensure.assert_awaited_once_with(mock_db, mobility, locale="fr")
     assert [t.title for t in result] == ["Apply for Erasmus", "Book flights"]
 
 
