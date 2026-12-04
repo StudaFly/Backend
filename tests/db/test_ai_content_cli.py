@@ -159,6 +159,60 @@ async def test_pregenerate_selected_and_unknown_destinations(db, sessions):
     assert "Lisbonne" in router.calls[0][0].user
 
 
+async def test_pregenerate_guide_and_tips_ignore_the_mobility_type(db, sessions):
+    lisbon, madrid = await _destinations(db)
+    router = FakeRouter()
+
+    lines, job = _pregenerate(
+        sessions,
+        router,
+        kinds=["guide", "tips"],
+        locales=["en-GB", "fr", "es"],
+        types=["erasmus", "stage"],
+    )
+    report = await job
+
+    assert (report.planned, report.generated) == (12, 12)
+    assert sorted({request.kind for request, _ in router.calls}) == ["guide", "tips"]
+    assert all("Mobility" not in request.user for request, _ in router.calls)
+    assert "ok guide es Madrid (fake, 5 ms)" in lines
+    rows = (await db.execute(select(AIContent.kind, AIContent.mobility_type))).all()
+    assert {mobility_type for _, mobility_type in rows} == {""}
+    tips = await get_content(db, kind="tips", destination_id=lisbon.id, locale="es")
+    assert len(tips.payload["daily"]) == 20
+
+    _, again = _pregenerate(sessions, router, kinds=["guide", "tips"], locales=["fr"])
+    assert (await again).skipped == 4
+
+
+async def test_export_then_import_guide_and_tips(db, sessions, tmp_path):
+    await _destinations(db)
+    _, job = _pregenerate(sessions, FakeRouter(), kinds=["guide", "tips"], locales=["fr", "es"])
+    await job
+    before = {
+        (c.kind, c.destination_id, c.locale): c.payload for c in await db.scalars(select(AIContent))
+    }
+
+    paths = await export_content(db, tmp_path, kinds=["guide", "tips"], locales=["fr", "es"])
+    await db.execute(delete(AIContent))
+    await db.commit()
+    report = await import_content(db, tmp_path, keep_existing=False)
+
+    assert sorted(p.name for p in paths) == [
+        "guide.es.json",
+        "guide.fr.json",
+        "tips.es.json",
+        "tips.fr.json",
+    ]
+    item = json.loads((tmp_path / "guide.fr.json").read_text())["items"][0]
+    assert item["mobilityType"] == ""
+    assert (report.imported, report.invalid) == (8, 0)
+    after = {
+        (c.kind, c.destination_id, c.locale): c.payload for c in await db.scalars(select(AIContent))
+    }
+    assert after == before
+
+
 async def test_pregenerate_respects_concurrency(db, sessions):
     for index in range(4):
         await make_destination(db, city=f"Ville {index}")
@@ -246,8 +300,8 @@ async def test_import_reports_unknown_destinations_and_invalid_data(db, tmp_path
     }
     (tmp_path / "checklist.fr.json").write_text(json.dumps(document), encoding="utf-8")
     (tmp_path / "broken.json").write_text("{not json", encoding="utf-8")
-    (tmp_path / "guide.fr.json").write_text(
-        json.dumps({**document, "kind": "guide"}), encoding="utf-8"
+    (tmp_path / "departure.fr.json").write_text(
+        json.dumps({**document, "kind": "departure"}), encoding="utf-8"
     )
 
     report = await import_content(db, tmp_path, keep_existing=False)
@@ -345,6 +399,8 @@ def test_cli_pregenerate_dry_run(cli_database, capsys):
         [
             "ai-pregenerate",
             "--dry-run",
+            "--kinds",
+            "checklist",
             "--locales",
             "fr,en-GB",
             "--types",
@@ -373,7 +429,19 @@ def test_cli_pregenerate_uses_the_requested_chain(cli_database, monkeypatch, cap
 
     monkeypatch.setattr(cli, "build_router", fake_router)
 
-    cli.main(["ai-pregenerate", "--chain", "groq,mistral", "--locales", "es", "--types", "stage"])
+    cli.main(
+        [
+            "ai-pregenerate",
+            "--kinds",
+            "checklist",
+            "--chain",
+            "groq,mistral",
+            "--locales",
+            "es",
+            "--types",
+            "stage",
+        ]
+    )
 
     assert chains == ["groq,mistral"]
     assert "generated: 1" in capsys.readouterr().out
@@ -391,7 +459,7 @@ def test_cli_pregenerate_needs_a_configured_provider(monkeypatch):
     "argv",
     [
         ["ai-pregenerate", "--destination", "Lisbonne"],
-        ["ai-pregenerate", "--kinds", "guide"],
+        ["ai-pregenerate", "--kinds", "departure"],
         ["ai-pregenerate", "--locales", "de"],
         ["ai-pregenerate", "--max", "0"],
         ["ai-export", "--kinds", "budget"],

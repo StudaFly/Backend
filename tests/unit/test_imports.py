@@ -19,6 +19,7 @@ def test_import_schemas():
         "src.app.schemas.guide",
         "src.app.schemas.mobility",
         "src.app.schemas.task",
+        "src.app.schemas.tips",
         "src.app.schemas.user",
     ]:
         importlib.import_module(mod)
@@ -43,6 +44,7 @@ def test_import_services():
         "src.app.services.platform_admin_service",
         "src.app.services.storage_service",
         "src.app.services.timeline_service",
+        "src.app.services.tips_service",
         "src.app.services.user_service",
     ]:
         importlib.import_module(mod)
@@ -54,6 +56,8 @@ def test_import_ai():
         "src.app.services.ai.errors",
         "src.app.services.ai.prompts.checklist",
         "src.app.services.ai.prompts.common",
+        "src.app.services.ai.prompts.guide",
+        "src.app.services.ai.prompts.tips",
         "src.app.services.ai.providers",
         "src.app.services.ai.quota",
         "src.app.services.ai.router",

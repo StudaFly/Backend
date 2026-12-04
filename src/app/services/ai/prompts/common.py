@@ -85,9 +85,12 @@ def build_system_prompt(
     )
 
 
-def destination_facts(city: str, country: str, mobility_type: str) -> str:
+def place_facts(city: str, country: str) -> str:
     return (
         f"Destination city: {city} (the name may be written in French)\n"
-        f"Destination country: {country}\n"
-        f"Mobility: {MOBILITY_TYPE_NAMES[mobility_type]}"
+        f"Destination country: {country}"
     )
+
+
+def destination_facts(city: str, country: str, mobility_type: str) -> str:
+    return f"{place_facts(city, country)}\nMobility: {MOBILITY_TYPE_NAMES[mobility_type]}"

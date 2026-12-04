@@ -26,6 +26,7 @@ def _destination(cost_of_living=None, guide_content=None):
 def _db(destination):
     mock_db = AsyncMock()
     mock_db.get.return_value = destination
+    mock_db.scalar.return_value = None
     return mock_db
 
 
@@ -85,6 +86,7 @@ async def test_guide_maps_reference_data():
     assert guide.sections[0].title == "Présentation"
     assert guide.tips == ["Mercadona est le moins cher"]
     assert guide.emergency_contacts == {"urgences": "112", "police": "091"}
+    assert (guide.locale, guide.source) == ("fr", "curated")
 
 
 @pytest.mark.asyncio

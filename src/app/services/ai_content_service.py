@@ -18,8 +18,10 @@ from src.app.services.ai import quota
 from src.app.services.ai.errors import AIUnavailable
 from src.app.services.ai.prompts.checklist import CHECKLIST_PROMPT_VERSION, build_checklist_request
 from src.app.services.ai.prompts.common import country_in_english
+from src.app.services.ai.prompts.guide import GUIDE_PROMPT_VERSION, build_guide_request
+from src.app.services.ai.prompts.tips import TIPS_PROMPT_VERSION, build_tips_request
 from src.app.services.ai.router import get_router
-from src.app.services.ai.schemas import ChecklistPayload, ContentModel
+from src.app.services.ai.schemas import ChecklistPayload, ContentModel, GuidePayload, TipsPayload
 from src.app.services.ai.types import AIRequest
 
 logger = logging.getLogger(__name__)
@@ -35,9 +37,20 @@ class ContentKind:
     per_mobility_type: bool
 
 
+def _country(destination: Destination) -> str:
+    return country_in_english(destination.country, destination.country_code)
+
+
 def _checklist_request(destination: Destination, mobility_type: str, locale: str) -> AIRequest:
-    country = country_in_english(destination.country, destination.country_code)
-    return build_checklist_request(destination.city, country, mobility_type, locale)
+    return build_checklist_request(destination.city, _country(destination), mobility_type, locale)
+
+
+def _guide_request(destination: Destination, mobility_type: str, locale: str) -> AIRequest:
+    return build_guide_request(destination.city, _country(destination), locale)
+
+
+def _tips_request(destination: Destination, mobility_type: str, locale: str) -> AIRequest:
+    return build_tips_request(destination.city, _country(destination), locale)
 
 
 KINDS: dict[str, ContentKind] = {
@@ -46,6 +59,18 @@ KINDS: dict[str, ContentKind] = {
         schema=ChecklistPayload,
         build_request=_checklist_request,
         per_mobility_type=True,
+    ),
+    "guide": ContentKind(
+        prompt_version=GUIDE_PROMPT_VERSION,
+        schema=GuidePayload,
+        build_request=_guide_request,
+        per_mobility_type=False,
+    ),
+    "tips": ContentKind(
+        prompt_version=TIPS_PROMPT_VERSION,
+        schema=TipsPayload,
+        build_request=_tips_request,
+        per_mobility_type=False,
     ),
 }
 

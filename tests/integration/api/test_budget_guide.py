@@ -44,6 +44,8 @@ def test_get_guide_returns_sections():
         destination_id=DESTINATION_ID,
         city="Barcelone",
         country="Espagne",
+        locale="fr",
+        source="curated",
         sections=[GuideSection(key="overview", title="Présentation", content="...")],
         emergency_contacts={"urgences": "112"},
     )
@@ -58,6 +60,7 @@ def test_get_guide_returns_sections():
     data = r.json()["data"]
     assert data["sections"][0]["key"] == "overview"
     assert data["emergencyContacts"] == {"urgences": "112"}
+    assert (data["locale"], data["source"]) == ("fr", "curated")
 
 
 def test_get_budget_unknown_destination_returns_404():

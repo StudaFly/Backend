@@ -3,6 +3,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from src.app.core.locale import get_content_locale
 from src.app.db.session import get_db
 from src.app.schemas.common import ResponseBase
 from src.app.schemas.guide import GuideContent
@@ -15,6 +16,7 @@ router = APIRouter()
 async def get_guide(
     destination_id: UUID,
     db: AsyncSession = Depends(get_db),
+    locale: str = Depends(get_content_locale),
 ) -> ResponseBase[GuideContent]:
-    guide = await guide_service.get_guide(db, destination_id)
+    guide = await guide_service.get_guide(db, destination_id, locale=locale)
     return ResponseBase(data=guide, message="OK")

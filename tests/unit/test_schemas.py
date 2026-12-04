@@ -103,10 +103,13 @@ def test_guide_content():
         destination_id="00000000-0000-0000-0000-000000000001",
         city="Madrid",
         country="Spain",
+        locale="en-GB",
+        source="ai",
         sections=[GuideSection(key="culture", title="Culture", content="Friendly people.")],
     )
     assert g.city == "Madrid"
     assert g.sections[0].title == "Culture"
+    assert g.model_dump(by_alias=True)["source"] == "ai"
 
 
 def test_response_base():

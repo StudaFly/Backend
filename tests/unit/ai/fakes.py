@@ -24,6 +24,34 @@ def checklist_data(count: int = 20) -> dict:
     }
 
 
+GUIDE_KEYS = ("overview", "housing", "transport", "health", "culture")
+
+
+def guide_data(label: str = "AI") -> dict:
+    return {
+        **{
+            key: {"title": f"{label} {key} title", "content": f"{label} {key} content."}
+            for key in GUIDE_KEYS
+        },
+        "key_steps": [
+            {
+                "title": f"{label} step {i}",
+                "description": f"{label} step {i} description.",
+                "timing": f"-{i + 1} months",
+            }
+            for i in range(3)
+        ],
+    }
+
+
+def tips_data(label: str = "AI", daily: int = 20) -> dict:
+    return {
+        "saving": [f"{label} saving tip {i}." for i in range(6)],
+        "cultural": [f"{label} cultural tip {i}." for i in range(6)],
+        "daily": [f"{label} daily tip {i}." for i in range(daily)],
+    }
+
+
 def checklist_json(count: int = 20) -> str:
     return json.dumps(checklist_data(count))
 
