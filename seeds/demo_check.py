@@ -172,15 +172,11 @@ def check_scoping(c: Check, tokens: dict[str, str]) -> dict:
     )
     detail = c.call("GET", f"/org/students/{emma['id']}", tokens["conseiller.europe"])
     c.status("conseiller.europe: Emma's file", detail, 200)
-    documents = [
-        d
-        for m in (detail.json().get("data") or {}).get("mobilities", [])
-        for d in m.get("documents", [])
-    ]
+    mobilities = (detail.json().get("data") or {}).get("mobilities", [])
     c.ok(
-        "student file exposes no document URL",
-        not any("url" in key.lower() for d in documents for key in d),
-        str(documents[:1]),
+        "student file exposes nothing about documents",
+        not any("documents" in m for m in mobilities),
+        str([sorted(m) for m in mobilities][:1]),
     )
     notes = (
         c.call("GET", f"/org/students/{emma['id']}/notes", tokens["conseiller.europe"])

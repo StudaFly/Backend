@@ -45,7 +45,8 @@ async def test_a_student_accepts_an_invitation_after_signing_up(api, db, school,
 
     data = preview.json()["data"]
     assert data["organization"]["name"] == "École Démo"
-    assert "document_content" in data["neverShared"]
+    assert "documents" in data["neverShared"]
+    assert "document_status" not in data["sharedWithSchool"]
     assert anonymous.status_code == 401
     assert accepted.status_code == 200, accepted.text
     assert accepted.json()["data"]["auth"] is None

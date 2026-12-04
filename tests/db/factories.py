@@ -5,6 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.app.core.security import create_access_token, hash_password
 from src.app.models.contract import Contract
 from src.app.models.destination import Destination
+from src.app.models.document import Document
 from src.app.models.enums import (
     AccountType,
     ContractStatus,
@@ -113,6 +114,32 @@ async def make_mobility(db: AsyncSession, student: User, destination: Destinatio
     db.add(mobility)
     await db.flush()
     return mobility
+
+
+async def make_document(db: AsyncSession, mobility: Mobility, **fields) -> Document:
+    """A stored document (encrypted for real, in the test bucket)."""
+    import io
+
+    from fastapi import UploadFile
+    from src.app.models.enums import DocumentCategory
+    from src.app.services import document_service
+    from src.app.services.document_service import DocumentUpload
+
+    content = fields.pop("content", b"%PDF-1.7\n% test passport\n%%EOF\n")
+    await db.commit()
+    read = await document_service.upload_document(
+        db,
+        mobility.user_id,
+        mobility.id,
+        UploadFile(io.BytesIO(content), filename=fields.pop("filename", "passeport.pdf")),
+        DocumentUpload(
+            category=fields.pop("category", DocumentCategory.IDENTITY),
+            display_name=fields.pop("display_name", None),
+            expires_at=fields.pop("expires_at", None),
+            checklist_task_id=fields.pop("checklist_task_id", None),
+        ),
+    )
+    return await db.get(Document, read.id)
 
 
 def auth_headers(user: User, session_id: str | None = None, mfa: bool = False) -> dict[str, str]:

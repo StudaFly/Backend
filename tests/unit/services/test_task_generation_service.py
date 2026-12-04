@@ -43,12 +43,20 @@ def test_template_file_is_consistent():
         assert isinstance(task["days_before_departure"], int)
         assert set(task.get("mobility_types", [])) <= valid_types
         assert task.get("zone") in (None, "eu", "non_eu")
+        assert task.get("document_category") in (
+            None,
+            "identity",
+            "visa_admin",
+            "insurance",
+            "university",
+            "other",
+        )
 
 
 @pytest.mark.parametrize("mobility_type", ["erasmus", "stage", "semestre", "double_diplome"])
 def test_every_mobility_type_gets_a_base_parcours(mobility_type):
     tasks = _build(mobility_type)
-    assert 15 <= len(tasks) <= 22
+    assert 15 <= len(tasks) <= 25
     assert all(t.mobility_id == MOBILITY_ID and t.is_completed is False for t in tasks)
     assert {t.category for t in tasks} <= svc.VALID_CATEGORIES
 
@@ -184,3 +192,17 @@ async def test_ensure_tasks_generates_parcours_when_empty():
     added = mock_db.add_all.call_args.args[0]
     assert len(added) >= 15
     mock_db.commit.assert_awaited_once()
+
+
+def test_document_tasks_let_the_school_follow_without_seeing_the_documents():
+    eu = {t.title: t for t in _build(country="Espagne")}
+    non_eu = {t.title: t for t in _build(country="Canada")}
+
+    passport = eu["Scanner son passeport ou sa carte d'identité"]
+    assert passport.document_category == "identity"
+    assert "privé" in passport.description
+    assert eu["Scanner son attestation d'assurance"].document_category == "insurance"
+    assert non_eu["Scanner son visa ou son titre de séjour"].document_category == "visa_admin"
+    assert "Scanner son visa ou son titre de séjour" not in eu
+    assert "Numériser ses documents importants" not in eu
+    assert all(t.document_category is None for t in eu.values() if "Scanner" not in t.title)

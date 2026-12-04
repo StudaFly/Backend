@@ -12,12 +12,15 @@ services:
     environment:
       DATABASE_URL: postgresql+asyncpg://studafly:studafly@db:5432/studafly
       REDIS_URL: redis://redis:6379
+      STORAGE_ENDPOINT_URL: http://storage:9000
     command: >
-      sh -c "alembic upgrade head && python -m seeds.seed && uvicorn src.app.main:app --host 0.0.0.0 --port 8080 --reload"
+      sh -c "alembic upgrade head && python -m seeds.seed && python -m src.app.cli ensure-storage-bucket && uvicorn src.app.main:app --host 0.0.0.0 --port 8080 --reload"
     depends_on:
       db:
         condition: service_healthy
       redis:
+        condition: service_healthy
+      storage:
         condition: service_healthy
 
   db:
@@ -48,6 +51,28 @@ services:
       timeout: 3s
       retries: 5
 
+  # S3-compatible object storage for the documents (Cloudflare R2 in production).
+  # RustFS is a MinIO-compatible server (MinIO no longer publishes its community images).
+  # Console: http://localhost:9001 (credentials: STORAGE_ACCESS_KEY_ID / STORAGE_SECRET_ACCESS_KEY).
+  # The private bucket is created by `python -m src.app.cli ensure-storage-bucket`.
+  storage:
+    image: rustfs/rustfs:1.0.7
+    environment:
+      RUSTFS_ACCESS_KEY: ${STORAGE_ACCESS_KEY_ID:-studafly}
+      RUSTFS_SECRET_KEY: ${STORAGE_SECRET_ACCESS_KEY:-studafly-dev-secret}
+      RUSTFS_CONSOLE_ENABLE: "true"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - storage_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9000/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
 volumes:
   postgres_data:
   redis_data:
+  storage_data:
