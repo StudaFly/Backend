@@ -48,6 +48,23 @@ def test_seed_destinations_have_iso_country_codes():
         assert re.fullmatch(r"[A-Z]{2}", item["country_code"]), item["country"]
 
 
+def _bounds(value) -> tuple[int, int]:
+    if not isinstance(value, dict):
+        return value, value
+    if "shared" in value:
+        return value["shared"], value["studio"]
+    return value["min"], value["max"]
+
+
+def test_seed_monthly_budget_is_the_sum_of_the_categories():
+    destinations = json.loads((DATA_DIR / "destinations.json").read_text(encoding="utf-8"))
+    for item in [*PROFILES, *destinations]:
+        costs = item["cost_of_living"]
+        parts = [_bounds(costs[key]) for key in ("rent", "food", "transport", "misc")]
+        expected = {"min": sum(low for low, _ in parts), "max": sum(high for _, high in parts)}
+        assert costs["monthly_budget"] == expected, item.get("city") or item["country"]
+
+
 def test_seed_apply_profile_fills_gaps_only_without_force():
     from seeds.seed import _apply_profile
 
@@ -87,6 +104,7 @@ def _destination(**overrides):
 def _db(destination):
     db = AsyncMock()
     db.get.return_value = destination
+    db.scalar.return_value = None
     return db
 
 

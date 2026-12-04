@@ -15,6 +15,7 @@ def test_import_schemas():
     for mod in [
         "src.app.schemas.budget",
         "src.app.schemas.common",
+        "src.app.schemas.departure_plan",
         "src.app.schemas.document",
         "src.app.schemas.guide",
         "src.app.schemas.mobility",
@@ -35,6 +36,7 @@ def test_import_services():
         "src.app.services.budget_service",
         "src.app.services.cache_service",
         "src.app.services.checklist_service",
+        "src.app.services.departure_plan_service",
         "src.app.services.document_service",
         "src.app.services.guide_service",
         "src.app.services.mfa_service",
@@ -56,6 +58,7 @@ def test_import_ai():
         "src.app.services.ai.errors",
         "src.app.services.ai.prompts.checklist",
         "src.app.services.ai.prompts.common",
+        "src.app.services.ai.prompts.departure_plan",
         "src.app.services.ai.prompts.guide",
         "src.app.services.ai.prompts.tips",
         "src.app.services.ai.providers",

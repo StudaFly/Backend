@@ -90,6 +90,7 @@ def test_budget_estimate():
         destination_id="00000000-0000-0000-0000-000000000001",
         city="Berlin",
         country="Germany",
+        lifestyle="standard",
         monthly_total_min=800.0,
         monthly_total_max=1200.0,
         breakdown=[BudgetCategory(key="housing", label="Rent", amount_min=400.0, amount_max=600.0)],

@@ -14,7 +14,7 @@ from src.app.services.ai_content_tools import export_content, import_content, pr
 
 from tests.db.ai_fakes import FakeRouter, checklist_result
 from tests.db.conftest import TEST_DATABASE_URL, _database_url, make_engine, run, truncate_all
-from tests.db.factories import make_destination
+from tests.db.factories import make_destination, make_mobility, make_user
 from tests.unit.ai.fakes import checklist_data
 
 
@@ -209,6 +209,66 @@ async def test_export_then_import_guide_and_tips(db, sessions, tmp_path):
     assert (report.imported, report.invalid) == (8, 0)
     after = {
         (c.kind, c.destination_id, c.locale): c.payload for c in await db.scalars(select(AIContent))
+    }
+    assert after == before
+
+
+async def test_pregenerate_departure_plans_per_mobility_type(db, sessions):
+    lisbon, madrid = await _destinations(db)
+    student = await make_user(db, name="Lucas Martin", email="lucas.martin@example.com")
+    mobility = await make_mobility(db, student, lisbon)
+    await db.commit()
+    router = FakeRouter()
+
+    lines, job = _pregenerate(
+        sessions,
+        router,
+        kinds=["departure_plan"],
+        locales=["fr", "es"],
+        types=["erasmus", "stage"],
+    )
+    report = await job
+
+    assert (report.planned, report.generated, report.failed) == (8, 8, 0)
+    assert "ok departure_plan es Madrid stage (fake, 5 ms)" in lines
+    stored = await get_content(
+        db, kind="departure_plan", destination_id=madrid.id, locale="es", mobility_type="stage"
+    )
+    assert len(stored.payload["steps"]) == 10
+    sent = "".join(request.system + request.user for request, _ in router.calls)
+    for private in (
+        mobility.departure_date.isoformat(),
+        str(mobility.departure_date.year),
+        str(mobility.id),
+        str(student.id),
+        str(lisbon.id),
+        "Lucas",
+        "lucas.martin",
+    ):
+        assert private not in sent
+
+
+async def test_export_then_import_departure_plans(db, sessions, tmp_path):
+    await _destinations(db)
+    _, job = _pregenerate(sessions, FakeRouter(), kinds=["departure_plan"], locales=["en-GB"])
+    await job
+    before = {
+        (c.destination_id, c.mobility_type, c.locale): c.payload
+        for c in await db.scalars(select(AIContent))
+    }
+
+    paths = await export_content(db, tmp_path, kinds=["departure_plan"], locales=["en-GB"])
+    await db.execute(delete(AIContent))
+    await db.commit()
+    report = await import_content(db, tmp_path, keep_existing=False)
+
+    assert [p.name for p in paths] == ["departure_plan.en-GB.json"]
+    item = json.loads(paths[0].read_text())["items"][0]
+    assert item["mobilityType"] == "erasmus"
+    assert (report.imported, report.invalid) == (2, 0)
+    after = {
+        (c.destination_id, c.mobility_type, c.locale): c.payload
+        for c in await db.scalars(select(AIContent))
     }
     assert after == before
 
@@ -417,6 +477,28 @@ def test_cli_pregenerate_dry_run(cli_database, capsys):
     assert "unknown destination: Atlantis, Nowhere" in output
     assert "planned: 1" in output
     assert "skipped: 1" in output
+
+
+def test_cli_pregenerate_dry_run_for_departure_plans(cli_database, capsys):
+    run(_seed())
+
+    cli.main(
+        [
+            "ai-pregenerate",
+            "--dry-run",
+            "--kinds",
+            "departure_plan",
+            "--locales",
+            "fr",
+            "--types",
+            "erasmus,stage",
+        ]
+    )
+
+    output = capsys.readouterr().out
+    assert "planned departure_plan fr Lisbonne erasmus" in output
+    assert "planned departure_plan fr Lisbonne stage" in output
+    assert "planned: 2" in output
 
 
 def test_cli_pregenerate_uses_the_requested_chain(cli_database, monkeypatch, capsys):

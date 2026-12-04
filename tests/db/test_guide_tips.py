@@ -294,19 +294,31 @@ async def test_daily_tip_matches_the_rule(api, db):
     assert other_data["tip"] == tips_service.pick_daily(daily, other.id, today)
 
 
-async def test_daily_tip_language_from_profile_then_header(api, db):
+async def test_daily_tip_language_from_query_then_profile(api, db):
     student, destination, mobility = await _daily_setup(db, locale="es")
     await _store(db, destination, "tips", "es", tips_data("es"))
     await _store(db, destination, "tips", "en-GB", tips_data("en-GB"))
-    visitor, _, visitor_mobility = await _daily_setup(db)
     await db.commit()
 
     from_profile = await _daily(api, student, mobility, **{"Accept-Language": "en-GB"})
+    response = await api.get(
+        f"/mobilities/{mobility.id}/daily-tip",
+        params={"locale": "en-GB"},
+        headers=auth_headers(student),
+    )
 
     assert from_profile["locale"] == "es"
     assert from_profile["tip"].startswith("es daily tip")
-    from_header = await _daily(api, visitor, visitor_mobility, **{"Accept-Language": "en-GB"})
-    assert from_header == {"locale": "en-GB", "tip": None}
+    assert response.json()["data"]["tip"].startswith("en-GB daily tip")
+
+
+async def test_daily_tip_ignores_the_browser_language(api, db):
+    student, destination, mobility = await _daily_setup(db)
+    await _store(db, destination, "tips", "en-GB", tips_data("en-GB"))
+
+    data = await _daily(api, student, mobility, **{"Accept-Language": "en-GB"})
+
+    assert data == {"locale": "fr", "tip": None}
 
 
 async def test_daily_tip_is_null_without_content(api, db):
@@ -325,3 +337,25 @@ async def test_daily_tip_is_private(api, db):
 
     assert foreign.status_code == 404
     assert anonymous.status_code == 401
+
+
+async def test_has_guide_counts_a_stored_french_ai_guide(api, db):
+    curated = await make_destination(db, guide_content=CURATED)
+    french_ai = await make_destination(db, guide_content=None)
+    spanish_ai = await make_destination(db, guide_content=None)
+    nothing = await make_destination(db, guide_content=None)
+    await db.commit()
+    await _store(db, french_ai, "guide", "fr", guide_data("IA"))
+    await _store(db, spanish_ai, "guide", "es", guide_data("ES"))
+
+    flags = {}
+    for name, destination in [
+        ("curated", curated),
+        ("french_ai", french_ai),
+        ("spanish_ai", spanish_ai),
+        ("nothing", nothing),
+    ]:
+        response = await api.get(f"/destinations/{destination.id}")
+        flags[name] = response.json()["data"]["hasGuide"]
+
+    assert flags == {"curated": True, "french_ai": True, "spanish_ai": False, "nothing": False}

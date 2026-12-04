@@ -37,16 +37,17 @@ async def _setup(db, **user_fields):
     return student, destination
 
 
-async def _create(api, student, destination, headers=None, departure=DEPARTURE, **body):
+async def _create(api, student, destination, locale=None, departure=DEPARTURE, **body):
     response = await api.post(
         "/mobilities",
+        params={"locale": locale} if locale else None,
         json={
             "destinationId": str(destination.id),
             "type": "erasmus",
             "departureDate": departure.isoformat(),
             **body,
         },
-        headers={**auth_headers(student), **(headers or {})},
+        headers=auth_headers(student),
     )
     assert response.status_code == 201, response.text
     return response.json()["data"]["id"]
@@ -72,7 +73,7 @@ async def test_stored_english_checklist(api, db, scheduled):
         model="small",
     )
 
-    mobility_id = await _create(api, student, destination, {"Accept-Language": "en-GB,en;q=0.9"})
+    mobility_id = await _create(api, student, destination, "en-GB")
 
     tasks = await _tasks(api, student, mobility_id)
     assert len(tasks) == 20
@@ -82,10 +83,10 @@ async def test_stored_english_checklist(api, db, scheduled):
     assert scheduled == []
 
 
-async def test_templates_in_the_header_language_when_ai_is_off(api, db, scheduled):
+async def test_templates_in_the_requested_language_when_ai_is_off(api, db, scheduled):
     student, destination = await _setup(db)
 
-    mobility_id = await _create(api, student, destination, {"Accept-Language": "es-ES"})
+    mobility_id = await _create(api, student, destination, "es")
 
     tasks = await _tasks(api, student, mobility_id)
     assert "Encuentra alojamiento" in tasks
@@ -96,9 +97,27 @@ async def test_templates_in_the_header_language_when_ai_is_off(api, db, schedule
 async def test_templates_in_the_profile_language(api, db, scheduled):
     student, destination = await _setup(db, locale="en-GB")
 
-    mobility_id = await _create(api, student, destination, {"Accept-Language": "es"})
+    mobility_id = await _create(api, student, destination)
 
     assert "Find accommodation" in await _tasks(api, student, mobility_id)
+
+
+async def test_the_browser_language_is_ignored(api, db, scheduled):
+    student, destination = await _setup(db)
+
+    response = await api.post(
+        "/mobilities",
+        json={
+            "destinationId": str(destination.id),
+            "type": "erasmus",
+            "departureDate": DEPARTURE.isoformat(),
+        },
+        headers={**auth_headers(student), "Accept-Language": "en-GB,en;q=0.9"},
+    )
+
+    assert response.status_code == 201
+    tasks = await _tasks(api, student, response.json()["data"]["id"])
+    assert "Trouver un logement" in tasks
 
 
 async def test_french_templates_by_default(api, db, scheduled):
@@ -138,7 +157,7 @@ async def test_generated_checklist_is_used_and_stored(api, db, scheduled, ai_on,
     monkeypatch.setattr(ai_content_service, "get_router", lambda: router)
     student, destination = await _setup(db)
 
-    mobility_id = await _create(api, student, destination, {"Accept-Language": "es"})
+    mobility_id = await _create(api, student, destination, "es")
 
     assert "Prepare step 0" in await _tasks(api, student, mobility_id)
     stored = await ai_content_service.get_content(
@@ -217,7 +236,8 @@ async def test_an_empty_mobility_is_filled_in_the_request_language(api, db, sche
 
     response = await api.get(
         f"/mobilities/{mobility.id}/timeline",
-        headers={**auth_headers(student), "Accept-Language": "en-GB"},
+        params={"locale": "en-GB"},
+        headers=auth_headers(student),
     )
 
     assert response.status_code == 200

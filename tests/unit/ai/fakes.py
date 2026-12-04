@@ -52,6 +52,20 @@ def tips_data(label: str = "AI", daily: int = 20) -> dict:
     }
 
 
+def departure_plan_data(label: str = "AI", count: int = 10) -> dict:
+    return {
+        "steps": [
+            {
+                "title": f"{label} departure step {i}",
+                "description": f"{label} departure step {i} description.",
+                "category": CATEGORIES[i % len(CATEGORIES)],
+                "hours_before_departure": 48 - 5 * i,
+            }
+            for i in range(count)
+        ]
+    }
+
+
 def checklist_json(count: int = 20) -> str:
     return json.dumps(checklist_data(count))
 

@@ -1,10 +1,15 @@
 """Fake AI routers for the DB tests: no network, recorded requests."""
 
 from src.app.services.ai.errors import AIUnavailable
-from src.app.services.ai.schemas import ChecklistPayload, GuidePayload, TipsPayload
+from src.app.services.ai.schemas import (
+    ChecklistPayload,
+    DeparturePlanPayload,
+    GuidePayload,
+    TipsPayload,
+)
 from src.app.services.ai.types import AIResult
 
-from tests.unit.ai.fakes import checklist_data, guide_data, tips_data
+from tests.unit.ai.fakes import checklist_data, departure_plan_data, guide_data, tips_data
 
 
 def _result(parsed, provider: str) -> AIResult:
@@ -26,6 +31,7 @@ PAYLOADS = {
     "checklist": lambda: ChecklistPayload.model_validate(checklist_data()),
     "guide": lambda: GuidePayload.model_validate(guide_data()),
     "tips": lambda: TipsPayload.model_validate(tips_data()),
+    "departure_plan": lambda: DeparturePlanPayload.model_validate(departure_plan_data()),
 }
 
 
