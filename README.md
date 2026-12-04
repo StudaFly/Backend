@@ -80,7 +80,7 @@ invitation links are written to the API log (`[DEV] …`) until emails are sent 
 ## Parcours generation
 
 A mobility's tasks are generated when it is created (`POST /api/v1/mobilities`), in the user's
-language (`?locale=`, then the profile, then `Accept-Language`, then `fr`), with deadlines computed
+language (`?locale=`, then the profile, then `fr`), with deadlines computed
 from the departure date. The checklist comes from the first available source:
 
 1. the AI checklist stored in the `ai_content` table for the destination, mobility type and language;
@@ -101,29 +101,44 @@ python -m src.app.cli ai-benchmark --chain mistral --destinations 3 --locales fr
 
 Pre-generate the AI content once, review it, and share it as JSON files
 (`src/app/data/ai_content/<kind>.<locale>.json`) that any database can load without an API key.
-Kinds: `checklist` (per destination, mobility type and language), `guide` and `tips` (per
-destination and language). The guide and tips routes only read stored content, they never call
-the AI:
+Kinds: `checklist` and `departure_plan` (per destination, mobility type and language), `guide`
+and `tips` (per destination and language). The guide, tips and departure plan routes only read
+stored content, they never call the AI:
 
 - `GET /destinations/{id}/guide?locale=`: curated sections (French seed) completed by the stored
   AI guide; another language is served only when its AI guide is stored, otherwise French.
   `source` is `curated`, `mixed` or `ai`; emergency contacts and apps always come from the seed.
 - `GET /destinations/{id}/tips?locale=`: saving and cultural tips (empty lists when none stored).
 - `GET /mobilities/{id}/daily-tip`: one tip per day, the same for the whole day.
+- `GET /mobilities/{id}/departure-plan?locale=`: the steps of the last 48 hours before departure
+  (Jour J). `source` is `ai` when a plan is stored for the destination, mobility type and
+  language, otherwise `template` (`src/app/data/departure_plan_templates.json`, 3 languages).
+  The departure date has no time: the plan takes 12:00 (`departureAt`, sent as UTC and read as
+  the local time of the departure day). `dueAt` is `departureAt` minus `hoursBeforeDeparture`,
+  computed by the code; steps are sorted by `dueAt`. Step `id`s are stable so the clients can
+  remember the ticked steps locally (nothing is stored by the API).
 
-Without `?locale=`, the guide and tips use the profile language, then French (the browser
-language is ignored); the daily tip also looks at `Accept-Language`.
+Every route picks the language the same way: `?locale=`, then the profile language, then French.
+The `Accept-Language` header is ignored.
 
 ```bash
 # List the missing content, then generate it (real API calls)
 python -m src.app.cli ai-pregenerate --dry-run
 python -m src.app.cli ai-pregenerate --kinds checklist --locales fr --destination "Lisbonne,Portugal" --max 4 --chain mistral
 python -m src.app.cli ai-pregenerate --kinds guide,tips --locales en-GB,fr,es --chain mistral --concurrency 3
+python -m src.app.cli ai-pregenerate --kinds departure_plan --locales en-GB,fr,es --chain mistral --concurrency 3
 
 # Export the stored content, then load it into another database
 python -m src.app.cli ai-export
 python -m src.app.cli ai-import --keep-existing
 ```
+
+## Budget
+
+`GET /destinations/{id}/budget?lifestyle=` returns the monthly cost of living of a destination.
+`standard` (the default) is the reference data as stored. `economy` and `comfort` apply the
+per-category multipliers of `src/app/core/budget_lifestyle.py`, round each category to the
+nearest euro and add them up. No AI is involved and the chosen lifestyle is not stored.
 
 ## Tests
 
