@@ -80,10 +80,17 @@ invitation links are written to the API log (`[DEV] …`) until emails are sent 
 ## Parcours generation
 
 A mobility's tasks are generated when it is created (`POST /api/v1/mobilities`), from
-`src/app/data/task_templates.json` with deadlines computed from the departure date.
-This works without the Claude API. Set `AI_TASK_GENERATION_ENABLED=true` to try the AI
-checklist first (`ANTHROPIC_MODEL`, default `claude-sonnet-5-5`); the templates remain the
-fallback whenever the AI call fails.
+`src/app/data/task_templates.json` (30 tasks in `en-GB`, `fr` and `es`) with deadlines computed
+from the departure date. This works without any AI provider.
+
+The AI layer (`src/app/services/ai/`) talks to OpenAI-compatible providers (`ollama`, `mistral`,
+`groq`) tried in `AI_PROVIDER_CHAIN` order, with automatic fallback on quota, rate limit or
+outage. It is off by default (`AI_ENABLED=false`); see the `AI_*` block of `.env.example`.
+Compare providers with real API calls (raw answers written to `ai_benchmark_out/`):
+
+```bash
+python -m src.app.cli ai-benchmark --chain mistral --destinations 3 --locales fr --runs 1
+```
 
 ## Tests
 

@@ -3,17 +3,29 @@ import asyncio
 import getpass
 import sys
 from collections.abc import Awaitable, Callable
+from pathlib import Path
 
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from src.app.core.config import settings
+from src.app.core.config import parse_provider_chain, settings
 from src.app.core.exceptions import StudaFlyException
+from src.app.core.locale import SUPPORTED_LOCALES
+from src.app.models.destination import Destination
 from src.app.services import (
     account_service,
     contract_service,
     notification_service,
     platform_admin_service,
 )
+from src.app.services.ai.benchmark import (
+    BenchmarkCase,
+    format_summary,
+    run_benchmark,
+    summarize,
+)
+from src.app.services.ai.prompts.common import MOBILITY_TYPE_NAMES, country_in_english
+from src.app.services.ai.providers import OpenAICompatProvider, provider_configs
 
 
 async def _with_session(action: Callable[[AsyncSession], Awaitable]):
@@ -80,7 +92,72 @@ def run_maintenance(*tasks: str) -> None:
         print(f"{key}: {value}")
 
 
-def main(argv: list[str] | None = None) -> None:
+def _csv(allowed: tuple[str, ...]) -> Callable[[str], list[str]]:
+    canonical = {item.lower(): item for item in allowed}
+
+    def parse(value: str) -> list[str]:
+        names = parse_provider_chain(value)
+        items = [canonical[name] for name in names if name in canonical]
+        if not items or len(items) != len(names):
+            raise argparse.ArgumentTypeError(
+                f"expected a comma-separated list of {', '.join(allowed)}"
+            )
+        return items
+
+    return parse
+
+
+def _positive_int(value: str) -> int:
+    try:
+        number = int(value)
+    except ValueError:
+        number = 0
+    if number < 1:
+        raise argparse.ArgumentTypeError("expected a positive integer")
+    return number
+
+
+def _benchmark_providers(names: list[str]) -> list[OpenAICompatProvider]:
+    configs = provider_configs(settings)
+    providers = []
+    for name in names:
+        config = configs.get(name)
+        if config is None:
+            sys.exit(f"Error: unknown AI provider {name!r} ({', '.join(configs)})")
+        if not config.configured:
+            sys.exit(f"Error: AI provider {name} is not configured (AI_{name.upper()}_* settings)")
+        providers.append(OpenAICompatProvider(config))
+    return providers
+
+
+async def _benchmark_destinations(db: AsyncSession, count: int) -> list[tuple[str, str]]:
+    rows = await db.scalars(
+        select(Destination).order_by(Destination.country, Destination.city).limit(count)
+    )
+    return [(d.city, country_in_english(d.country, d.country_code)) for d in rows]
+
+
+def run_ai_benchmark(args: argparse.Namespace) -> None:
+    providers = _benchmark_providers(args.chain)
+    destinations = asyncio.run(
+        _with_session(lambda db: _benchmark_destinations(db, args.destinations))
+    )
+    if not destinations:
+        sys.exit("Error: the destinations table is empty (run `make seed`)")
+    cases = [
+        BenchmarkCase(city, country, mobility_type, locale, run)
+        for city, country in destinations
+        for mobility_type in args.types
+        for locale in args.locales
+        for run in range(1, args.runs + 1)
+    ]
+    records = asyncio.run(run_benchmark(providers, cases, Path(args.out)))
+    print()
+    print(format_summary(summarize(records)))
+    print(f"\nRaw responses written to {args.out}/")
+
+
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m src.app.cli", description="StudaFly administration commands"
     )
@@ -96,7 +173,31 @@ def main(argv: list[str] | None = None) -> None:
     commands.add_parser(
         "maintenance", help="Daily jobs: contracts, invitations, purge, audit, reminders"
     )
-    args = parser.parse_args(argv)
+    benchmark = commands.add_parser(
+        "ai-benchmark", help="Compare AI providers on checklist generation (real API calls)"
+    )
+    benchmark.add_argument(
+        "--chain",
+        type=_csv(tuple(provider_configs(settings))),
+        default=settings.AI_PROVIDER_CHAIN,
+        help="Comma-separated providers, each tested alone (default: AI_PROVIDER_CHAIN)",
+    )
+    benchmark.add_argument("--destinations", type=_positive_int, default=3)
+    benchmark.add_argument(
+        "--types",
+        type=_csv(tuple(MOBILITY_TYPE_NAMES)),
+        default=",".join(MOBILITY_TYPE_NAMES),
+    )
+    benchmark.add_argument(
+        "--locales", type=_csv(SUPPORTED_LOCALES), default=",".join(SUPPORTED_LOCALES)
+    )
+    benchmark.add_argument("--runs", type=_positive_int, default=1)
+    benchmark.add_argument("--out", default="ai_benchmark_out")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = build_parser().parse_args(argv)
 
     try:
         if args.command == "create-platform-admin":
@@ -109,6 +210,8 @@ def main(argv: list[str] | None = None) -> None:
             run_maintenance("accounts")
         elif args.command == "send-reminders":
             run_maintenance("reminders")
+        elif args.command == "ai-benchmark":
+            run_ai_benchmark(args)
         else:
             run_maintenance("contracts", "invitations", "accounts", "audit", "reminders")
     except StudaFlyException as exc:
