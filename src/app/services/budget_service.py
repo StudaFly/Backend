@@ -2,6 +2,7 @@ from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from src.app.core.budget_lifestyle import DEFAULT_LIFESTYLE, Lifestyle, apply_lifestyle
 from src.app.core.exceptions import NotFoundError
 from src.app.models.destination import Destination
 from src.app.schemas.budget import BudgetCategory, BudgetEstimate
@@ -27,7 +28,25 @@ def _rent_range(rent) -> tuple[float, float]:
     return _range(rent)
 
 
-async def get_budget_estimate(db: AsyncSession, destination_id: UUID) -> BudgetEstimate:
+def _with_lifestyle(
+    breakdown: list[BudgetCategory], lifestyle: Lifestyle
+) -> tuple[list[BudgetCategory], tuple[float, float]]:
+    costs = apply_lifestyle({c.key: (c.amount_min, c.amount_max) for c in breakdown}, lifestyle)
+    scaled = [
+        c.model_copy(
+            update={
+                "amount_min": costs.categories[c.key][0],
+                "amount_max": costs.categories[c.key][1],
+            }
+        )
+        for c in breakdown
+    ]
+    return scaled, costs.total
+
+
+async def get_budget_estimate(
+    db: AsyncSession, destination_id: UUID, lifestyle: Lifestyle = DEFAULT_LIFESTYLE
+) -> BudgetEstimate:
     destination = await db.get(Destination, destination_id)
     if not destination:
         raise NotFoundError("Destination not found")
@@ -47,13 +66,19 @@ async def get_budget_estimate(db: AsyncSession, destination_id: UUID) -> BudgetE
         for key, label, (low, high) in lines
     ]
 
-    total_min, total_max = _range(cost.get("monthly_budget"))
+    if lifestyle == DEFAULT_LIFESTYLE:
+        total_min, total_max = _range(cost.get("monthly_budget"))
+        total_min = total_min or sum(c.amount_min for c in breakdown)
+        total_max = total_max or sum(c.amount_max for c in breakdown)
+    else:
+        breakdown, (total_min, total_max) = _with_lifestyle(breakdown, lifestyle)
     return BudgetEstimate(
         destination_id=destination.id,
         city=destination.city,
         country=destination.country,
-        monthly_total_min=total_min or sum(c.amount_min for c in breakdown),
-        monthly_total_max=total_max or sum(c.amount_max for c in breakdown),
+        lifestyle=lifestyle,
+        monthly_total_min=total_min,
+        monthly_total_max=total_max,
         currency=currency,
         breakdown=breakdown,
     )

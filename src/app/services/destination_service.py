@@ -11,6 +11,7 @@ from src.app.schemas.destination import (
     DestinationFacts,
     DestinationRead,
 )
+from src.app.services import guide_service
 
 
 async def list_all(db: AsyncSession, query: str | None = None) -> list[DestinationRead]:
@@ -53,7 +54,7 @@ async def create(db: AsyncSession, payload: DestinationCreate) -> DestinationRea
     return DestinationRead.model_validate(destination)
 
 
-def to_detail(destination: Destination) -> DestinationDetail:
+def to_detail(destination: Destination, has_guide: bool) -> DestinationDetail:
     return DestinationDetail(
         id=destination.id,
         country=destination.country,
@@ -62,7 +63,7 @@ def to_detail(destination: Destination) -> DestinationDetail:
         summary=destination.summary,
         facts=DestinationFacts.model_validate(destination.facts) if destination.facts else None,
         has_budget=bool(destination.cost_of_living),
-        has_guide=bool(destination.guide_content),
+        has_guide=has_guide,
     )
 
 
@@ -70,4 +71,4 @@ async def get_by_id(db: AsyncSession, destination_id: UUID) -> DestinationDetail
     destination = await db.get(Destination, destination_id)
     if not destination:
         raise NotFoundError("Destination not found")
-    return to_detail(destination)
+    return to_detail(destination, await guide_service.has_guide(db, destination))

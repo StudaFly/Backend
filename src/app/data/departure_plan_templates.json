@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "description": "Plan générique du Jour J (mode dégradé, sans IA). hours_before_departure : heures avant le départ (0 = au départ ou à l'arrivée). title et description : un texte par langue (en-GB, fr, es).",
+  "steps": [
+    {
+      "title": {
+        "en-GB": "Check your ticket and departure time",
+        "fr": "Vérifie ton billet et l'heure de départ",
+        "es": "Comprueba tu billete y la hora de salida"
+      },
+      "description": {
+        "en-GB": "Check the date, time, terminal or station and your name on the ticket. Save the booking on your phone and print a copy.",
+        "fr": "Contrôle la date, l'heure, le terminal ou la gare et ton nom sur le billet. Garde la réservation sur ton téléphone et imprime-la.",
+        "es": "Revisa la fecha, la hora, la terminal o la estación y tu nombre en el billete. Guarda la reserva en el móvil e imprímela."
+      },
+      "category": "practical",
+      "hours_before_departure": 48
+    },
+    {
+      "title": {
+        "en-GB": "Gather your official documents",
+        "fr": "Rassemble tes documents officiels",
+        "es": "Reúne tus documentos oficiales"
+      },
+      "description": {
+        "en-GB": "Passport or ID card, visa or residence permit if you need one, acceptance letter or internship agreement, and your health insurance card.",
+        "fr": "Passeport ou carte d'identité, visa ou titre de séjour si besoin, lettre d'admission ou convention de stage, et carte d'assurance maladie.",
+        "es": "Pasaporte o DNI, visado o permiso de residencia si lo necesitas, carta de admisión o convenio de prácticas y tarjeta sanitaria."
+      },
+      "category": "admin",
+      "hours_before_departure": 48
+    },
+    {
+      "title": {
+        "en-GB": "Make copies of your documents",
+        "fr": "Fais des copies de tes documents",
+        "es": "Haz copias de tus documentos"
+      },
+      "description": {
+        "en-GB": "Keep a digital copy you can reach offline and a paper copy in another bag. They help a lot if something gets lost.",
+        "fr": "Garde une copie numérique accessible hors ligne et une copie papier dans un autre sac. Elles t'aideront beaucoup en cas de perte.",
+        "es": "Guarda una copia digital accesible sin conexión y una copia en papel en otra bolsa. Te ayudarán mucho si pierdes algo."
+      },
+      "category": "admin",
+      "hours_before_departure": 36
+    },
+    {
+      "title": {
+        "en-GB": "Check your bank cards work abroad",
+        "fr": "Vérifie que ta carte bancaire marche à l'étranger",
+        "es": "Comprueba que tu tarjeta funciona en el extranjero"
+      },
+      "description": {
+        "en-GB": "Check your payment and withdrawal limits and tell your bank you are travelling if it asks you to. Take a second card if you can.",
+        "fr": "Vérifie tes plafonds de paiement et de retrait, et préviens ta banque de ton départ si elle le demande. Prends une deuxième carte si tu peux.",
+        "es": "Revisa tus límites de pago y de retirada y avisa a tu banco del viaje si te lo pide. Lleva una segunda tarjeta si puedes."
+      },
+      "category": "finance",
+      "hours_before_departure": 36
+    },
+    {
+      "title": {
+        "en-GB": "Finish packing and check the luggage rules",
+        "fr": "Termine tes bagages et vérifie les règles",
+        "es": "Termina el equipaje y revisa las normas"
+      },
+      "description": {
+        "en-GB": "Check the weight and size allowed by your carrier and the liquids rule for hand luggage. Weigh your suitcase before you leave.",
+        "fr": "Vérifie le poids et les dimensions autorisés par ta compagnie et la règle des liquides en cabine. Pèse ta valise avant de partir.",
+        "es": "Revisa el peso y las medidas que permite tu compañía y la norma de líquidos en cabina. Pesa tu maleta antes de salir."
+      },
+      "category": "practical",
+      "hours_before_departure": 24
+    },
+    {
+      "title": {
+        "en-GB": "Keep some money for your arrival",
+        "fr": "Garde de quoi payer à l'arrivée",
+        "es": "Guarda algo de dinero para la llegada"
+      },
+      "description": {
+        "en-GB": "Have a working card and a little cash in the local currency for your first journey and your first meal.",
+        "fr": "Prévois une carte qui fonctionne et un peu d'argent liquide en monnaie locale pour ton premier trajet et ton premier repas.",
+        "es": "Lleva una tarjeta que funcione y algo de efectivo en moneda local para tu primer trayecto y tu primera comida."
+      },
+      "category": "finance",
+      "hours_before_departure": 24
+    },
+    {
+      "title": {
+        "en-GB": "Put your medicines in your hand luggage",
+        "fr": "Mets tes médicaments dans ton bagage à main",
+        "es": "Lleva tus medicamentos en el equipaje de mano"
+      },
+      "description": {
+        "en-GB": "Keep your usual medicines, your prescriptions and your insurance details with you, not in the hold.",
+        "fr": "Garde sur toi tes traitements habituels, tes ordonnances et les informations de ton assurance, pas en soute.",
+        "es": "Lleva contigo tus medicamentos habituales, tus recetas y los datos de tu seguro, no en la bodega."
+      },
+      "category": "health",
+      "hours_before_departure": 24
+    },
+    {
+      "title": {
+        "en-GB": "Check in online if you can",
+        "fr": "Enregistre-toi en ligne si c'est possible",
+        "es": "Haz el check-in en línea si puedes"
+      },
+      "description": {
+        "en-GB": "Online check-in saves time at the airport. Download your boarding pass and keep it on your phone.",
+        "fr": "L'enregistrement en ligne te fait gagner du temps à l'aéroport. Télécharge ta carte d'embarquement sur ton téléphone.",
+        "es": "El check-in en línea te ahorra tiempo en el aeropuerto. Descarga tu tarjeta de embarque en el móvil."
+      },
+      "category": "practical",
+      "hours_before_departure": 24
+    },
+    {
+      "title": {
+        "en-GB": "Confirm your arrival with your accommodation",
+        "fr": "Confirme ton arrivée à ton logement",
+        "es": "Confirma tu llegada con tu alojamiento"
+      },
+      "description": {
+        "en-GB": "Tell your landlord or residence when you will arrive and check how you will get the keys, especially late in the evening.",
+        "fr": "Indique ton heure d'arrivée à ton propriétaire ou à ta résidence et vérifie comment récupérer les clés, surtout tard le soir.",
+        "es": "Avisa a tu casero o a tu residencia de tu hora de llegada y comprueba cómo recoger las llaves, sobre todo por la noche."
+      },
+      "category": "housing",
+      "hours_before_departure": 12
+    },
+    {
+      "title": {
+        "en-GB": "Plan your journey to the airport or station",
+        "fr": "Prépare ton trajet vers l'aéroport ou la gare",
+        "es": "Prepara el trayecto al aeropuerto o la estación"
+      },
+      "description": {
+        "en-GB": "Choose how you will get there and leave some margin for delays. Charge your phone and pack a charger in your hand luggage.",
+        "fr": "Choisis comment t'y rendre et garde de la marge en cas de retard. Charge ton téléphone et prends un chargeur en cabine.",
+        "es": "Decide cómo llegarás y deja margen por si hay retrasos. Carga el móvil y lleva un cargador en el equipaje de mano."
+      },
+      "category": "practical",
+      "hours_before_departure": 12
+    },
+    {
+      "title": {
+        "en-GB": "Get to the airport or station early",
+        "fr": "Arrive en avance à l'aéroport ou à la gare",
+        "es": "Llega con antelación al aeropuerto o la estación"
+      },
+      "description": {
+        "en-GB": "Leave time for bag drop and security checks. Keep your documents and boarding pass within easy reach.",
+        "fr": "Garde du temps pour le dépôt des bagages et les contrôles. Garde tes documents et ta carte d'embarquement à portée de main.",
+        "es": "Deja tiempo para facturar y pasar los controles. Ten tus documentos y la tarjeta de embarque a mano."
+      },
+      "category": "practical",
+      "hours_before_departure": 3
+    },
+    {
+      "title": {
+        "en-GB": "Get connected and tell your family you arrived",
+        "fr": "Connecte-toi et préviens tes proches",
+        "es": "Conéctate y avisa a tu familia"
+      },
+      "description": {
+        "en-GB": "Turn on mobile data or get a local SIM card, then send a message to your family to let them know you arrived safely.",
+        "fr": "Active tes données mobiles ou prends une carte SIM locale, puis envoie un message à tes proches pour leur dire que le voyage s'est bien passé.",
+        "es": "Activa los datos móviles o consigue una tarjeta SIM local y manda un mensaje a tu familia para decir que has llegado bien."
+      },
+      "category": "practical",
+      "hours_before_departure": 0
+    },
+    {
+      "title": {
+        "en-GB": "Get to your accommodation by local transport",
+        "fr": "Rejoins ton logement en transports locaux",
+        "es": "Llega a tu alojamiento en transporte local"
+      },
+      "description": {
+        "en-GB": "Use the official transport from the airport or station and check the route before you leave the terminal.",
+        "fr": "Utilise les transports officiels depuis l'aéroport ou la gare et vérifie l'itinéraire avant de quitter le terminal.",
+        "es": "Usa el transporte oficial desde el aeropuerto o la estación y comprueba la ruta antes de salir de la terminal."
+      },
+      "category": "housing",
+      "hours_before_departure": 0
+    }
+  ]
+}

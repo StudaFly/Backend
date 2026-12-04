@@ -1,5 +1,6 @@
 import uuid
 
+from src.app.core.budget_lifestyle import Lifestyle
 from src.app.schemas.common import StudaFlyBaseModel
 
 
@@ -15,6 +16,7 @@ class BudgetEstimate(StudaFlyBaseModel):
     destination_id: uuid.UUID
     city: str
     country: str
+    lifestyle: Lifestyle
     monthly_total_min: float
     monthly_total_max: float
     currency: str = "EUR"

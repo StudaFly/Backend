@@ -51,6 +51,12 @@ async def _ai_guide(db: AsyncSession, destination_id: UUID, locale: str) -> Guid
         return None
 
 
+async def has_guide(db: AsyncSession, destination: Destination) -> bool:
+    if destination.guide_content:
+        return True
+    return await _ai_guide(db, destination.id, CURATED_LOCALE) is not None
+
+
 def _curated_sections(curated: dict) -> dict[str, str]:
     return {
         key: curated[key]

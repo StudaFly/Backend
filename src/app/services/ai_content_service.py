@@ -18,10 +18,20 @@ from src.app.services.ai import quota
 from src.app.services.ai.errors import AIUnavailable
 from src.app.services.ai.prompts.checklist import CHECKLIST_PROMPT_VERSION, build_checklist_request
 from src.app.services.ai.prompts.common import country_in_english
+from src.app.services.ai.prompts.departure_plan import (
+    DEPARTURE_PLAN_PROMPT_VERSION,
+    build_departure_plan_request,
+)
 from src.app.services.ai.prompts.guide import GUIDE_PROMPT_VERSION, build_guide_request
 from src.app.services.ai.prompts.tips import TIPS_PROMPT_VERSION, build_tips_request
 from src.app.services.ai.router import get_router
-from src.app.services.ai.schemas import ChecklistPayload, ContentModel, GuidePayload, TipsPayload
+from src.app.services.ai.schemas import (
+    ChecklistPayload,
+    ContentModel,
+    DeparturePlanPayload,
+    GuidePayload,
+    TipsPayload,
+)
 from src.app.services.ai.types import AIRequest
 
 logger = logging.getLogger(__name__)
@@ -53,6 +63,12 @@ def _tips_request(destination: Destination, mobility_type: str, locale: str) -> 
     return build_tips_request(destination.city, _country(destination), locale)
 
 
+def _departure_plan_request(destination: Destination, mobility_type: str, locale: str) -> AIRequest:
+    return build_departure_plan_request(
+        destination.city, _country(destination), mobility_type, locale
+    )
+
+
 KINDS: dict[str, ContentKind] = {
     "checklist": ContentKind(
         prompt_version=CHECKLIST_PROMPT_VERSION,
@@ -71,6 +87,12 @@ KINDS: dict[str, ContentKind] = {
         schema=TipsPayload,
         build_request=_tips_request,
         per_mobility_type=False,
+    ),
+    "departure_plan": ContentKind(
+        prompt_version=DEPARTURE_PLAN_PROMPT_VERSION,
+        schema=DeparturePlanPayload,
+        build_request=_departure_plan_request,
+        per_mobility_type=True,
     ),
 }
 
