@@ -26,15 +26,30 @@ from src.app.services.ai.benchmark import (
 )
 from src.app.services.ai.prompts.common import MOBILITY_TYPE_NAMES, country_in_english
 from src.app.services.ai.providers import OpenAICompatProvider, provider_configs
+from src.app.services.ai.router import AIRouter, build_router
+from src.app.services.ai_content_service import KINDS
+from src.app.services.ai_content_tools import (
+    AI_CONTENT_DIR,
+    export_content,
+    import_content,
+    pregenerate,
+)
+
+
+async def _with_sessions(action: Callable[[async_sessionmaker[AsyncSession]], Awaitable]):
+    engine = create_async_engine(settings.DATABASE_URL)
+    try:
+        return await action(async_sessionmaker(engine, expire_on_commit=False))
+    finally:
+        await engine.dispose()
 
 
 async def _with_session(action: Callable[[AsyncSession], Awaitable]):
-    engine = create_async_engine(settings.DATABASE_URL)
-    try:
-        async with async_sessionmaker(engine, expire_on_commit=False)() as db:
+    async def run(sessions: async_sessionmaker[AsyncSession]):
+        async with sessions() as db:
             return await action(db)
-    finally:
-        await engine.dispose()
+
+    return await _with_sessions(run)
 
 
 def _read_password() -> str:
@@ -157,6 +172,71 @@ def run_ai_benchmark(args: argparse.Namespace) -> None:
     print(f"\nRaw responses written to {args.out}/")
 
 
+def _destination_pair(value: str) -> tuple[str, str]:
+    city, separator, country = value.partition(",")
+    if not separator or not city.strip() or not country.strip():
+        raise argparse.ArgumentTypeError('expected "City,Country"')
+    return city.strip(), country.strip()
+
+
+def _content_router(chain: list[str]) -> AIRouter:
+    router = build_router(settings.model_copy(update={"AI_PROVIDER_CHAIN": ",".join(chain)}))
+    if not router.providers:
+        sys.exit(f"Error: no configured AI provider in {','.join(chain)} (AI_<NAME>_* settings)")
+    return router
+
+
+def run_ai_pregenerate(args: argparse.Namespace) -> None:
+    router = None if args.dry_run else _content_router(args.chain)
+    report = asyncio.run(
+        _with_sessions(
+            lambda sessions: pregenerate(
+                sessions,
+                router,
+                kinds=args.kinds,
+                locales=args.locales,
+                types=args.types,
+                destinations=args.destination,
+                concurrency=args.concurrency,
+                max_items=args.max,
+                force=args.force,
+                dry_run=args.dry_run,
+            )
+        )
+    )
+    for label in report.unknown_destinations:
+        print(f"unknown destination: {label}")
+    if args.dry_run:
+        print(f"planned: {report.planned}")
+    print(f"generated: {report.generated}")
+    print(f"skipped: {report.skipped}")
+    print(f"failed: {report.failed}")
+    print(f"duration: {report.duration_s:.1f} s")
+
+
+def run_ai_export(args: argparse.Namespace) -> None:
+    paths = asyncio.run(
+        _with_session(
+            lambda db: export_content(db, Path(args.out), kinds=args.kinds, locales=args.locales)
+        )
+    )
+    for path in paths:
+        print(f"written: {path}")
+
+
+def run_ai_import(args: argparse.Namespace) -> None:
+    report = asyncio.run(
+        _with_session(
+            lambda db: import_content(db, Path(args.in_dir), keep_existing=args.keep_existing)
+        )
+    )
+    for label in report.unknown_destinations:
+        print(f"unknown destination: {label}")
+    print(f"imported: {report.imported}")
+    print(f"skipped: {report.skipped}")
+    print(f"invalid: {report.invalid}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m src.app.cli", description="StudaFly administration commands"
@@ -193,6 +273,44 @@ def build_parser() -> argparse.ArgumentParser:
     )
     benchmark.add_argument("--runs", type=_positive_int, default=1)
     benchmark.add_argument("--out", default="ai_benchmark_out")
+
+    kinds = _csv(tuple(KINDS))
+    locales = _csv(SUPPORTED_LOCALES)
+    generate = commands.add_parser(
+        "ai-pregenerate", help="Generate and store the missing AI content (real API calls)"
+    )
+    generate.add_argument("--kinds", type=kinds, default=",".join(KINDS))
+    generate.add_argument("--locales", type=locales, default=",".join(SUPPORTED_LOCALES))
+    generate.add_argument(
+        "--types", type=_csv(tuple(MOBILITY_TYPE_NAMES)), default=",".join(MOBILITY_TYPE_NAMES)
+    )
+    generate.add_argument(
+        "--destination",
+        type=_destination_pair,
+        action="append",
+        help='"City,Country" as stored in the destinations table (repeatable)',
+    )
+    generate.add_argument(
+        "--chain",
+        type=_csv(tuple(provider_configs(settings))),
+        default=settings.AI_PROVIDER_CHAIN,
+        help="Comma-separated providers with fallback (default: AI_PROVIDER_CHAIN)",
+    )
+    generate.add_argument("--concurrency", type=_positive_int, default=1)
+    generate.add_argument("--max", type=_positive_int)
+    generate.add_argument("--force", action="store_true", help="Regenerate existing content")
+    generate.add_argument("--dry-run", action="store_true", help="List the work, call nothing")
+
+    export = commands.add_parser("ai-export", help="Write the stored AI content to JSON files")
+    export.add_argument("--out", default=str(AI_CONTENT_DIR))
+    export.add_argument("--kinds", type=kinds, default=",".join(KINDS))
+    export.add_argument("--locales", type=locales, default=",".join(SUPPORTED_LOCALES))
+
+    load = commands.add_parser("ai-import", help="Load AI content JSON files into the database")
+    load.add_argument("--in", dest="in_dir", default=str(AI_CONTENT_DIR))
+    load.add_argument(
+        "--keep-existing", action="store_true", help="Do not overwrite content already stored"
+    )
     return parser
 
 
@@ -212,6 +330,12 @@ def main(argv: list[str] | None = None) -> None:
             run_maintenance("reminders")
         elif args.command == "ai-benchmark":
             run_ai_benchmark(args)
+        elif args.command == "ai-pregenerate":
+            run_ai_pregenerate(args)
+        elif args.command == "ai-export":
+            run_ai_export(args)
+        elif args.command == "ai-import":
+            run_ai_import(args)
         else:
             run_maintenance("contracts", "invitations", "accounts", "audit", "reminders")
     except StudaFlyException as exc:

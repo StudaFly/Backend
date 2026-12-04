@@ -79,9 +79,16 @@ invitation links are written to the API log (`[DEV] …`) until emails are sent 
 
 ## Parcours generation
 
-A mobility's tasks are generated when it is created (`POST /api/v1/mobilities`), from
-`src/app/data/task_templates.json` (30 tasks in `en-GB`, `fr` and `es`) with deadlines computed
-from the departure date. This works without any AI provider.
+A mobility's tasks are generated when it is created (`POST /api/v1/mobilities`), in the user's
+language (`?locale=`, then the profile, then `Accept-Language`, then `fr`), with deadlines computed
+from the departure date. The checklist comes from the first available source:
+
+1. the AI checklist stored in the `ai_content` table for the destination, mobility type and language;
+2. the AI, when `AI_ENABLED=true`, within `AI_SYNC_BUDGET_S` seconds (the result is stored);
+3. `src/app/data/task_templates.json` (30 tasks in `en-GB`, `fr` and `es`).
+
+When the AI misses, the generation is retried in the background and later mobilities use it.
+The app works without any AI provider.
 
 The AI layer (`src/app/services/ai/`) talks to OpenAI-compatible providers (`ollama`, `mistral`,
 `groq`) tried in `AI_PROVIDER_CHAIN` order, with automatic fallback on quota, rate limit or
@@ -90,6 +97,19 @@ Compare providers with real API calls (raw answers written to `ai_benchmark_out/
 
 ```bash
 python -m src.app.cli ai-benchmark --chain mistral --destinations 3 --locales fr --runs 1
+```
+
+Pre-generate the AI content once, review it, and share it as JSON files
+(`src/app/data/ai_content/<kind>.<locale>.json`) that any database can load without an API key:
+
+```bash
+# List the missing content, then generate it (real API calls)
+python -m src.app.cli ai-pregenerate --dry-run
+python -m src.app.cli ai-pregenerate --locales fr --destination "Lisbonne,Portugal" --max 4 --chain mistral
+
+# Export the stored content, then load it into another database
+python -m src.app.cli ai-export
+python -m src.app.cli ai-import --keep-existing
 ```
 
 ## Tests
