@@ -78,6 +78,9 @@ Every demo account uses the password printed by `make seed-roles-demo`. Password
 invitation links are written to the API log (`[DEV] …`) until emails are sent through SES.
 `MFA_ENCRYPTION_KEY` (Fernet key) is required in production.
 
+Documents space (encrypted storage, R2 setup, key rotation, GDPR): see
+[docs/documents-storage.md](docs/documents-storage.md).
+
 ## Parcours generation
 
 A mobility's tasks are generated when it is created (`POST /api/v1/mobilities`), from
