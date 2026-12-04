@@ -98,6 +98,7 @@ async def export_user(db: AsyncSession, user: User) -> dict:
             "account_type": user.account_type.value,
             "email_verified": user.email_verified,
             "enable_notifications": user.enable_notifications,
+            "locale": user.locale,
             "created_at": _iso(user.created_at),
             "last_login_at": _iso(user.last_login_at),
         },
