@@ -100,12 +100,25 @@ python -m src.app.cli ai-benchmark --chain mistral --destinations 3 --locales fr
 ```
 
 Pre-generate the AI content once, review it, and share it as JSON files
-(`src/app/data/ai_content/<kind>.<locale>.json`) that any database can load without an API key:
+(`src/app/data/ai_content/<kind>.<locale>.json`) that any database can load without an API key.
+Kinds: `checklist` (per destination, mobility type and language), `guide` and `tips` (per
+destination and language). The guide and tips routes only read stored content, they never call
+the AI:
+
+- `GET /destinations/{id}/guide?locale=`: curated sections (French seed) completed by the stored
+  AI guide; another language is served only when its AI guide is stored, otherwise French.
+  `source` is `curated`, `mixed` or `ai`; emergency contacts and apps always come from the seed.
+- `GET /destinations/{id}/tips?locale=`: saving and cultural tips (empty lists when none stored).
+- `GET /mobilities/{id}/daily-tip`: one tip per day, the same for the whole day.
+
+Without `?locale=`, the guide and tips use the profile language, then French (the browser
+language is ignored); the daily tip also looks at `Accept-Language`.
 
 ```bash
 # List the missing content, then generate it (real API calls)
 python -m src.app.cli ai-pregenerate --dry-run
-python -m src.app.cli ai-pregenerate --locales fr --destination "Lisbonne,Portugal" --max 4 --chain mistral
+python -m src.app.cli ai-pregenerate --kinds checklist --locales fr --destination "Lisbonne,Portugal" --max 4 --chain mistral
+python -m src.app.cli ai-pregenerate --kinds guide,tips --locales en-GB,fr,es --chain mistral --concurrency 3
 
 # Export the stored content, then load it into another database
 python -m src.app.cli ai-export

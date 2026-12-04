@@ -48,3 +48,10 @@ async def get_request_locale(
         user_locale=user.locale if user else None,
         accept_language=accept_language,
     )
+
+
+async def get_content_locale(
+    locale: str | None = Query(default=None),
+    user=Depends(get_optional_user),
+) -> str:
+    return resolve_locale(explicit=locale, user_locale=user.locale if user else None)
