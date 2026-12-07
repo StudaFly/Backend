@@ -28,7 +28,7 @@ def _store(db, destination, **overrides):
         "mobility_type": "erasmus",
         "prompt_version": CHECKLIST_PROMPT_VERSION,
         "payload": checklist_data(),
-        "provider": "mistral",
+        "provider": "ollama",
         "model": "small",
         **overrides,
     }

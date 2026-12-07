@@ -64,17 +64,17 @@ def _router(providers, cache, clock) -> AIRouter:
 
 
 async def test_first_provider_answers(cache, clock):
-    first = FakeProvider("mistral", [ai_result("mistral")])
+    first = FakeProvider("cloud", [ai_result("cloud")])
     second = FakeProvider("groq", [ai_result("groq")])
 
     result = await _router([first, second], cache, clock).generate(REQUEST)
 
-    assert result.provider == "mistral"
+    assert result.provider == "cloud"
     assert second.calls == []
 
 
 async def test_chain_order_on_failure(cache, clock):
-    first = FakeProvider("mistral", [AIProviderUnavailable("down")])
+    first = FakeProvider("cloud", [AIProviderUnavailable("down")])
     second = FakeProvider("groq", [ai_result("groq")])
 
     result = await _router([first, second], cache, clock).generate(REQUEST)
@@ -85,11 +85,11 @@ async def test_chain_order_on_failure(cache, clock):
 
 async def test_sync_mode_skips_background_only_providers(cache, clock):
     ollama = FakeProvider("ollama", [ai_result("ollama")], background_only=True)
-    mistral = FakeProvider("mistral", [ai_result("mistral")])
+    cloud = FakeProvider("cloud", [ai_result("cloud")])
 
-    result = await _router([ollama, mistral], cache, clock).generate(REQUEST, budget_s=8)
+    result = await _router([ollama, cloud], cache, clock).generate(REQUEST, budget_s=8)
 
-    assert result.provider == "mistral"
+    assert result.provider == "cloud"
     assert ollama.calls == []
 
 
@@ -103,7 +103,7 @@ async def test_background_mode_uses_every_provider_with_its_own_timeout(cache, c
 
 
 async def test_sync_timeout_is_capped_by_the_remaining_budget(cache, clock):
-    first = FakeProvider("mistral", [AITimeout("slow")], clock=clock, duration_s=5)
+    first = FakeProvider("cloud", [AITimeout("slow")], clock=clock, duration_s=5)
     second = FakeProvider("groq", [ai_result("groq")], timeout_s=60)
 
     await _router([first, second], cache, clock).generate(REQUEST, budget_s=8)
@@ -113,7 +113,7 @@ async def test_sync_timeout_is_capped_by_the_remaining_budget(cache, clock):
 
 
 async def test_provider_timeout_is_kept_when_shorter_than_the_budget(cache, clock):
-    provider = FakeProvider("mistral", [ai_result()], timeout_s=4)
+    provider = FakeProvider("cloud", [ai_result()], timeout_s=4)
 
     await _router([provider], cache, clock).generate(REQUEST, budget_s=8)
 
@@ -121,7 +121,7 @@ async def test_provider_timeout_is_kept_when_shorter_than_the_budget(cache, cloc
 
 
 async def test_exhausted_budget_stops_the_chain(cache, clock):
-    first = FakeProvider("mistral", [AIProviderUnavailable("down")], clock=clock, duration_s=7.5)
+    first = FakeProvider("cloud", [AIProviderUnavailable("down")], clock=clock, duration_s=7.5)
     second = FakeProvider("groq", [ai_result("groq")])
 
     with pytest.raises(AIUnavailable) as error:
@@ -132,31 +132,31 @@ async def test_exhausted_budget_stops_the_chain(cache, clock):
 
 
 async def test_invalid_output_is_retried_once_with_a_json_reminder(cache, clock):
-    provider = FakeProvider("mistral", [AIInvalidOutput("schema"), ai_result("mistral")])
+    provider = FakeProvider("cloud", [AIInvalidOutput("schema"), ai_result("cloud")])
 
     result = await _router([provider], cache, clock).generate(REQUEST)
 
-    assert result.provider == "mistral"
+    assert result.provider == "cloud"
     assert provider.calls[0][0] == REQUEST
     assert provider.calls[1][0].user == REQUEST.user + JSON_REMINDER
     assert provider.calls[1][0].system == REQUEST.system
-    assert "ai:cooldown:mistral" not in cache.store
+    assert "ai:cooldown:cloud" not in cache.store
 
 
 async def test_second_invalid_output_moves_to_the_next_provider(cache, clock):
-    first = FakeProvider("mistral", [AIInvalidOutput("schema"), AIInvalidOutput("invalid_json")])
+    first = FakeProvider("cloud", [AIInvalidOutput("schema"), AIInvalidOutput("invalid_json")])
     second = FakeProvider("groq", [ai_result("groq")])
 
     result = await _router([first, second], cache, clock).generate(REQUEST)
 
     assert result.provider == "groq"
     assert len(first.calls) == 2
-    assert "ai:cooldown:mistral" not in cache.store
+    assert "ai:cooldown:cloud" not in cache.store
 
 
 async def test_retry_needs_budget(cache, clock):
     provider = FakeProvider(
-        "mistral", [AIInvalidOutput("schema"), ai_result()], clock=clock, duration_s=7.5
+        "cloud", [AIInvalidOutput("schema"), ai_result()], clock=clock, duration_s=7.5
     )
 
     with pytest.raises(AIUnavailable) as error:
@@ -164,8 +164,8 @@ async def test_retry_needs_budget(cache, clock):
 
     assert len(provider.calls) == 1
     assert error.value.attempts == [
-        ("mistral", "invalid_output:schema"),
-        ("mistral", "budget_exhausted"),
+        ("cloud", "invalid_output:schema"),
+        ("cloud", "budget_exhausted"),
     ]
 
 
@@ -181,16 +181,16 @@ async def test_retry_needs_budget(cache, clock):
     ],
 )
 async def test_cooldown_after_failure(error, ttl, cache, clock):
-    provider = FakeProvider("mistral", [error])
+    provider = FakeProvider("cloud", [error])
 
     with pytest.raises(AIUnavailable):
         await _router([provider], cache, clock).generate(REQUEST)
 
-    assert cache.ttls["ai:cooldown:mistral"] == ttl
+    assert cache.ttls["ai:cooldown:cloud"] == ttl
 
 
 async def test_provider_in_cooldown_is_skipped_then_used_again(cache, clock):
-    provider = FakeProvider("mistral", [AIQuotaExhausted("quota"), ai_result("mistral")])
+    provider = FakeProvider("cloud", [AIQuotaExhausted("quota"), ai_result("cloud")])
     router = _router([provider], cache, clock)
 
     with pytest.raises(AIUnavailable):
@@ -198,33 +198,33 @@ async def test_provider_in_cooldown_is_skipped_then_used_again(cache, clock):
     with pytest.raises(AIUnavailable) as error:
         await router.generate(REQUEST)
 
-    assert error.value.attempts == [("mistral", "cooldown")]
+    assert error.value.attempts == [("cloud", "cooldown")]
     assert len(provider.calls) == 1
 
     clock.advance(3601)
     result = await router.generate(REQUEST)
 
-    assert result.provider == "mistral"
+    assert result.provider == "cloud"
     assert len(provider.calls) == 2
 
 
 async def test_failure_backoff_doubles_up_to_600_seconds(cache, clock):
-    provider = FakeProvider("mistral", [AIProviderUnavailable("down")] * 7)
+    provider = FakeProvider("cloud", [AIProviderUnavailable("down")] * 7)
     router = _router([provider], cache, clock)
     cooldowns = []
 
     for _ in range(7):
         with pytest.raises(AIUnavailable):
             await router.generate(REQUEST)
-        cooldowns.append(cache.ttls["ai:cooldown:mistral"])
-        await cache.delete("ai:cooldown:mistral")
+        cooldowns.append(cache.ttls["ai:cooldown:cloud"])
+        await cache.delete("ai:cooldown:cloud")
 
     assert cooldowns == [30, 60, 120, 240, 480, 600, 600]
-    assert cache.store["ai:fail:mistral"] == "7"
+    assert cache.store["ai:fail:cloud"] == "7"
 
 
 async def test_success_resets_the_failure_counter(cache, clock):
-    provider = FakeProvider("mistral", [AIProviderUnavailable("down"), ai_result()])
+    provider = FakeProvider("cloud", [AIProviderUnavailable("down"), ai_result()])
     router = _router([provider], cache, clock)
 
     with pytest.raises(AIUnavailable):
@@ -232,11 +232,11 @@ async def test_success_resets_the_failure_counter(cache, clock):
     clock.advance(31)
     await router.generate(REQUEST)
 
-    assert "ai:fail:mistral" not in cache.store
+    assert "ai:fail:cloud" not in cache.store
 
 
 async def test_failure_counter_expires_after_its_window(cache, clock):
-    provider = FakeProvider("mistral", [AIProviderUnavailable("down")] * 2)
+    provider = FakeProvider("cloud", [AIProviderUnavailable("down")] * 2)
     router = _router([provider], cache, clock)
 
     with pytest.raises(AIUnavailable):
@@ -245,32 +245,32 @@ async def test_failure_counter_expires_after_its_window(cache, clock):
     with pytest.raises(AIUnavailable):
         await router.generate(REQUEST)
 
-    assert cache.ttls["ai:cooldown:mistral"] == 30
+    assert cache.ttls["ai:cooldown:cloud"] == 30
 
 
 async def test_unavailable_lists_every_attempt(cache, clock):
     ollama = FakeProvider("ollama", [], background_only=True)
-    mistral = FakeProvider("mistral", [AIQuotaExhausted("quota")])
+    cloud = FakeProvider("cloud", [AIQuotaExhausted("quota")])
     groq = FakeProvider("groq", [AIRateLimited("slow")])
 
     with pytest.raises(AIUnavailable) as error:
-        await _router([ollama, mistral, groq], cache, clock).generate(REQUEST, budget_s=8)
+        await _router([ollama, cloud, groq], cache, clock).generate(REQUEST, budget_s=8)
 
     assert error.value.attempts == [
         ("ollama", "background_only"),
-        ("mistral", "quota_exhausted"),
+        ("cloud", "quota_exhausted"),
         ("groq", "rate_limited"),
     ]
 
 
 async def test_unexpected_provider_errors_become_unavailable(cache, clock):
-    provider = FakeProvider("mistral", [RuntimeError("boom")])
+    provider = FakeProvider("cloud", [RuntimeError("boom")])
 
     with pytest.raises(AIUnavailable) as error:
         await _router([provider], cache, clock).generate(REQUEST)
 
-    assert error.value.attempts == [("mistral", "RuntimeError")]
-    assert cache.ttls["ai:cooldown:mistral"] == 30
+    assert error.value.attempts == [("cloud", "RuntimeError")]
+    assert cache.ttls["ai:cooldown:cloud"] == 30
 
 
 async def test_no_provider(cache, clock):
@@ -281,7 +281,7 @@ async def test_no_provider(cache, clock):
 
 
 async def test_cache_down_fails_open(clock, caplog):
-    first = FakeProvider("mistral", [AIProviderUnavailable("down")])
+    first = FakeProvider("cloud", [AIProviderUnavailable("down")])
     second = FakeProvider("groq", [AIQuotaExhausted("quota")])
     third = FakeProvider("ollama", [ai_result("ollama")])
 
@@ -293,7 +293,7 @@ async def test_cache_down_fails_open(clock, caplog):
 
 
 async def test_cache_down_still_raises_only_unavailable(clock):
-    provider = FakeProvider("mistral", [AITimeout("slow")])
+    provider = FakeProvider("cloud", [AITimeout("slow")])
 
     with pytest.raises(AIUnavailable):
         await _router([provider], BrokenCache(), clock).generate(REQUEST)
@@ -305,15 +305,14 @@ def _settings(**values) -> Settings:
 
 def test_build_router_follows_the_chain_and_skips_unconfigured_providers(caplog):
     config = _settings(
-        AI_PROVIDER_CHAIN="groq, gemini, mistral, ollama",
-        AI_GROQ_API_KEY="groq-key",
-        AI_MISTRAL_API_KEY="",
+        AI_PROVIDER_CHAIN="groq, gemini, ollama",
+        AI_GROQ_API_KEY="",
     )
 
     with caplog.at_level(logging.WARNING):
         router = build_router(config)
 
-    assert [p.name for p in router.providers] == ["groq", "ollama"]
+    assert [p.name for p in router.providers] == ["ollama"]
     warnings = [r.getMessage() for r in caplog.records if r.levelno == logging.WARNING]
     assert len(warnings) == 1
     assert "gemini" in warnings[0]

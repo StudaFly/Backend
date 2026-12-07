@@ -20,7 +20,7 @@ from src.app.services.ai.types import AIRequest, AIResult
 
 logger = logging.getLogger(__name__)
 
-PROVIDER_REQUIRES_KEY = {"ollama": False, "mistral": True, "groq": True}
+PROVIDER_REQUIRES_KEY = {"ollama": False, "groq": True}
 
 _QUOTA_429_WORDS = ("per day", "daily", "quota", "credit")
 _QUOTA_WORDS = ("credit", "balance", "billing", "insufficient", "quota")

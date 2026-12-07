@@ -90,13 +90,15 @@ from the departure date. The checklist comes from the first available source:
 When the AI misses, the generation is retried in the background and later mobilities use it.
 The app works without any AI provider.
 
-The AI layer (`src/app/services/ai/`) talks to OpenAI-compatible providers (`ollama`, `mistral`,
-`groq`) tried in `AI_PROVIDER_CHAIN` order, with automatic fallback on quota, rate limit or
-outage. It is off by default (`AI_ENABLED=false`); see the `AI_*` block of `.env.example`.
+The AI layer (`src/app/services/ai/`) talks to free OpenAI-compatible providers, tried in
+`AI_PROVIDER_CHAIN` order with automatic fallback on quota, rate limit or outage: `groq` (free
+API key, rate-limited) and `ollama` (local model, background only). It is off by default
+(`AI_ENABLED=false`); see the `AI_*` block of `.env.example`. The local Qwen model thinks before
+answering, so `AI_OLLAMA_EXTRA_BODY` raises its `max_tokens` to 32768.
 Compare providers with real API calls (raw answers written to `ai_benchmark_out/`):
 
 ```bash
-python -m src.app.cli ai-benchmark --chain mistral --destinations 3 --locales fr --runs 1
+python -m src.app.cli ai-benchmark --chain groq,ollama --destinations 3 --locales fr --runs 1
 ```
 
 Pre-generate the AI content once, review it, and share it as JSON files
@@ -124,9 +126,9 @@ The `Accept-Language` header is ignored.
 ```bash
 # List the missing content, then generate it (real API calls)
 python -m src.app.cli ai-pregenerate --dry-run
-python -m src.app.cli ai-pregenerate --kinds checklist --locales fr --destination "Lisbonne,Portugal" --max 4 --chain mistral
-python -m src.app.cli ai-pregenerate --kinds guide,tips --locales en-GB,fr,es --chain mistral --concurrency 3
-python -m src.app.cli ai-pregenerate --kinds departure_plan --locales en-GB,fr,es --chain mistral --concurrency 3
+python -m src.app.cli ai-pregenerate --kinds checklist --locales fr --destination "Lisbonne,Portugal" --max 4 --chain ollama
+python -m src.app.cli ai-pregenerate --kinds guide,tips --locales en-GB,fr,es --chain ollama
+python -m src.app.cli ai-pregenerate --kinds departure_plan --locales en-GB,fr,es --chain ollama
 
 # Export the stored content, then load it into another database
 python -m src.app.cli ai-export

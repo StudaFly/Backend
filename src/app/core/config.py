@@ -43,7 +43,7 @@ class Settings(BaseSettings):
     REDIS_URL: str = "redis://localhost:6379/0"
 
     AI_ENABLED: bool = False
-    AI_PROVIDER_CHAIN: str = "mistral,groq"
+    AI_PROVIDER_CHAIN: str = "groq"
     AI_SYNC_BUDGET_S: float = 8
     AI_USER_DAILY_LIMIT: int = 10
     AI_GLOBAL_DAILY_LIMIT: int = 300
@@ -52,16 +52,8 @@ class Settings(BaseSettings):
     AI_OLLAMA_MODEL: str = "qwen3.6:35b"
     AI_OLLAMA_TIMEOUT_S: float = 300
     AI_OLLAMA_RESPONSE_FORMAT: ResponseFormat = "json_schema"
-    AI_OLLAMA_EXTRA_BODY: str = "{}"
+    AI_OLLAMA_EXTRA_BODY: str = '{"max_tokens": 32768}'
     AI_OLLAMA_BACKGROUND_ONLY: bool = True
-
-    AI_MISTRAL_BASE_URL: str = "https://api.mistral.ai/v1"
-    AI_MISTRAL_API_KEY: str = ""
-    AI_MISTRAL_MODEL: str = "mistral-small-latest"
-    AI_MISTRAL_TIMEOUT_S: float = 60
-    AI_MISTRAL_RESPONSE_FORMAT: ResponseFormat = "json_schema"
-    AI_MISTRAL_EXTRA_BODY: str = "{}"
-    AI_MISTRAL_BACKGROUND_ONLY: bool = False
 
     AI_GROQ_BASE_URL: str = "https://api.groq.com/openai/v1"
     AI_GROQ_API_KEY: str = ""

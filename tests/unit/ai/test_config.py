@@ -9,9 +9,9 @@ from src.app.services.ai.providers import provider_configs
 @pytest.mark.parametrize(
     ("value", "expected"),
     [
-        ("mistral,groq", ["mistral", "groq"]),
-        (" Mistral , GROQ ,, ollama ", ["mistral", "groq", "ollama"]),
-        ("groq,groq,mistral", ["groq", "mistral"]),
+        ("groq,ollama", ["groq", "ollama"]),
+        (" Ollama , GROQ ,, ollama ", ["ollama", "groq"]),
+        ("groq,groq,ollama", ["groq", "ollama"]),
         ("", []),
         (" , ", []),
     ],
@@ -40,8 +40,8 @@ def test_invalid_extra_body_names_the_setting(value):
 
 
 def test_settings_reject_invalid_extra_body():
-    with pytest.raises(ValidationError, match="AI_MISTRAL_EXTRA_BODY"):
-        Settings(_env_file=None, AI_MISTRAL_EXTRA_BODY="{oops")
+    with pytest.raises(ValidationError, match="AI_OLLAMA_EXTRA_BODY"):
+        Settings(_env_file=None, AI_OLLAMA_EXTRA_BODY="{oops")
 
 
 def test_settings_reject_unknown_response_format():
@@ -53,11 +53,11 @@ def test_defaults_need_no_key():
     config = Settings(_env_file=None)
 
     assert config.AI_ENABLED is False
-    assert parse_provider_chain(config.AI_PROVIDER_CHAIN) == ["mistral", "groq"]
+    assert parse_provider_chain(config.AI_PROVIDER_CHAIN) == ["groq"]
     configs = provider_configs(config)
-    assert set(configs) == {"ollama", "mistral", "groq"}
+    assert set(configs) == {"ollama", "groq"}
     assert configs["ollama"].background_only is True
     assert configs["ollama"].configured is True
-    assert configs["mistral"].configured is False
     assert configs["groq"].configured is False
-    assert all(c.extra_body == {} for c in configs.values())
+    assert configs["ollama"].extra_body == {"max_tokens": 32768}
+    assert configs["groq"].extra_body == {}

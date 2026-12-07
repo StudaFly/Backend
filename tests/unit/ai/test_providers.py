@@ -25,7 +25,7 @@ from tests.unit.ai.fakes import checklist_data, checklist_json
 
 API_KEY = "sk-test-secret-key"
 CONFIG = ProviderConfig(
-    name="mistral",
+    name="groq",
     base_url="https://ai.test/v1/",
     api_key=API_KEY,
     model="test-model",
@@ -92,7 +92,7 @@ async def test_json_schema_success():
     }
     assert isinstance(result.parsed, ChecklistPayload)
     assert len(result.parsed.tasks) == 20
-    assert (result.provider, result.model) == ("mistral", "test-model")
+    assert (result.provider, result.model) == ("groq", "test-model")
     assert (result.prompt_tokens, result.completion_tokens) == (1200, 900)
     assert result.latency_ms >= 0
 
@@ -225,7 +225,7 @@ async def test_rejected_key_is_logged_as_an_error(status, caplog):
 
     errors = [r for r in caplog.records if r.levelno == logging.ERROR]
     assert len(errors) == 1
-    assert "mistral" in errors[0].getMessage()
+    assert "groq" in errors[0].getMessage()
 
 
 async def test_timeout():
@@ -272,7 +272,7 @@ async def test_logs_hold_no_key_prompt_or_content(response, caplog):
     logged = "\n".join(r.getMessage() for r in caplog.records)
     calls = [r for r in caplog.records if r.getMessage().startswith("AI call ")]
     assert len(calls) == 1
-    assert "provider=mistral model=test-model kind=checklist" in calls[0].getMessage()
+    assert "provider=groq model=test-model kind=checklist" in calls[0].getMessage()
     assert API_KEY not in logged
     assert "Lisbonne" not in logged
     assert "Prepare step" not in logged

@@ -69,7 +69,7 @@ async def test_stored_english_checklist(api, db, scheduled):
         mobility_type="erasmus",
         prompt_version=CHECKLIST_PROMPT_VERSION,
         payload=checklist_data(20),
-        provider="mistral",
+        provider="ollama",
         model="small",
     )
 

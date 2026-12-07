@@ -31,7 +31,7 @@ async def _store(db, destination, *, locale="fr", mobility_type="erasmus", paylo
         mobility_type=mobility_type,
         prompt_version=DEPARTURE_PLAN_PROMPT_VERSION,
         payload=payload or departure_plan_data(),
-        provider="mistral",
+        provider="ollama",
         model="small",
     )
 

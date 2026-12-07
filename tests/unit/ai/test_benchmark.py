@@ -55,10 +55,10 @@ def test_summarize():
         _record(outcome="invalid_output", invalid_reason="unsafe_url", latency_ms=5000),
         _record(outcome="AITimeout"),
         _record(outcome="rate_limited"),
-        _record(provider="mistral", latency_ms=800, completion_tokens=700, task_count=22),
+        _record(provider="ollama", latency_ms=800, completion_tokens=700, task_count=22),
     ]
 
-    groq, mistral = summarize(records)
+    groq, ollama = summarize(records)
 
     assert (groq.provider, groq.model, groq.calls, groq.valid) == ("groq", "groq-model", 7, 2)
     assert groq.valid_rate == pytest.approx(2 / 7)
@@ -68,8 +68,8 @@ def test_summarize():
     assert groq.avg_completion_tokens == 1000
     assert groq.avg_task_count == 22
     assert groq.think_leaks == 1
-    assert (mistral.calls, mistral.valid, mistral.valid_rate) == (1, 1, 1.0)
-    assert mistral.invalid_reasons == {} and mistral.errors == {}
+    assert (ollama.calls, ollama.valid, ollama.valid_rate) == (1, 1, 1.0)
+    assert ollama.invalid_reasons == {} and ollama.errors == {}
 
 
 def test_summarize_without_measures():
@@ -189,7 +189,7 @@ async def test_run_benchmark_calls_each_provider_alone(tmp_path):
     lines = []
     first = _provider(_completion(checklist_json()), _completion(checklist_json()))
     second = OpenAICompatProvider(
-        replace(CONFIG, name="mistral"),
+        replace(CONFIG, name="ollama"),
         transport=httpx.MockTransport(lambda _: httpx.Response(500)),
     )
     cases = [CASE, replace(CASE, locale="es")]
@@ -199,19 +199,19 @@ async def test_run_benchmark_calls_each_provider_alone(tmp_path):
     assert [(r.provider, r.outcome) for r in records] == [
         ("groq", "ok"),
         ("groq", "ok"),
-        ("mistral", "AIProviderUnavailable"),
-        ("mistral", "AIProviderUnavailable"),
+        ("ollama", "AIProviderUnavailable"),
+        ("ollama", "AIProviderUnavailable"),
     ]
     assert len(lines) == 4
-    assert (tmp_path / "mistral" / "es" / "lisbonne_erasmus_run1.json").exists()
+    assert (tmp_path / "ollama" / "es" / "lisbonne_erasmus_run1.json").exists()
 
 
 def test_cli_defaults(monkeypatch):
-    monkeypatch.setattr(cli.settings, "AI_PROVIDER_CHAIN", "mistral,groq")
+    monkeypatch.setattr(cli.settings, "AI_PROVIDER_CHAIN", "ollama,groq")
 
     args = cli.build_parser().parse_args(["ai-benchmark"])
 
-    assert args.chain == ["mistral", "groq"]
+    assert args.chain == ["ollama", "groq"]
     assert args.destinations == 3
     assert args.types == ["erasmus", "stage", "semestre", "double_diplome"]
     assert args.locales == ["en-GB", "fr", "es"]
@@ -264,7 +264,7 @@ def test_cli_rejects_invalid_options(arguments):
 
 
 def test_cli_refuses_an_unconfigured_provider(monkeypatch):
-    monkeypatch.setattr(cli.settings, "AI_MISTRAL_API_KEY", "")
+    monkeypatch.setattr(cli.settings, "AI_GROQ_API_KEY", "")
 
-    with pytest.raises(SystemExit, match="AI provider mistral is not configured"):
-        cli.main(["ai-benchmark", "--chain", "mistral"])
+    with pytest.raises(SystemExit, match="AI provider groq is not configured"):
+        cli.main(["ai-benchmark", "--chain", "groq"])

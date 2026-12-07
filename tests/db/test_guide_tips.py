@@ -32,7 +32,7 @@ async def _store(db, destination, kind, locale, payload):
         mobility_type="",
         prompt_version={"guide": GUIDE_PROMPT_VERSION, "tips": TIPS_PROMPT_VERSION}[kind],
         payload=payload,
-        provider="mistral",
+        provider="ollama",
         model="small",
     )
 
@@ -179,7 +179,7 @@ async def test_emergency_contacts_never_come_from_the_ai(api, db):
         mobility_type="",
         prompt_version=GUIDE_PROMPT_VERSION,
         payload={**guide_data("IA"), "useful_contacts": {"urgences": "999"}},
-        provider="mistral",
+        provider="ollama",
         model="small",
     )
 

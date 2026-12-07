@@ -43,7 +43,7 @@ async def _store(db, destination, *, locale="fr", mobility_type="erasmus", count
         mobility_type=mobility_type,
         prompt_version=fields.pop("prompt_version", CHECKLIST_PROMPT_VERSION),
         payload=checklist_data(count),
-        provider=fields.pop("provider", "mistral"),
+        provider=fields.pop("provider", "ollama"),
         model="small",
     )
 
@@ -342,7 +342,7 @@ async def test_import_reports_unknown_destinations_and_invalid_data(db, tmp_path
     valid = {
         "destination": {"city": "Lisbonne", "country": "Portugal"},
         "mobilityType": "erasmus",
-        "provider": "mistral",
+        "provider": "ollama",
         "model": "small",
         "payload": checklist_data(20),
     }
@@ -380,7 +380,7 @@ async def test_import_keep_existing_leaves_stored_content(db, tmp_path):
     await export_content(db, tmp_path, kinds=["checklist"], locales=["fr"])
     document = json.loads((tmp_path / "checklist.fr.json").read_text())
     for item in document["items"]:
-        item["provider"] = "mistral"
+        item["provider"] = "ollama"
     (tmp_path / "checklist.fr.json").write_text(json.dumps(document), encoding="utf-8")
     await db.execute(delete(AIContent).where(AIContent.destination_id == madrid_id))
     await db.commit()
@@ -389,13 +389,13 @@ async def test_import_keep_existing_leaves_stored_content(db, tmp_path):
 
     assert (kept.imported, kept.skipped) == (1, 1)
     providers = dict((await db.execute(select(AIContent.destination_id, AIContent.provider))).all())
-    assert providers == {lisbon_id: "groq", madrid_id: "mistral"}
+    assert providers == {lisbon_id: "groq", madrid_id: "ollama"}
 
     replaced = await import_content(db, tmp_path, keep_existing=False)
     assert (replaced.imported, replaced.skipped) == (2, 0)
     db.expire_all()
     providers = dict((await db.execute(select(AIContent.destination_id, AIContent.provider))).all())
-    assert providers == {lisbon_id: "mistral", madrid_id: "mistral"}
+    assert providers == {lisbon_id: "ollama", madrid_id: "ollama"}
 
 
 @pytest.fixture
@@ -517,7 +517,7 @@ def test_cli_pregenerate_uses_the_requested_chain(cli_database, monkeypatch, cap
             "--kinds",
             "checklist",
             "--chain",
-            "groq,mistral",
+            "groq,ollama",
             "--locales",
             "es",
             "--types",
@@ -525,16 +525,16 @@ def test_cli_pregenerate_uses_the_requested_chain(cli_database, monkeypatch, cap
         ]
     )
 
-    assert chains == ["groq,mistral"]
+    assert chains == ["groq,ollama"]
     assert "generated: 1" in capsys.readouterr().out
     assert run(_stored_count()) == 2
 
 
 def test_cli_pregenerate_needs_a_configured_provider(monkeypatch):
-    monkeypatch.setattr(cli.settings, "AI_MISTRAL_API_KEY", "")
+    monkeypatch.setattr(cli.settings, "AI_GROQ_API_KEY", "")
 
-    with pytest.raises(SystemExit, match="no configured AI provider in mistral"):
-        cli.main(["ai-pregenerate", "--chain", "mistral"])
+    with pytest.raises(SystemExit, match="no configured AI provider in groq"):
+        cli.main(["ai-pregenerate", "--chain", "groq"])
 
 
 @pytest.mark.parametrize(
