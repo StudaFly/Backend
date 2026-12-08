@@ -1,0 +1,1678 @@
+{
+  "checked_on": "2026-12-07",
+  "eu_countries": [
+    "AT",
+    "BE",
+    "BG",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IS",
+    "IT",
+    "LI",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "NO",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK"
+  ],
+  "sources": [
+    {
+      "id": "fr-passport",
+      "scope": "ABROAD",
+      "categories": [
+        "admin"
+      ],
+      "document_category": "identity",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F14929",
+      "labels": {
+        "fr": "Passeport : première demande (Service-Public)",
+        "en-GB": "French passport: first application (Service-Public)",
+        "es": "Pasaporte francés: primera solicitud (Service-Public)"
+      },
+      "about": "French passport application: documents, appointment at the town hall, delays"
+    },
+    {
+      "id": "fr-consular-register",
+      "scope": "ABROAD",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33307",
+      "labels": {
+        "fr": "Inscription au registre des Français de l'étranger (Service-Public)",
+        "en-GB": "Registering with the French consulate abroad (Service-Public)",
+        "es": "Inscripción en el registro consular francés (Service-Public)"
+      },
+      "about": "registering with the French consulate as a French citizen living abroad"
+    },
+    {
+      "id": "fr-ariane",
+      "scope": "ABROAD",
+      "categories": [
+        "practical"
+      ],
+      "url": "https://fildariane.diplomatie.gouv.fr/fildariane-internet/accueil",
+      "labels": {
+        "fr": "Fil d'Ariane : signaler ton séjour (ministère des Affaires étrangères)",
+        "en-GB": "Fil d'Ariane: register your stay with the French foreign ministry",
+        "es": "Fil d'Ariane: registra tu estancia (Ministerio francés de Asuntos Exteriores)"
+      },
+      "about": "French foreign ministry service to register a trip and receive security alerts"
+    },
+    {
+      "id": "fr-ameli-study-abroad",
+      "scope": "ABROAD",
+      "categories": [
+        "health"
+      ],
+      "document_category": "insurance",
+      "url": "https://www.ameli.fr/assure/droits-demarches/europe-international/protection-sociale-etranger/etudes-etranger",
+      "labels": {
+        "fr": "Études à l'étranger : ta prise en charge santé (ameli)",
+        "en-GB": "Studying abroad: French health cover (ameli)",
+        "es": "Estudios en el extranjero: cobertura sanitaria francesa (ameli)"
+      },
+      "about": "French health insurance rules when studying abroad: European health insurance card, other countries"
+    },
+    {
+      "id": "fr-cleiss",
+      "scope": "ABROAD",
+      "categories": [
+        "health"
+      ],
+      "document_category": "insurance",
+      "url": "https://www.cleiss.fr/",
+      "labels": {
+        "fr": "CLEISS : sécurité sociale et séjours à l'étranger",
+        "en-GB": "CLEISS: French social security and stays abroad",
+        "es": "CLEISS: seguridad social francesa y estancias en el extranjero"
+      },
+      "about": "French public body on social security agreements between France and other countries"
+    },
+    {
+      "id": "fr-mobility-grant",
+      "scope": "ABROAD",
+      "categories": [
+        "finance"
+      ],
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F380",
+      "labels": {
+        "fr": "Aide à la mobilité internationale des étudiants (Service-Public)",
+        "en-GB": "French international mobility grant for students (Service-Public)",
+        "es": "Ayuda francesa a la movilidad internacional de estudiantes (Service-Public)"
+      },
+      "about": "French state grant for students on means-tested grants who study or intern abroad, applied for through the university"
+    },
+    {
+      "id": "fr-grants-abroad",
+      "scope": "ABROAD",
+      "categories": [
+        "finance"
+      ],
+      "url": "https://www.enseignementsup-recherche.gouv.fr/fr/aides-aux-etudiants-partant-l-etranger-46246",
+      "labels": {
+        "fr": "Aides aux étudiants partant à l'étranger (ministère de l'Enseignement supérieur)",
+        "en-GB": "Grants for students going abroad (French higher education ministry)",
+        "es": "Ayudas para estudiantes que se van al extranjero (Ministerio francés de Educación Superior)"
+      },
+      "about": "overview of French public grants for students going abroad"
+    },
+    {
+      "id": "fr-student-services",
+      "scope": "ABROAD",
+      "categories": [
+        "finance"
+      ],
+      "url": "https://www.messervices.etudiant.gouv.fr/",
+      "labels": {
+        "fr": "MesServices.etudiant.gouv.fr (bourses, services étudiants)",
+        "en-GB": "MesServices.etudiant.gouv.fr (French student grants and services)",
+        "es": "MesServices.etudiant.gouv.fr (becas y servicios para estudiantes franceses)"
+      },
+      "about": "French student services portal: means-tested grant file, student services"
+    },
+    {
+      "id": "fr-erasmus-agency",
+      "scope": "ABROAD",
+      "categories": [
+        "admin",
+        "finance"
+      ],
+      "mobility_types": [
+        "erasmus",
+        "stage"
+      ],
+      "url": "https://agence.erasmusplus.fr/",
+      "labels": {
+        "fr": "Agence Erasmus+ France",
+        "en-GB": "Erasmus+ France agency",
+        "es": "Agencia Erasmus+ Francia"
+      },
+      "about": "French national Erasmus+ agency"
+    },
+    {
+      "id": "eu-erasmus-plus",
+      "scope": "ABROAD",
+      "categories": [
+        "admin",
+        "finance"
+      ],
+      "mobility_types": [
+        "erasmus",
+        "stage"
+      ],
+      "url": "https://erasmus-plus.ec.europa.eu/",
+      "labels": {
+        "fr": "Erasmus+ (Commission européenne)",
+        "en-GB": "Erasmus+ (European Commission)",
+        "es": "Erasmus+ (Comisión Europea)"
+      },
+      "about": "European Commission Erasmus+ programme site"
+    },
+    {
+      "id": "fr-intl-driving-permit",
+      "scope": "NON_EU",
+      "categories": [
+        "practical"
+      ],
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F11534",
+      "labels": {
+        "fr": "Permis de conduire international (Service-Public)",
+        "en-GB": "International driving permit (Service-Public)",
+        "es": "Permiso de conducir internacional (Service-Public)"
+      },
+      "about": "applying online for a French international driving permit before driving outside Europe"
+    },
+    {
+      "id": "fr-travel-health",
+      "scope": "NON_EU",
+      "categories": [
+        "health"
+      ],
+      "url": "https://www.pasteur.fr/fr/centre-medical/preparer-son-voyage",
+      "labels": {
+        "fr": "Recommandations sanitaires par pays (Institut Pasteur)",
+        "en-GB": "Health advice by country (Institut Pasteur)",
+        "es": "Recomendaciones sanitarias por país (Institut Pasteur)"
+      },
+      "about": "vaccinations and health precautions by destination country"
+    },
+    {
+      "id": "fr-id-card",
+      "scope": "EU",
+      "categories": [
+        "admin"
+      ],
+      "document_category": "identity",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1341",
+      "labels": {
+        "fr": "Carte d'identité : première demande (Service-Public)",
+        "en-GB": "French identity card: first application (Service-Public)",
+        "es": "DNI francés: primera solicitud (Service-Public)"
+      },
+      "about": "French national identity card application, enough to travel within the EU"
+    },
+    {
+      "id": "fr-erasmus",
+      "scope": "EU",
+      "categories": [
+        "admin"
+      ],
+      "mobility_types": [
+        "erasmus",
+        "semestre",
+        "double_diplome"
+      ],
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F378",
+      "labels": {
+        "fr": "Étudier en Europe avec Erasmus+ (Service-Public)",
+        "en-GB": "Studying in Europe with Erasmus+ (Service-Public)",
+        "es": "Estudiar en Europa con Erasmus+ (Service-Public)"
+      },
+      "about": "Erasmus+ study period in Europe: conditions, learning agreement, grant"
+    },
+    {
+      "id": "fr-internship-europe",
+      "scope": "EU",
+      "categories": [
+        "admin"
+      ],
+      "mobility_types": [
+        "stage"
+      ],
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F382",
+      "labels": {
+        "fr": "Stage en entreprise en Europe (Service-Public)",
+        "en-GB": "Internship in a company in Europe (Service-Public)",
+        "es": "Prácticas en una empresa en Europa (Service-Public)"
+      },
+      "about": "internship in Europe during studies: internship agreement, Erasmus+ internship grant"
+    },
+    {
+      "id": "eu-residence-students",
+      "scope": "EU",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://europa.eu/youreurope/citizens/residence/residence-rights/students/index_fr.htm",
+      "labels": {
+        "fr": "Droit de séjour des étudiants dans l'UE (L'Europe est à vous)",
+        "en-GB": "Residence rights of students in the EU (Your Europe)",
+        "es": "Derecho de residencia de los estudiantes en la UE (Tu Europa)"
+      },
+      "about": "EU residence rights of students: registration after three months, documents"
+    },
+    {
+      "id": "eu-health-cover",
+      "scope": "EU",
+      "categories": [
+        "health"
+      ],
+      "document_category": "insurance",
+      "url": "https://europa.eu/youreurope/citizens/health/unplanned-healthcare/temporary-stays/index_fr.htm",
+      "labels": {
+        "fr": "Soins lors d'un séjour temporaire dans l'UE (L'Europe est à vous)",
+        "en-GB": "Healthcare during a temporary stay in the EU (Your Europe)",
+        "es": "Asistencia sanitaria en estancias temporales en la UE (Tu Europa)"
+      },
+      "about": "European health insurance card and unplanned healthcare in another EU country"
+    },
+    {
+      "id": "eu-roaming",
+      "scope": "EU",
+      "categories": [
+        "practical"
+      ],
+      "url": "https://europa.eu/youreurope/citizens/consumers/internet-telecoms/mobile-roaming-costs/index_fr.htm",
+      "labels": {
+        "fr": "Itinérance mobile dans l'UE (L'Europe est à vous)",
+        "en-GB": "Mobile roaming in the EU (Your Europe)",
+        "es": "Itinerancia móvil en la UE (Tu Europa)"
+      },
+      "about": "using a French mobile plan in another EU country, roaming rules for long stays"
+    },
+    {
+      "id": "eu-driving-licence",
+      "scope": "EU",
+      "categories": [
+        "practical"
+      ],
+      "url": "https://europa.eu/youreurope/citizens/vehicles/driving-licence/driving-licence-recognition-validity/index_fr.htm",
+      "labels": {
+        "fr": "Validité du permis de conduire dans l'UE (L'Europe est à vous)",
+        "en-GB": "Driving licence validity in the EU (Your Europe)",
+        "es": "Validez del permiso de conducir en la UE (Tu Europa)"
+      },
+      "about": "recognition of a French driving licence in other EU countries"
+    },
+    {
+      "id": "eu-bank-account",
+      "scope": "EU",
+      "categories": [
+        "finance"
+      ],
+      "url": "https://europa.eu/youreurope/citizens/consumers/financial-products-and-services/bank-accounts-eu/index_fr.htm",
+      "labels": {
+        "fr": "Ouvrir un compte bancaire dans l'UE (L'Europe est à vous)",
+        "en-GB": "Opening a bank account in the EU (Your Europe)",
+        "es": "Abrir una cuenta bancaria en la UE (Tu Europa)"
+      },
+      "about": "right to open a basic bank account in another EU country"
+    },
+    {
+      "id": "es-travel-advice",
+      "scope": "ES",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/espagne/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour l'Espagne (France Diplomatie)",
+        "en-GB": "French travel advice for Spain (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para España (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "de-travel-advice",
+      "scope": "DE",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/allemagne/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour l'Allemagne (France Diplomatie)",
+        "en-GB": "French travel advice for Germany (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Alemania (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "ie-travel-advice",
+      "scope": "IE",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/irlande/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour l'Irlande (France Diplomatie)",
+        "en-GB": "French travel advice for Ireland (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Irlanda (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "pt-travel-advice",
+      "scope": "PT",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/portugal/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour le Portugal (France Diplomatie)",
+        "en-GB": "French travel advice for Portugal (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Portugal (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "at-travel-advice",
+      "scope": "AT",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/autriche/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour l'Autriche (France Diplomatie)",
+        "en-GB": "French travel advice for Austria (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Austria (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "be-travel-advice",
+      "scope": "BE",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/belgique/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour la Belgique (France Diplomatie)",
+        "en-GB": "French travel advice for Belgium (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Bélgica (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "dk-travel-advice",
+      "scope": "DK",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/danemark/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour le Danemark (France Diplomatie)",
+        "en-GB": "French travel advice for Denmark (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Dinamarca (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "fi-travel-advice",
+      "scope": "FI",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/finlande/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour la Finlande (France Diplomatie)",
+        "en-GB": "French travel advice for Finland (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Finlandia (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "gr-travel-advice",
+      "scope": "GR",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/grece/dernieres-minutes-et-alertes",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour la Grèce (France Diplomatie)",
+        "en-GB": "French travel advice for Greece (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Grecia (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "hu-travel-advice",
+      "scope": "HU",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/hongrie/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour la Hongrie (France Diplomatie)",
+        "en-GB": "French travel advice for Hungary (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Hungría (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "it-travel-advice",
+      "scope": "IT",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/italie/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour l'Italie (France Diplomatie)",
+        "en-GB": "French travel advice for Italy (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Italia (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "ma-travel-advice",
+      "scope": "MA",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/maroc/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour le Maroc (France Diplomatie)",
+        "en-GB": "French travel advice for Morocco (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Marruecos (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "mx-travel-advice",
+      "scope": "MX",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/mexique/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour le Mexique (France Diplomatie)",
+        "en-GB": "French travel advice for Mexico (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para México (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "nl-travel-advice",
+      "scope": "NL",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/pays-bas/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour les Pays-Bas (France Diplomatie)",
+        "en-GB": "French travel advice for the Netherlands (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Países Bajos (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "pl-travel-advice",
+      "scope": "PL",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/pologne/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour la Pologne (France Diplomatie)",
+        "en-GB": "French travel advice for Poland (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Polonia (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "cz-travel-advice",
+      "scope": "CZ",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/republique-tcheque/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour la République tchèque (France Diplomatie)",
+        "en-GB": "French travel advice for Czechia (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Chequia (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "se-travel-advice",
+      "scope": "SE",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/suede/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour la Suède (France Diplomatie)",
+        "en-GB": "French travel advice for Sweden (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Suecia (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "ar-travel-advice",
+      "scope": "AR",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/argentine/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour l'Argentine (France Diplomatie)",
+        "en-GB": "French travel advice for Argentina (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Argentina (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "gb-travel-advice",
+      "scope": "GB",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/royaume-uni/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour le Royaume-Uni (France Diplomatie)",
+        "en-GB": "French travel advice for the United Kingdom (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Reino Unido (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "kr-travel-advice",
+      "scope": "KR",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/coree-du-sud/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour la Corée du Sud (France Diplomatie)",
+        "en-GB": "French travel advice for South Korea (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Corea del Sur (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "ca-travel-advice",
+      "scope": "CA",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/canada/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour le Canada (France Diplomatie)",
+        "en-GB": "French travel advice for Canada (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Canadá (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "jp-travel-advice",
+      "scope": "JP",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/japon/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour le Japon (France Diplomatie)",
+        "en-GB": "French travel advice for Japan (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Japón (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "us-travel-advice",
+      "scope": "US",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/etats-unis/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour les États-Unis (France Diplomatie)",
+        "en-GB": "French travel advice for the United States (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Estados Unidos (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "au-travel-advice",
+      "scope": "AU",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/australie/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour l'Australie (France Diplomatie)",
+        "en-GB": "French travel advice for Australia (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Australia (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "cn-travel-advice",
+      "scope": "CN",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/chine/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour la Chine (France Diplomatie)",
+        "en-GB": "French travel advice for China (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para China (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "sg-travel-advice",
+      "scope": "SG",
+      "categories": [
+        "admin",
+        "health",
+        "practical"
+      ],
+      "url": "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/singapour/",
+      "labels": {
+        "fr": "Conseils aux voyageurs pour Singapour (France Diplomatie)",
+        "en-GB": "French travel advice for Singapore (France Diplomatie)",
+        "es": "Consejos a los viajeros franceses para Singapur (France Diplomatie)"
+      },
+      "about": "French foreign ministry advice for this country: entry rules, visas, safety, health, local laws"
+    },
+    {
+      "id": "de-study",
+      "scope": "DE",
+      "categories": [
+        "admin",
+        "housing"
+      ],
+      "url": "https://www.study-in-germany.com/en/",
+      "labels": {
+        "fr": "Study in Germany (DAAD)",
+        "en-GB": "Study in Germany (DAAD)",
+        "es": "Study in Germany (DAAD)"
+      },
+      "about": "official portal to study in Germany: admission, address registration, housing, insurance"
+    },
+    {
+      "id": "de-daad",
+      "scope": "DE",
+      "categories": [
+        "admin",
+        "finance"
+      ],
+      "url": "https://www.daad.de/en/",
+      "labels": {
+        "fr": "DAAD, office allemand d'échanges universitaires",
+        "en-GB": "DAAD, German Academic Exchange Service",
+        "es": "DAAD, Servicio Alemán de Intercambio Académico"
+      },
+      "about": "German academic exchange service: scholarships and studying in Germany"
+    },
+    {
+      "id": "ie-study",
+      "scope": "IE",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://www.educationinireland.com/",
+      "labels": {
+        "fr": "Education in Ireland (portail officiel)",
+        "en-GB": "Education in Ireland (official portal)",
+        "es": "Education in Ireland (portal oficial)"
+      },
+      "about": "official portal to study in Ireland"
+    },
+    {
+      "id": "ie-eu-residence",
+      "scope": "IE",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://www.citizensinformation.ie/en/moving-country/moving-to-ireland/rights-of-residence-in-ireland/residence-rights-eu-national/",
+      "labels": {
+        "fr": "Droit de séjour des citoyens européens en Irlande (Citizens Information)",
+        "en-GB": "Residence rights of EU citizens in Ireland (Citizens Information)",
+        "es": "Derecho de residencia de los ciudadanos de la UE en Irlanda (Citizens Information)"
+      },
+      "about": "Irish public information on residence rights of EU citizens: no visa, conditions for students"
+    },
+    {
+      "id": "ie-third-level",
+      "scope": "IE",
+      "categories": [
+        "admin",
+        "finance"
+      ],
+      "url": "https://www.citizensinformation.ie/en/moving-country/moving-to-ireland/studying-in-ireland/third-level-education/",
+      "labels": {
+        "fr": "Étudier dans l'enseignement supérieur en Irlande (Citizens Information)",
+        "en-GB": "Moving to Ireland for third-level education (Citizens Information)",
+        "es": "Estudios superiores en Irlanda (Citizens Information)"
+      },
+      "about": "Irish public information for students coming to Ireland: fees, insurance, registration"
+    },
+    {
+      "id": "pt-tax-number",
+      "scope": "PT",
+      "categories": [
+        "finance",
+        "admin"
+      ],
+      "url": "https://www.portaldasfinancas.gov.pt/",
+      "labels": {
+        "fr": "Portal das Finanças (numéro fiscal NIF)",
+        "en-GB": "Portal das Finanças (NIF tax number)",
+        "es": "Portal das Finanças (número fiscal NIF)"
+      },
+      "about": "Portuguese tax portal, where the NIF tax number needed for a lease, a bank account or a phone plan is managed"
+    },
+    {
+      "id": "at-study",
+      "scope": "AT",
+      "categories": [
+        "admin",
+        "housing"
+      ],
+      "url": "https://studyinaustria.at/",
+      "labels": {
+        "fr": "Study in Austria (OeAD)",
+        "en-GB": "Study in Austria (OeAD)",
+        "es": "Study in Austria (OeAD)"
+      },
+      "about": "official portal to study in Austria: admission, housing, insurance"
+    },
+    {
+      "id": "at-oead",
+      "scope": "AT",
+      "categories": [
+        "admin",
+        "housing"
+      ],
+      "url": "https://oead.at/en/",
+      "labels": {
+        "fr": "OeAD, agence autrichienne pour l'éducation",
+        "en-GB": "OeAD, Austrian agency for education and internationalisation",
+        "es": "OeAD, agencia austriaca de educación e internacionalización"
+      },
+      "about": "Austrian agency for education: Erasmus+, scholarships, student housing"
+    },
+    {
+      "id": "at-public-services",
+      "scope": "AT",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://www.oesterreich.gv.at/en/",
+      "labels": {
+        "fr": "oesterreich.gv.at (démarches administratives en Autriche)",
+        "en-GB": "oesterreich.gv.at (Austrian public services)",
+        "es": "oesterreich.gv.at (trámites en Austria)"
+      },
+      "about": "Austrian public services portal: registering your address (Meldezettel), residence documents"
+    },
+    {
+      "id": "at-migration",
+      "scope": "AT",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://www.migration.gv.at/en/",
+      "labels": {
+        "fr": "Plateforme migration du gouvernement autrichien",
+        "en-GB": "Austrian government migration platform",
+        "es": "Plataforma de migración del Gobierno austriaco"
+      },
+      "about": "Austrian government platform on entry and residence for EU citizens and students"
+    },
+    {
+      "id": "be-study-wb",
+      "scope": "BE",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://www.studyinbelgium.be/",
+      "labels": {
+        "fr": "Study in Belgium (Wallonie-Bruxelles Campus)",
+        "en-GB": "Study in Belgium (Wallonia-Brussels Campus)",
+        "es": "Study in Belgium (Wallonie-Bruxelles Campus)"
+      },
+      "about": "official portal to study in French-speaking Belgium"
+    },
+    {
+      "id": "be-study-flanders",
+      "scope": "BE",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://www.studyinflanders.be/",
+      "labels": {
+        "fr": "Study in Flanders",
+        "en-GB": "Study in Flanders",
+        "es": "Study in Flanders"
+      },
+      "about": "official portal to study in Flanders, Dutch-speaking Belgium"
+    },
+    {
+      "id": "dk-study",
+      "scope": "DK",
+      "categories": [
+        "admin",
+        "housing"
+      ],
+      "url": "https://studyindenmark.dk/",
+      "labels": {
+        "fr": "Study in Denmark",
+        "en-GB": "Study in Denmark",
+        "es": "Study in Denmark"
+      },
+      "about": "official portal to study in Denmark: admission, housing, practical life"
+    },
+    {
+      "id": "dk-life",
+      "scope": "DK",
+      "categories": [
+        "admin",
+        "practical"
+      ],
+      "url": "https://lifeindenmark.borger.dk/",
+      "labels": {
+        "fr": "Life in Denmark (guide officiel, numéro CPR)",
+        "en-GB": "Life in Denmark (official guide, CPR number)",
+        "es": "Life in Denmark (guía oficial, número CPR)"
+      },
+      "about": "official Danish guide for newcomers: CPR registration, health card, practical life"
+    },
+    {
+      "id": "dk-new-to-denmark",
+      "scope": "DK",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://www.nyidanmark.dk/en-GB",
+      "labels": {
+        "fr": "New to Denmark (SIRI, droit de séjour)",
+        "en-GB": "New to Denmark (SIRI, residence)",
+        "es": "New to Denmark (SIRI, residencia)"
+      },
+      "about": "Danish agency for residence: EU registration certificate, permits"
+    },
+    {
+      "id": "se-migration",
+      "scope": "SE",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://www.migrationsverket.se/English/Private-individuals.html",
+      "labels": {
+        "fr": "Office suédois des migrations",
+        "en-GB": "Swedish Migration Agency",
+        "es": "Agencia Sueca de Migración"
+      },
+      "about": "Swedish Migration Agency: right of residence for EU citizens, permits"
+    },
+    {
+      "id": "se-tax-agency",
+      "scope": "SE",
+      "categories": [
+        "admin",
+        "finance"
+      ],
+      "url": "https://www.skatteverket.se/servicelankar/otherlanguages/inenglishengelska.4.12815e4f14a62bc048f4edc.html",
+      "labels": {
+        "fr": "Skatteverket (registre de la population, personnummer)",
+        "en-GB": "Skatteverket (population register, personal identity number)",
+        "es": "Skatteverket (registro de población, personnummer)"
+      },
+      "about": "Swedish Tax Agency in English: population registration and personal identity number"
+    },
+    {
+      "id": "fi-study",
+      "scope": "FI",
+      "categories": [
+        "admin",
+        "housing"
+      ],
+      "url": "https://www.studyinfinland.fi/",
+      "labels": {
+        "fr": "Study in Finland",
+        "en-GB": "Study in Finland",
+        "es": "Study in Finland"
+      },
+      "about": "official portal to study in Finland"
+    },
+    {
+      "id": "fi-migri",
+      "scope": "FI",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://migri.fi/en/home",
+      "labels": {
+        "fr": "Service finlandais de l'immigration (Migri)",
+        "en-GB": "Finnish Immigration Service (Migri)",
+        "es": "Servicio de Inmigración de Finlandia (Migri)"
+      },
+      "about": "Finnish Immigration Service: registering the right of residence of an EU citizen"
+    },
+    {
+      "id": "fi-dvv",
+      "scope": "FI",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://dvv.fi/en/individuals",
+      "labels": {
+        "fr": "DVV (enregistrement de domicile en Finlande)",
+        "en-GB": "DVV (registering your address in Finland)",
+        "es": "DVV (registro de domicilio en Finlandia)"
+      },
+      "about": "Finnish population data agency: registering as a resident, Finnish personal identity code"
+    },
+    {
+      "id": "fi-infofinland",
+      "scope": "FI",
+      "categories": [
+        "housing",
+        "practical",
+        "health"
+      ],
+      "url": "https://www.infofinland.fi/",
+      "labels": {
+        "fr": "InfoFinland (guide pour s'installer en Finlande)",
+        "en-GB": "InfoFinland (guide to living in Finland)",
+        "es": "InfoFinland (guía para vivir en Finlandia)"
+      },
+      "about": "public guide to living in Finland: housing, health, everyday life"
+    },
+    {
+      "id": "gr-study",
+      "scope": "GR",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://studyingreece.edu.gr/",
+      "labels": {
+        "fr": "Study in Greece",
+        "en-GB": "Study in Greece",
+        "es": "Study in Greece"
+      },
+      "about": "official portal to study in Greece"
+    },
+    {
+      "id": "hu-immigration",
+      "scope": "HU",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://oif.gov.hu/",
+      "labels": {
+        "fr": "Direction générale de l'immigration hongroise (OIF)",
+        "en-GB": "Hungarian National Directorate-General for Aliens Policing (OIF)",
+        "es": "Dirección General de Extranjería de Hungría (OIF)"
+      },
+      "about": "Hungarian immigration authority: registration certificate for EU citizens"
+    },
+    {
+      "id": "it-study",
+      "scope": "IT",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://studyinitaly.esteri.it/",
+      "labels": {
+        "fr": "Study in Italy (ministère italien des Affaires étrangères)",
+        "en-GB": "Study in Italy (Italian foreign ministry)",
+        "es": "Study in Italy (Ministerio italiano de Asuntos Exteriores)"
+      },
+      "about": "official portal to study in Italy"
+    },
+    {
+      "id": "it-universitaly",
+      "scope": "IT",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://www.universitaly.it/",
+      "labels": {
+        "fr": "Universitaly (portail des universités italiennes)",
+        "en-GB": "Universitaly (Italian universities portal)",
+        "es": "Universitaly (portal de las universidades italianas)"
+      },
+      "about": "Italian ministry portal of universities and pre-enrolment"
+    },
+    {
+      "id": "nl-study",
+      "scope": "NL",
+      "categories": [
+        "admin",
+        "housing"
+      ],
+      "url": "https://www.studyinnl.org/",
+      "labels": {
+        "fr": "Study in NL",
+        "en-GB": "Study in NL",
+        "es": "Study in NL"
+      },
+      "about": "official portal to study in the Netherlands: admission, housing, practical life"
+    },
+    {
+      "id": "nl-bsn",
+      "scope": "NL",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://www.government.nl/topics/personal-data/citizen-service-number-bsn",
+      "labels": {
+        "fr": "Numéro BSN (gouvernement néerlandais)",
+        "en-GB": "Citizen service number BSN (Government.nl)",
+        "es": "Número BSN (Gobierno neerlandés)"
+      },
+      "about": "Dutch citizen service number BSN, obtained when registering at the municipality, needed for work, bank and health"
+    },
+    {
+      "id": "nl-ind",
+      "scope": "NL",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://ind.nl/en",
+      "labels": {
+        "fr": "IND (immigration aux Pays-Bas)",
+        "en-GB": "IND (Dutch Immigration and Naturalisation Service)",
+        "es": "IND (Servicio de Inmigración neerlandés)"
+      },
+      "about": "Dutch immigration service: residence of EU citizens and students"
+    },
+    {
+      "id": "nl-health-insurance",
+      "scope": "NL",
+      "categories": [
+        "health"
+      ],
+      "document_category": "insurance",
+      "url": "https://www.government.nl/topics/health-insurance",
+      "labels": {
+        "fr": "Assurance maladie aux Pays-Bas (gouvernement néerlandais)",
+        "en-GB": "Health insurance in the Netherlands (Government.nl)",
+        "es": "Seguro médico en los Países Bajos (Gobierno neerlandés)"
+      },
+      "about": "Dutch health insurance rules: compulsory insurance when you work, even part-time"
+    },
+    {
+      "id": "es-eu-citizens",
+      "scope": "ES",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://www.inclusion.gob.es/en/web/migraciones/ciudadano-de-la-union-europea",
+      "labels": {
+        "fr": "Citoyens de l'UE en Espagne (ministère espagnol des Migrations)",
+        "en-GB": "EU citizens in Spain (Spanish migration ministry)",
+        "es": "Ciudadanos de la Unión Europea (Ministerio de Inclusión y Migraciones)"
+      },
+      "about": "Spanish ministry page for EU citizens: registration certificate and NIE for stays over three months"
+    },
+    {
+      "id": "es-register-resident",
+      "scope": "ES",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://administracion.gob.es/en/tu-espacio-europeo/derechos-obligaciones/ciudadanos/residencia/obtencion-residencia/inscribirte-residente",
+      "labels": {
+        "fr": "S'inscrire comme résident en Espagne (administracion.gob.es)",
+        "en-GB": "Registering as a resident in Spain (administracion.gob.es)",
+        "es": "Inscribirte como residente (administracion.gob.es)"
+      },
+      "about": "Spanish public administration page on registering as an EU resident"
+    },
+    {
+      "id": "pl-study",
+      "scope": "PL",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://study.gov.pl/",
+      "labels": {
+        "fr": "Study in Poland (portail officiel)",
+        "en-GB": "Study in Poland (official portal)",
+        "es": "Study in Poland (portal oficial)"
+      },
+      "about": "official portal to study in Poland"
+    },
+    {
+      "id": "pl-nawa",
+      "scope": "PL",
+      "categories": [
+        "admin",
+        "finance"
+      ],
+      "url": "https://nawa.gov.pl/en/students/foreign-students",
+      "labels": {
+        "fr": "NAWA, agence polonaise d'échanges universitaires",
+        "en-GB": "NAWA, Polish National Agency for Academic Exchange",
+        "es": "NAWA, Agencia Nacional Polaca de Intercambio Académico"
+      },
+      "about": "Polish academic exchange agency: programmes and scholarships for foreign students"
+    },
+    {
+      "id": "cz-study",
+      "scope": "CZ",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://studyin.gov.cz/",
+      "labels": {
+        "fr": "Study in Czechia",
+        "en-GB": "Study in Czechia",
+        "es": "Study in Czechia"
+      },
+      "about": "official portal to study in Czechia"
+    },
+    {
+      "id": "mx-migration",
+      "scope": "MX",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://www.gob.mx/inm",
+      "labels": {
+        "fr": "Institut national des migrations du Mexique (INM)",
+        "en-GB": "Mexican National Migration Institute (INM)",
+        "es": "Instituto Nacional de Migración (INM)"
+      },
+      "about": "Mexican migration authority: entry, student residence"
+    },
+    {
+      "id": "ar-migration",
+      "scope": "AR",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://www.argentina.gob.ar/interior/migraciones",
+      "labels": {
+        "fr": "Direction nationale des migrations d'Argentine",
+        "en-GB": "Argentina's National Directorate of Migration",
+        "es": "Dirección Nacional de Migraciones"
+      },
+      "about": "Argentine migration authority: student residence, entry rules"
+    },
+    {
+      "id": "ar-embassy",
+      "scope": "AR",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://efran.cancilleria.gob.ar/",
+      "labels": {
+        "fr": "Ambassade d'Argentine en France",
+        "en-GB": "Embassy of Argentina in France",
+        "es": "Embajada de Argentina en Francia"
+      },
+      "about": "Argentine embassy in France: visas and consular procedures for French nationals"
+    },
+    {
+      "id": "gb-student-visa",
+      "scope": "GB",
+      "categories": [
+        "admin",
+        "finance"
+      ],
+      "document_category": "visa_admin",
+      "mobility_types": [
+        "erasmus",
+        "semestre",
+        "double_diplome"
+      ],
+      "url": "https://www.gov.uk/student-visa",
+      "labels": {
+        "fr": "Visa étudiant britannique (GOV.UK)",
+        "en-GB": "UK Student visa (GOV.UK)",
+        "es": "Visado de estudiante británico (GOV.UK)"
+      },
+      "about": "UK Student visa for courses over six months: eligibility, CAS, fees, documents"
+    },
+    {
+      "id": "gb-eta",
+      "scope": "GB",
+      "categories": [
+        "admin"
+      ],
+      "document_category": "visa_admin",
+      "url": "https://www.gov.uk/eta",
+      "labels": {
+        "fr": "Autorisation de voyage électronique ETA (GOV.UK)",
+        "en-GB": "Electronic travel authorisation ETA (GOV.UK)",
+        "es": "Autorización electrónica de viaje ETA (GOV.UK)"
+      },
+      "about": "UK electronic travel authorisation for short visits without a visa"
+    },
+    {
+      "id": "gb-exchange-visa",
+      "scope": "GB",
+      "categories": [
+        "admin"
+      ],
+      "document_category": "visa_admin",
+      "mobility_types": [
+        "stage"
+      ],
+      "url": "https://www.gov.uk/government-authorised-exchange",
+      "labels": {
+        "fr": "Visa Government Authorised Exchange pour les stages (GOV.UK)",
+        "en-GB": "Government Authorised Exchange visa for internships (GOV.UK)",
+        "es": "Visado Government Authorised Exchange para prácticas (GOV.UK)"
+      },
+      "about": "UK temporary work visa used for internships and work experience schemes"
+    },
+    {
+      "id": "gb-health-surcharge",
+      "scope": "GB",
+      "categories": [
+        "health",
+        "finance"
+      ],
+      "url": "https://www.gov.uk/healthcare-immigration-application",
+      "labels": {
+        "fr": "Surcharge santé de l'immigration (GOV.UK)",
+        "en-GB": "Immigration health surcharge (GOV.UK)",
+        "es": "Recargo sanitario de inmigración (GOV.UK)"
+      },
+      "about": "UK immigration health surcharge paid with a visa application to use the NHS"
+    },
+    {
+      "id": "gb-nhs",
+      "scope": "GB",
+      "categories": [
+        "health"
+      ],
+      "url": "https://www.nhs.uk/nhs-services/visiting-or-moving-to-england/",
+      "labels": {
+        "fr": "S'installer en Angleterre : accès au NHS",
+        "en-GB": "Visiting or moving to England: using the NHS",
+        "es": "Mudarse a Inglaterra: acceso al NHS"
+      },
+      "about": "NHS guidance for people visiting or moving to England: registering with a GP"
+    },
+    {
+      "id": "us-student-visa",
+      "scope": "US",
+      "categories": [
+        "admin",
+        "finance"
+      ],
+      "document_category": "visa_admin",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+      "labels": {
+        "fr": "Visa étudiant américain (Département d'État)",
+        "en-GB": "US student visa (US Department of State)",
+        "es": "Visado de estudiante estadounidense (Departamento de Estado)"
+      },
+      "about": "US student and exchange visas: I-20 or DS-2019, SEVIS fee, DS-160, embassy interview"
+    },
+    {
+      "id": "us-esta",
+      "scope": "US",
+      "categories": [
+        "admin"
+      ],
+      "document_category": "visa_admin",
+      "url": "https://esta.cbp.dhs.gov/",
+      "labels": {
+        "fr": "ESTA (site officiel, CBP)",
+        "en-GB": "ESTA (official site, CBP)",
+        "es": "ESTA (sitio oficial, CBP)"
+      },
+      "about": "official ESTA application for short visits without a visa, not valid for studies"
+    },
+    {
+      "id": "us-study-states",
+      "scope": "US",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://studyinthestates.dhs.gov/",
+      "labels": {
+        "fr": "Study in the States (DHS)",
+        "en-GB": "Study in the States (DHS)",
+        "es": "Study in the States (DHS)"
+      },
+      "about": "US Department of Homeland Security guide for international and exchange students: SEVIS, status rules"
+    },
+    {
+      "id": "ca-study-permit",
+      "scope": "CA",
+      "categories": [
+        "admin",
+        "finance"
+      ],
+      "document_category": "visa_admin",
+      "url": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/etudier-canada/permis-etudes.html",
+      "labels": {
+        "fr": "Permis d'études (gouvernement du Canada)",
+        "en-GB": "Study permit (Government of Canada)",
+        "es": "Permiso de estudios (Gobierno de Canadá)"
+      },
+      "about": "Canadian study permit: when it is needed, documents, proof of funds"
+    },
+    {
+      "id": "ca-eta",
+      "scope": "CA",
+      "categories": [
+        "admin"
+      ],
+      "document_category": "visa_admin",
+      "url": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/visiter-canada/ave.html",
+      "labels": {
+        "fr": "Autorisation de voyage électronique AVE (gouvernement du Canada)",
+        "en-GB": "Electronic travel authorization eTA (Government of Canada)",
+        "es": "Autorización electrónica de viaje AVE (Gobierno de Canadá)"
+      },
+      "about": "Canadian electronic travel authorization for visa-exempt travellers flying to Canada"
+    },
+    {
+      "id": "ca-iec",
+      "scope": "CA",
+      "categories": [
+        "admin"
+      ],
+      "document_category": "visa_admin",
+      "mobility_types": [
+        "stage"
+      ],
+      "url": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/travailler-canada/eic.html",
+      "labels": {
+        "fr": "Expérience internationale Canada (PVT, stages)",
+        "en-GB": "International Experience Canada (working holiday, internships)",
+        "es": "Experiencia Internacional Canadá (vacaciones y trabajo, prácticas)"
+      },
+      "about": "International Experience Canada: work permits for young people, including international internships"
+    },
+    {
+      "id": "au-student-visa",
+      "scope": "AU",
+      "categories": [
+        "admin",
+        "finance"
+      ],
+      "document_category": "visa_admin",
+      "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+      "labels": {
+        "fr": "Visa étudiant australien sous-classe 500 (Home Affairs)",
+        "en-GB": "Australian Student visa subclass 500 (Home Affairs)",
+        "es": "Visado de estudiante australiano subclase 500 (Home Affairs)"
+      },
+      "about": "Australian Student visa: Confirmation of Enrolment, OSHC, funds, conditions"
+    },
+    {
+      "id": "au-oshc",
+      "scope": "AU",
+      "categories": [
+        "health"
+      ],
+      "document_category": "insurance",
+      "url": "https://www.privatehealth.gov.au/health_insurance/overseas/overseas_student_health_cover.htm",
+      "labels": {
+        "fr": "Assurance santé étudiante OSHC (gouvernement australien)",
+        "en-GB": "Overseas Student Health Cover (Australian Government)",
+        "es": "Seguro de salud para estudiantes OSHC (Gobierno australiano)"
+      },
+      "about": "compulsory health cover for international students in Australia"
+    },
+    {
+      "id": "au-study",
+      "scope": "AU",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://www.studyaustralia.gov.au/",
+      "labels": {
+        "fr": "Study Australia (portail officiel)",
+        "en-GB": "Study Australia (official portal)",
+        "es": "Study Australia (portal oficial)"
+      },
+      "about": "official Australian government portal for international students"
+    },
+    {
+      "id": "jp-study",
+      "scope": "JP",
+      "categories": [
+        "admin",
+        "housing"
+      ],
+      "url": "https://www.studyinjapan.go.jp/en/",
+      "labels": {
+        "fr": "Study in Japan (JASSO)",
+        "en-GB": "Study in Japan (JASSO)",
+        "es": "Study in Japan (JASSO)"
+      },
+      "about": "official portal to study in Japan: visas, housing, scholarships"
+    },
+    {
+      "id": "jp-coe",
+      "scope": "JP",
+      "categories": [
+        "admin"
+      ],
+      "document_category": "visa_admin",
+      "url": "https://www.fr.emb-japan.go.jp/itpr_fr/coe.html",
+      "labels": {
+        "fr": "Certificat d'éligibilité (ambassade du Japon en France)",
+        "en-GB": "Certificate of Eligibility (Embassy of Japan in France)",
+        "es": "Certificado de elegibilidad (Embajada de Japón en Francia)"
+      },
+      "about": "Japanese embassy in France: Certificate of Eligibility requested by the Japanese host, then visa application in person"
+    },
+    {
+      "id": "jp-long-stay",
+      "scope": "JP",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://www.fr.emb-japan.go.jp/itpr_fr/rodo-choki.html",
+      "labels": {
+        "fr": "Travail et longs séjours (ambassade du Japon en France)",
+        "en-GB": "Work and long stays (Embassy of Japan in France)",
+        "es": "Trabajo y estancias largas (Embajada de Japón en Francia)"
+      },
+      "about": "Japanese embassy in France: visas for long stays, including studies and internships"
+    },
+    {
+      "id": "kr-visa",
+      "scope": "KR",
+      "categories": [
+        "admin"
+      ],
+      "document_category": "visa_admin",
+      "url": "https://www.visa.go.kr/",
+      "labels": {
+        "fr": "Korea Visa Portal (visas coréens)",
+        "en-GB": "Korea Visa Portal",
+        "es": "Korea Visa Portal (visados coreanos)"
+      },
+      "about": "official Korean visa portal: student visa D-2, other visas"
+    },
+    {
+      "id": "kr-study",
+      "scope": "KR",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://www.studyinkorea.go.kr/",
+      "labels": {
+        "fr": "Study in Korea (gouvernement coréen)",
+        "en-GB": "Study in Korea (Korean Government)",
+        "es": "Study in Korea (Gobierno coreano)"
+      },
+      "about": "official portal to study in South Korea"
+    },
+    {
+      "id": "cn-visa",
+      "scope": "CN",
+      "categories": [
+        "admin"
+      ],
+      "document_category": "visa_admin",
+      "url": "https://www.visaforchina.cn/",
+      "labels": {
+        "fr": "Centre de demande de visa pour la Chine",
+        "en-GB": "Chinese Visa Application Service Center",
+        "es": "Centro de solicitud de visados para China"
+      },
+      "about": "official service center for Chinese visa applications, including student visas"
+    },
+    {
+      "id": "cn-embassy",
+      "scope": "CN",
+      "categories": [
+        "admin"
+      ],
+      "url": "http://fr.china-embassy.gov.cn/fra/",
+      "labels": {
+        "fr": "Ambassade de Chine en France",
+        "en-GB": "Embassy of China in France",
+        "es": "Embajada de China en Francia"
+      },
+      "about": "Chinese embassy in France: visas and consular information"
+    },
+    {
+      "id": "cn-immigration",
+      "scope": "CN",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://en.nia.gov.cn/",
+      "labels": {
+        "fr": "Administration nationale de l'immigration de Chine",
+        "en-GB": "China National Immigration Administration",
+        "es": "Administración Nacional de Inmigración de China"
+      },
+      "about": "Chinese immigration administration: residence permits for students"
+    },
+    {
+      "id": "sg-student-pass",
+      "scope": "SG",
+      "categories": [
+        "admin"
+      ],
+      "document_category": "visa_admin",
+      "mobility_types": [
+        "erasmus",
+        "semestre",
+        "double_diplome"
+      ],
+      "url": "https://www.ica.gov.sg/reside/STP",
+      "labels": {
+        "fr": "Student's Pass (ICA Singapour)",
+        "en-GB": "Student's Pass (ICA Singapore)",
+        "es": "Student's Pass (ICA Singapur)"
+      },
+      "about": "Singapore Student's Pass application through the school"
+    },
+    {
+      "id": "sg-training-pass",
+      "scope": "SG",
+      "categories": [
+        "admin"
+      ],
+      "document_category": "visa_admin",
+      "mobility_types": [
+        "stage"
+      ],
+      "url": "https://www.mom.gov.sg/passes-and-permits/training-employment-pass",
+      "labels": {
+        "fr": "Training Employment Pass pour les stages (MOM Singapour)",
+        "en-GB": "Training Employment Pass for internships (MOM Singapore)",
+        "es": "Training Employment Pass para prácticas (MOM Singapur)"
+      },
+      "about": "Singapore work pass for foreign trainees and interns"
+    },
+    {
+      "id": "sg-arrival-card",
+      "scope": "SG",
+      "categories": [
+        "admin"
+      ],
+      "url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/sg-arrival-card",
+      "labels": {
+        "fr": "SG Arrival Card (ICA Singapour)",
+        "en-GB": "SG Arrival Card (ICA Singapore)",
+        "es": "SG Arrival Card (ICA Singapur)"
+      },
+      "about": "arrival card to submit online before entering Singapore"
+    }
+  ]
+}

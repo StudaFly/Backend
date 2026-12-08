@@ -1,15 +1,5 @@
-"""Builds the initial task list (the "parcours") of a mobility.
-
-The base is a static template file with deadlines computed from the departure
-date, so the parcours works without the Claude API (degraded mode). When
-AI_TASK_GENERATION_ENABLED is on, the AI checklist is tried first and the
-templates stay the fallback.
-
-Timeline and checklist both read this single task list.
-"""
-
 import json
-import logging
+from dataclasses import dataclass
 from datetime import date, timedelta
 from functools import lru_cache
 from pathlib import Path
@@ -17,15 +7,25 @@ from uuid import UUID
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from src.app.core.config import settings
+from src.app.core.exceptions import NotFoundError
+from src.app.core.locale import DEFAULT_LOCALE
 from src.app.models.destination import Destination
 from src.app.models.mobility import Mobility
 from src.app.models.task import Task
-from src.app.services.ai import ai_service
-from src.app.services.ai.parsing import parse_json_object
-
-logger = logging.getLogger(__name__)
+from src.app.schemas.task import ChecklistUpgrade
+from src.app.services import ai_content_service
+from src.app.services.ai.schemas import ChecklistPayload
+from src.app.services.ai_content_service import parse_checklist
+from src.app.services.entitlements import premium_for
+from src.app.services.official_sources import (
+    document_category_for,
+    resolve_links,
+    sources_for,
+)
+from src.app.services.task_refs import ai_ref, template_ref
 
 TEMPLATES_PATH = Path(__file__).resolve().parents[1] / "data" / "task_templates.json"
 VALID_CATEGORIES = {"admin", "finance", "housing", "health", "practical"}
@@ -35,6 +35,11 @@ VALID_CATEGORIES = {"admin", "finance", "housing", "health", "practical"}
 def load_templates() -> dict:
     with open(TEMPLATES_PATH, encoding="utf-8") as f:
         return json.load(f)
+
+
+@lru_cache(maxsize=1)
+def templates_by_id() -> dict[str, dict]:
+    return {template["id"]: template for template in load_templates()["tasks"]}
 
 
 def compute_deadline(departure_date: date, days_before_departure: int, today: date) -> date:
@@ -62,6 +67,7 @@ def build_template_tasks(
     departure_date: date,
     country: str,
     today: date | None = None,
+    locale: str = DEFAULT_LOCALE,
 ) -> list[Task]:
     today = today or date.today()
     templates = load_templates()
@@ -69,12 +75,14 @@ def build_template_tasks(
     return [
         Task(
             mobility_id=mobility_id,
-            title=template["title"],
-            description=template.get("description"),
+            title=template["title"][locale],
+            description=template["description"][locale],
             category=template["category"],
             deadline=compute_deadline(departure_date, template["days_before_departure"], today),
             is_completed=False,
             priority=template["priority"],
+            source="template",
+            content_ref=template_ref(template["id"]),
             document_category=template.get("document_category"),
         )
         for template in templates["tasks"]
@@ -82,71 +90,140 @@ def build_template_tasks(
     ]
 
 
-def _normalize_ai_priority(value) -> int:
-    try:
-        priority = int(value)
-    except (TypeError, ValueError):
-        return 2
-    if priority <= 1:
-        return 1
-    return 2 if priority <= 3 else 3
-
-
-async def _build_ai_tasks(mobility: Mobility, destination: Destination) -> list[Task]:
-    raw = await ai_service.generate_checklist(
-        destination=f"{destination.city}, {destination.country}",
-        mobility_type=mobility.type,
-        departure_date=mobility.departure_date.isoformat(),
-    )
-    tasks = []
-    for item in parse_json_object(raw).get("tasks", []):
-        title = (item.get("title") or "").strip()
-        if not title:
-            continue
-        category = item.get("category")
-        weeks_before = item.get("deadline_weeks_before")
-        deadline = None
-        if isinstance(weeks_before, int | float):
-            deadline = compute_deadline(
-                mobility.departure_date, int(weeks_before) * 7, date.today()
-            )
-        tasks.append(
-            Task(
-                mobility_id=mobility.id,
-                title=title[:255],
-                description=item.get("description"),
-                category=category if category in VALID_CATEGORIES else "practical",
-                deadline=deadline,
-                is_completed=False,
-                priority=_normalize_ai_priority(item.get("priority")),
-            )
+def build_checklist_tasks(
+    mobility: Mobility,
+    destination: Destination,
+    payload: ChecklistPayload,
+    *,
+    content_id: UUID | None = None,
+    reference: ChecklistPayload | None = None,
+    locale: str = DEFAULT_LOCALE,
+    today: date | None = None,
+) -> list[Task]:
+    today = today or date.today()
+    sources = sources_for(destination.country_code, mobility.type)
+    titles = [task.title for task in (reference or payload).tasks]
+    return [
+        Task(
+            mobility_id=mobility.id,
+            title=item.title,
+            description=item.description,
+            category=item.category,
+            deadline=compute_deadline(mobility.departure_date, item.days_before_departure, today),
+            is_completed=False,
+            priority=item.priority,
+            source="ai",
+            links=resolve_links(item.source_ids, sources, locale),
+            document_category=document_category_for(item.source_ids, sources),
+            content_ref=ai_ref(content_id, index, titles[index]) if content_id else None,
         )
-    return tasks
+        for index, item in enumerate(payload.tasks)
+    ]
 
 
-async def build_tasks(mobility: Mobility, destination: Destination) -> list[Task]:
-    if settings.AI_TASK_GENERATION_ENABLED:
-        try:
-            tasks = await _build_ai_tasks(mobility, destination)
-            if tasks:
-                return tasks
-            logger.warning("AI returned no task for mobility %s, using templates", mobility.id)
-        except Exception:
-            logger.exception(
-                "AI task generation failed for mobility %s, using templates", mobility.id
-            )
+@dataclass(frozen=True)
+class _AIChecklist:
+    reference_id: UUID
+    reference: ChecklistPayload
+    payload: ChecklistPayload
 
+
+async def _ai_checklist(
+    db: AsyncSession, mobility: Mobility, destination: Destination, locale: str, user_id: UUID
+) -> _AIChecklist | None:
+    content = await ai_content_service.get_or_generate(
+        db,
+        kind="checklist",
+        destination=destination,
+        locale=locale,
+        mobility_type=mobility.type,
+        budget_s=settings.AI_SYNC_BUDGET_S,
+        user_id=user_id,
+    )
+    reference = None if content is None else await ai_content_service.reference_of(db, content)
+    if reference is None:
+        return None
+    payload = parse_checklist(content.payload, str(content.id))
+    original = parse_checklist(reference.payload, str(reference.id))
+    if payload is None or original is None:
+        return None
+    return _AIChecklist(reference_id=reference.id, reference=original, payload=payload)
+
+
+def _checklist_tasks(
+    mobility: Mobility, destination: Destination, checklist: _AIChecklist, locale: str
+) -> list[Task]:
+    return build_checklist_tasks(
+        mobility,
+        destination,
+        checklist.payload,
+        content_id=checklist.reference_id,
+        reference=checklist.reference,
+        locale=locale,
+    )
+
+
+async def build_tasks(
+    db: AsyncSession,
+    mobility: Mobility,
+    destination: Destination,
+    *,
+    locale: str = DEFAULT_LOCALE,
+    user_id: UUID,
+    ai_access: bool,
+) -> list[Task]:
+    if ai_access:
+        checklist = await _ai_checklist(db, mobility, destination, locale, user_id)
+        if checklist is not None:
+            return _checklist_tasks(mobility, destination, checklist, locale)
     return build_template_tasks(
         mobility_id=mobility.id,
         mobility_type=mobility.type,
         departure_date=mobility.departure_date,
         country=destination.country,
+        locale=locale,
     )
 
 
-async def ensure_tasks(db: AsyncSession, mobility: Mobility) -> None:
+async def ensure_tasks(
+    db: AsyncSession, mobility: Mobility, *, locale: str = DEFAULT_LOCALE
+) -> None:
     count = await db.scalar(select(func.count(Task.id)).where(Task.mobility_id == mobility.id))
     if count:
         return
-    db.add_all(await build_tasks(mobility, mobility.destination))
+    tasks = await build_tasks(
+        db,
+        mobility,
+        mobility.destination,
+        locale=locale,
+        user_id=mobility.user_id,
+        ai_access=(await premium_for(db, mobility.user_id)).active,
+    )
+    db.add_all(tasks)
     await db.commit()
+
+
+async def upgrade_to_ai_checklist(
+    db: AsyncSession, user_id: UUID, mobility_id: UUID, *, locale: str = DEFAULT_LOCALE
+) -> ChecklistUpgrade:
+    mobility = await db.scalar(
+        select(Mobility)
+        .options(selectinload(Mobility.destination))
+        .where(Mobility.id == mobility_id, Mobility.user_id == user_id)
+        .with_for_update(of=Mobility)
+    )
+    if mobility is None:
+        raise NotFoundError("Mobility not found")
+    tasks = (await db.scalars(select(Task).where(Task.mobility_id == mobility.id))).all()
+    replaced = [task for task in tasks if task.source == "template" and not task.is_completed]
+    if not replaced or any(task.source == "ai" for task in tasks):
+        return ChecklistUpgrade(status="nothing_to_replace", removed=0, added=0)
+    checklist = await _ai_checklist(db, mobility, mobility.destination, locale, user_id)
+    if checklist is None:
+        return ChecklistUpgrade(status="unavailable", removed=0, added=0)
+    added = _checklist_tasks(mobility, mobility.destination, checklist, locale)
+    for task in replaced:
+        await db.delete(task)
+    db.add_all(added)
+    await db.commit()
+    return ChecklistUpgrade(status="upgraded", removed=len(replaced), added=len(added))

@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.app.core.config import settings
 from src.app.core.exceptions import StudaFlyException
+from src.app.models.departure_step_check import DepartureStepCheck
 from src.app.models.destination import Destination
 from src.app.models.document import Document
 from src.app.models.invitation import Invitation
@@ -46,6 +47,11 @@ async def export_user(db: AsyncSession, user: User) -> dict:
             .where(Document.mobility_id == mobility.id)
             .order_by(Document.created_at)
         )
+        checks = await db.scalars(
+            select(DepartureStepCheck)
+            .where(DepartureStepCheck.mobility_id == mobility.id)
+            .order_by(DepartureStepCheck.checked_at)
+        )
         mobilities.append(
             {
                 "id": str(mobility.id),
@@ -80,6 +86,9 @@ async def export_user(db: AsyncSession, user: User) -> dict:
                         "created_at": _iso(d.created_at),
                     }
                     for d in documents
+                ],
+                "departure_checked_steps": [
+                    {"step_id": c.step_id, "checked_at": _iso(c.checked_at)} for c in checks
                 ],
             }
         )
@@ -121,6 +130,7 @@ async def export_user(db: AsyncSession, user: User) -> dict:
             "account_type": user.account_type.value,
             "email_verified": user.email_verified,
             "enable_notifications": user.enable_notifications,
+            "locale": user.locale,
             "created_at": _iso(user.created_at),
             "last_login_at": _iso(user.last_login_at),
         },

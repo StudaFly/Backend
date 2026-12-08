@@ -1,0 +1,61 @@
+{
+  "promptVersion": 2,
+  "kind": "guide",
+  "locale": "en-GB",
+  "translatedFrom": "fr",
+  "items": [
+    {
+      "destination": {
+        "city": "Dublin",
+        "country": "Irlande"
+      },
+      "mobilityType": "",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "payload": {
+        "health": {
+          "title": "Managing your health",
+          "content": "To cover your medical needs, first check whether your European Health Insurance Card applies to your status as an overseas student in Ireland. If not, arrange a suitable private insurance before you depart to avoid any financial surprise. Once there, register with a local GP who can refer you to specialists if needed. Don’t forget to have your vaccinations up to date and bring a supply of prescribed medication for the first weeks."
+        },
+        "culture": {
+          "title": "Living in Ireland",
+          "content": "Irish social life revolves around pubs and cafés, where people love to chat, listen to music and share a good time with friends. English is the everyday language, but you’ll often hear local expressions that you should take in stride. Watch out for misunderstandings caused by the direct humour and the early closing times of shops in the evening. Irish people are generally very welcoming, so feel free to start conversations to settle in quickly."
+        },
+        "housing": {
+          "title": "Finding accommodation",
+          "content": "In Dublin, students usually live in private flatshares, university halls or furnished studios in the city centre. From France, start your search early as the market is tight and places disappear quickly. Always rely on detailed written contracts and verify your landlord’s identity before paying any deposit. Ask your institution for official recommendations to secure your move without risk."
+        },
+        "overview": {
+          "title": "Discover Dublin",
+          "content": "Dublin is a vibrant capital on the sea, mixing a rich history with a very open student vibe. You’ll find leafy neighbourhoods, cosy cafés and a pace of life that favours interaction and creativity. The university will welcome you in an environment where English reigns, but Irish is proudly present on streets and institutions. Be ready for changeable weather – a good waterproof jacket will be your best ally throughout your stay."
+        },
+        "key_steps": [
+          {
+            "title": "Book secure accommodation",
+            "timing": "-4 months",
+            "description": "Start looking for a flatshare or student residence as soon as your place is confirmed."
+          },
+          {
+            "title": "Check medical coverage",
+            "timing": "-2 months",
+            "description": "Confirm your European Health Card is valid and complete your insurance paperwork before you leave."
+          },
+          {
+            "title": "Prepare administrative documents",
+            "timing": "-6 weeks",
+            "description": "Gather your enrolment certificate, passport and transcripts for your arrival in Ireland."
+          },
+          {
+            "title": "Gear up for the local climate",
+            "timing": "-3 weeks",
+            "description": "Buy waterproof clothing and layers suitable for the frequent rain on the Irish coast."
+          }
+        ],
+        "transport": {
+          "title": "Getting around the city",
+          "content": "You’ll mostly walk around the centre, but the bus network and light rail cover the whole city efficiently. Students typically use rechargeable travel cards to get discounted fares across the network. Remember to check timetables before each journey and avoid rush hour for a smoother ride. Group your trips into a single day to limit the number of top‑ups and keep your travel budget in check."
+        }
+      }
+    }
+  ]
+}

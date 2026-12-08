@@ -36,3 +36,9 @@ htmlcov/
 Thumbs.db
 note
 scripts
+
+# AI benchmark output (python -m src.app.cli ai-benchmark)
+ai_benchmark_out/
+
+# Screenshots
+screenshots/

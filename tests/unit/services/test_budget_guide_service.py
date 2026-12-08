@@ -26,6 +26,7 @@ def _destination(cost_of_living=None, guide_content=None):
 def _db(destination):
     mock_db = AsyncMock()
     mock_db.get.return_value = destination
+    mock_db.scalar.return_value = None
     return mock_db
 
 
@@ -79,16 +80,19 @@ async def test_budget_not_found(destination):
 
 @pytest.mark.asyncio
 async def test_guide_maps_reference_data():
-    guide = await guide_service.get_guide(_db(_destination(guide_content=GUIDE)), DESTINATION_ID)
+    guide = await guide_service.get_guide(
+        _db(_destination(guide_content=GUIDE)), DESTINATION_ID, ai_access=False
+    )
 
     assert [s.key for s in guide.sections] == ["overview", "housing", "transport"]
     assert guide.sections[0].title == "Présentation"
     assert guide.tips == ["Mercadona est le moins cher"]
     assert guide.emergency_contacts == {"urgences": "112", "police": "091"}
+    assert (guide.locale, guide.source) == ("fr", "curated")
 
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("destination", [None, _destination(guide_content=None)])
 async def test_guide_not_found(destination):
     with pytest.raises(NotFoundError):
-        await guide_service.get_guide(_db(destination), DESTINATION_ID)
+        await guide_service.get_guide(_db(destination), DESTINATION_ID, ai_access=False)

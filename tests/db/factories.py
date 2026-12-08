@@ -13,10 +13,12 @@ from src.app.models.enums import (
     EnrollmentStatus,
     OrganizationStatus,
     OrgRole,
+    PremiumSource,
 )
 from src.app.models.mobility import Mobility
 from src.app.models.organization import Organization
 from src.app.models.organization_member import OrganizationMember
+from src.app.models.premium_grant import PremiumGrant
 from src.app.models.student_enrollment import StudentEnrollment
 from src.app.models.user import User
 from src.app.services.organization_service import generate_join_code
@@ -42,6 +44,20 @@ async def make_user(
     db.add(user)
     await db.flush()
     return user
+
+
+async def grant_premium(db: AsyncSession, user: User, **fields) -> PremiumGrant:
+    grant = PremiumGrant(
+        user_id=user.id,
+        source=PremiumSource.PURCHASE,
+        stripe_payment_ref=f"pi_test_{_suffix()}",
+        amount_cents=999,
+        currency="EUR",
+        **fields,
+    )
+    db.add(grant)
+    await db.flush()
+    return grant
 
 
 async def make_organization(db: AsyncSession, **fields) -> Organization:

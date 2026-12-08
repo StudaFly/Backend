@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Parcours de base (mode dégradé, sans IA). days_before_departure > 0 : avant le départ ; < 0 : après l'arrivée. mobility_types absent = tous les types. zone absent = toutes les destinations. document_category : la tâche se fait en ajoutant un document de cette catégorie. priority : 1 = haute, 2 = moyenne, 3 = basse.",
+  "description": "Parcours de base (mode dégradé, sans IA). days_before_departure > 0 : avant le départ ; < 0 : après l'arrivée. mobility_types absent = tous les types. zone absent = toutes les destinations. priority : 1 = haute, 2 = moyenne, 3 = basse. document_category : la tâche se fait en ajoutant un document de cette catégorie. title et description : un texte par langue (en-GB, fr, es). id : identifiant stable, gardé par les tâches pour changer de langue.",
   "zones": {
     "eu": [
       "Allemagne", "Autriche", "Belgique", "Bulgarie", "Chypre", "Croatie", "Danemark",
@@ -12,117 +12,261 @@
   },
   "tasks": [
     {
-      "title": "Vérifier la validité du passeport ou de la carte d'identité",
-      "description": "Le document doit rester valide pendant toute la durée du séjour. Un renouvellement peut prendre plusieurs semaines.",
+      "id": "passport-validity",
+      "title": {
+        "en-GB": "Check your passport or ID card is valid",
+        "fr": "Vérifier la validité du passeport ou de la carte d'identité",
+        "es": "Comprueba la validez de tu pasaporte o DNI"
+      },
+      "description": {
+        "en-GB": "It must stay valid for your whole stay. A renewal can take several weeks.",
+        "fr": "Le document doit rester valide pendant toute la durée du séjour. Un renouvellement peut prendre plusieurs semaines.",
+        "es": "El documento debe seguir siendo válido durante toda la estancia. Una renovación puede tardar varias semanas."
+      },
       "category": "admin",
       "priority": 1,
       "days_before_departure": 150
     },
     {
-      "title": "Vérifier si un visa ou un titre de séjour est nécessaire",
-      "description": "Consulter le site de l'ambassade ou du consulat du pays de destination pour connaître les conditions d'entrée et de séjour.",
+      "id": "visa-check",
+      "title": {
+        "en-GB": "Check whether you need a visa or residence permit",
+        "fr": "Vérifier si un visa ou un titre de séjour est nécessaire",
+        "es": "Comprueba si necesitas un visado o un permiso de residencia"
+      },
+      "description": {
+        "en-GB": "Look at the website of the destination country's embassy or consulate to find out the entry and residence requirements.",
+        "fr": "Consulter le site de l'ambassade ou du consulat du pays de destination pour connaître les conditions d'entrée et de séjour.",
+        "es": "Consulta la web de la embajada o del consulado del país de destino para conocer los requisitos de entrada y de residencia."
+      },
       "category": "admin",
       "priority": 1,
       "days_before_departure": 180,
       "zone": "non_eu"
     },
     {
-      "title": "Déposer la demande de visa",
-      "description": "Rassembler les justificatifs (lettre d'admission ou convention, ressources, assurance) et prendre rendez-vous au consulat.",
+      "id": "visa-application",
+      "title": {
+        "en-GB": "Submit your visa application",
+        "fr": "Déposer la demande de visa",
+        "es": "Presenta la solicitud de visado"
+      },
+      "description": {
+        "en-GB": "Gather the supporting documents (admission letter or agreement, proof of funds, insurance) and book an appointment at the consulate.",
+        "fr": "Rassembler les justificatifs (lettre d'admission ou convention, ressources, assurance) et prendre rendez-vous au consulat.",
+        "es": "Reúne los justificantes (carta de admisión o convenio, recursos económicos, seguro) y pide cita en el consulado."
+      },
       "category": "admin",
       "priority": 1,
       "days_before_departure": 120,
       "zone": "non_eu"
     },
     {
-      "title": "Se renseigner sur les aides financières à la mobilité",
-      "description": "Bourses de l'établissement, aides régionales, aide à la mobilité internationale : les dossiers se déposent souvent plusieurs mois avant le départ.",
+      "id": "mobility-grants",
+      "title": {
+        "en-GB": "Look into mobility grants and funding",
+        "fr": "Se renseigner sur les aides financières à la mobilité",
+        "es": "Infórmate sobre las ayudas económicas a la movilidad"
+      },
+      "description": {
+        "en-GB": "Your school's grants, regional funding, international mobility aid: applications are often due several months before departure.",
+        "fr": "Bourses de l'établissement, aides régionales, aide à la mobilité internationale : les dossiers se déposent souvent plusieurs mois avant le départ.",
+        "es": "Becas de tu centro, ayudas regionales, ayudas a la movilidad internacional: las solicitudes suelen presentarse varios meses antes de la salida."
+      },
       "category": "finance",
       "priority": 1,
       "days_before_departure": 120
     },
     {
-      "title": "Établir un budget prévisionnel",
-      "description": "Estimer le logement, la nourriture, les transports et les loisirs à partir du coût de la vie de la ville de destination.",
+      "id": "provisional-budget",
+      "title": {
+        "en-GB": "Draw up a provisional budget",
+        "fr": "Établir un budget prévisionnel",
+        "es": "Elabora un presupuesto estimado"
+      },
+      "description": {
+        "en-GB": "Estimate housing, food, transport and leisure costs based on the cost of living in your destination city.",
+        "fr": "Estimer le logement, la nourriture, les transports et les loisirs à partir du coût de la vie de la ville de destination.",
+        "es": "Calcula el alojamiento, la comida, el transporte y el ocio a partir del coste de la vida de la ciudad de destino."
+      },
       "category": "finance",
       "priority": 2,
       "days_before_departure": 90
     },
     {
-      "title": "Trouver un logement",
-      "description": "Résidence universitaire, colocation ou studio : le marché est souvent tendu, s'y prendre tôt et se méfier des arnaques (ne jamais payer avant d'avoir un contrat).",
+      "id": "accommodation",
+      "title": {
+        "en-GB": "Find accommodation",
+        "fr": "Trouver un logement",
+        "es": "Encuentra alojamiento"
+      },
+      "description": {
+        "en-GB": "Student halls, a flatshare or a studio: the market is often tight, so start early and watch out for scams (never pay before you have a contract).",
+        "fr": "Résidence universitaire, colocation ou studio : le marché est souvent tendu, s'y prendre tôt et se méfier des arnaques (ne jamais payer avant d'avoir un contrat).",
+        "es": "Residencia universitaria, piso compartido o estudio: el mercado suele estar saturado, así que empieza pronto y desconfía de las estafas (nunca pagues antes de tener un contrato)."
+      },
       "category": "housing",
       "priority": 1,
       "days_before_departure": 90
     },
     {
-      "title": "Faire un bilan de santé et vérifier ses vaccins",
-      "description": "Consulter son médecin traitant et son dentiste, vérifier les vaccins recommandés pour la destination.",
+      "id": "health-check-up",
+      "title": {
+        "en-GB": "Get a health check-up and check your vaccinations",
+        "fr": "Faire un bilan de santé et vérifier ses vaccins",
+        "es": "Hazte una revisión médica y comprueba tus vacunas"
+      },
+      "description": {
+        "en-GB": "See your GP and your dentist, and check the vaccinations recommended for your destination.",
+        "fr": "Consulter son médecin traitant et son dentiste, vérifier les vaccins recommandés pour la destination.",
+        "es": "Pide cita con tu médico de cabecera y tu dentista, y comprueba las vacunas recomendadas para el destino."
+      },
       "category": "health",
       "priority": 2,
       "days_before_departure": 60
     },
     {
-      "title": "Réserver le transport aller",
-      "description": "Comparer train, avion et bus ; réserver tôt permet de payer moins cher.",
+      "id": "outbound-journey",
+      "title": {
+        "en-GB": "Book your outbound journey",
+        "fr": "Réserver le transport aller",
+        "es": "Reserva el viaje de ida"
+      },
+      "description": {
+        "en-GB": "Compare train, plane and coach; booking early means paying less.",
+        "fr": "Comparer train, avion et bus ; réserver tôt permet de payer moins cher.",
+        "es": "Compara tren, avión y autobús; reservar con antelación te permite pagar menos."
+      },
       "category": "practical",
       "priority": 2,
       "days_before_departure": 60
     },
     {
-      "title": "Souscrire une assurance santé et rapatriement",
-      "description": "Vérifier ce que couvrent la sécurité sociale et la mutuelle à l'étranger, et compléter si nécessaire (rapatriement, responsabilité civile).",
+      "id": "health-insurance",
+      "title": {
+        "en-GB": "Take out health and repatriation insurance",
+        "fr": "Souscrire une assurance santé et rapatriement",
+        "es": "Contrata un seguro médico y de repatriación"
+      },
+      "description": {
+        "en-GB": "Check what your national health insurance and top-up cover include abroad, and add cover if needed (repatriation, personal liability).",
+        "fr": "Vérifier ce que couvrent la sécurité sociale et la mutuelle à l'étranger, et compléter si nécessaire (rapatriement, responsabilité civile).",
+        "es": "Comprueba qué cubren en el extranjero tu seguridad social y tu seguro complementario, y amplía la cobertura si hace falta (repatriación, responsabilidad civil)."
+      },
       "category": "health",
       "priority": 1,
       "days_before_departure": 45
     },
     {
-      "title": "Demander la carte européenne d'assurance maladie (CEAM)",
-      "description": "Gratuite et à demander sur son compte Ameli ; elle permet la prise en charge des soins dans l'Union européenne.",
+      "id": "ehic",
+      "title": {
+        "en-GB": "Apply for the European Health Insurance Card (EHIC)",
+        "fr": "Demander la carte européenne d'assurance maladie (CEAM)",
+        "es": "Solicita la Tarjeta Sanitaria Europea (TSE)"
+      },
+      "description": {
+        "en-GB": "It is free and you request it from your Ameli account; it covers your healthcare in the European Union.",
+        "fr": "Gratuite et à demander sur son compte Ameli ; elle permet la prise en charge des soins dans l'Union européenne.",
+        "es": "Es gratuita y se pide desde tu cuenta Ameli; cubre tu atención sanitaria en la Unión Europea."
+      },
       "category": "health",
       "priority": 1,
       "days_before_departure": 30,
       "zone": "eu"
     },
     {
-      "title": "Réserver un hébergement pour les premiers jours",
-      "description": "Si le logement définitif n'est pas encore trouvé, prévoir une auberge ou une location courte à l'arrivée.",
+      "id": "first-nights",
+      "title": {
+        "en-GB": "Book somewhere to stay for the first few days",
+        "fr": "Réserver un hébergement pour les premiers jours",
+        "es": "Reserva alojamiento para los primeros días"
+      },
+      "description": {
+        "en-GB": "If you have not found permanent accommodation yet, plan a hostel or a short-term let for your arrival.",
+        "fr": "Si le logement définitif n'est pas encore trouvé, prévoir une auberge ou une location courte à l'arrivée.",
+        "es": "Si todavía no has encontrado alojamiento definitivo, prevé un albergue o un alquiler de corta estancia para tu llegada."
+      },
       "category": "housing",
       "priority": 2,
       "days_before_departure": 30
     },
     {
-      "title": "Prévenir sa banque et vérifier ses moyens de paiement",
-      "description": "Informer la banque du séjour, vérifier les frais à l'étranger et envisager une carte sans frais de change.",
+      "id": "bank-payment-methods",
+      "title": {
+        "en-GB": "Tell your bank and check your payment methods",
+        "fr": "Prévenir sa banque et vérifier ses moyens de paiement",
+        "es": "Avisa a tu banco y revisa tus medios de pago"
+      },
+      "description": {
+        "en-GB": "Let your bank know about your stay, check the fees abroad and consider a card with no foreign exchange fees.",
+        "fr": "Informer la banque du séjour, vérifier les frais à l'étranger et envisager une carte sans frais de change.",
+        "es": "Informa a tu banco de la estancia, revisa las comisiones en el extranjero y plantéate una tarjeta sin comisiones de cambio."
+      },
       "category": "finance",
       "priority": 2,
       "days_before_departure": 30
     },
     {
-      "title": "Mettre à jour ses démarches administratives en France",
-      "description": "Changement d'adresse, CAF, impôts, résiliation ou transfert des abonnements.",
+      "id": "french-paperwork",
+      "title": {
+        "en-GB": "Update your paperwork in France",
+        "fr": "Mettre à jour ses démarches administratives en France",
+        "es": "Actualiza tus trámites administrativos en Francia"
+      },
+      "description": {
+        "en-GB": "Change of address, CAF, taxes, cancelling or transferring your subscriptions.",
+        "fr": "Changement d'adresse, CAF, impôts, résiliation ou transfert des abonnements.",
+        "es": "Cambio de dirección, CAF, impuestos, baja o traslado de tus suscripciones."
+      },
       "category": "admin",
       "priority": 3,
       "days_before_departure": 21
     },
     {
-      "title": "Prévoir ses traitements et ordonnances",
-      "description": "Emporter une quantité suffisante de médicaments et les ordonnances, idéalement avec la dénomination commune internationale.",
+      "id": "medication",
+      "title": {
+        "en-GB": "Plan your medication and prescriptions",
+        "fr": "Prévoir ses traitements et ordonnances",
+        "es": "Prevé tus tratamientos y recetas"
+      },
+      "description": {
+        "en-GB": "Take enough medication and your prescriptions with you, ideally with the international non-proprietary names.",
+        "fr": "Emporter une quantité suffisante de médicaments et les ordonnances, idéalement avec la dénomination commune internationale.",
+        "es": "Lleva suficientes medicamentos y las recetas, idealmente con la denominación común internacional."
+      },
       "category": "health",
       "priority": 3,
       "days_before_departure": 21
     },
     {
-      "title": "Scanner son passeport ou sa carte d'identité",
-      "description": "L'ajouter dans l'espace documents depuis cette tâche pour l'avoir sur soi, même hors-ligne. Le document reste privé : l'établissement voit seulement que la tâche est faite.",
+      "id": "scan-identity",
+      "title": {
+        "en-GB": "Scan your passport or ID card",
+        "fr": "Scanner son passeport ou sa carte d'identité",
+        "es": "Escanea tu pasaporte o tu documento de identidad"
+      },
+      "description": {
+        "en-GB": "Add it to the documents space from this task so you always have it with you, even offline. The document stays private: your school only sees that the task is done.",
+        "fr": "L'ajouter dans l'espace documents depuis cette tâche pour l'avoir sur soi, même hors-ligne. Le document reste privé : l'établissement voit seulement que la tâche est faite.",
+        "es": "Añádelo al espacio de documentos desde esta tarea para llevarlo siempre contigo, incluso sin conexión. El documento sigue siendo privado: tu centro solo ve que la tarea está hecha."
+      },
       "category": "admin",
       "priority": 1,
       "days_before_departure": 60,
       "document_category": "identity"
     },
     {
-      "title": "Scanner son visa ou son titre de séjour",
-      "description": "Dès qu'il est délivré, l'ajouter dans l'espace documents avec sa date d'expiration pour être prévenu avant qu'il expire. Le document reste privé : l'établissement voit seulement que la tâche est faite.",
+      "id": "scan-visa",
+      "title": {
+        "en-GB": "Scan your visa or residence permit",
+        "fr": "Scanner son visa ou son titre de séjour",
+        "es": "Escanea tu visado o tu permiso de residencia"
+      },
+      "description": {
+        "en-GB": "As soon as it is issued, add it to the documents space with its expiry date so you are warned before it expires. The document stays private: your school only sees that the task is done.",
+        "fr": "Dès qu'il est délivré, l'ajouter dans l'espace documents avec sa date d'expiration pour être prévenu avant qu'il expire. Le document reste privé : l'établissement voit seulement que la tâche est faite.",
+        "es": "En cuanto te lo expidan, añádelo al espacio de documentos con su fecha de caducidad para recibir un aviso antes de que caduque. El documento sigue siendo privado: tu centro solo ve que la tarea está hecha."
+      },
       "category": "admin",
       "priority": 1,
       "days_before_departure": 21,
@@ -130,132 +274,285 @@
       "document_category": "visa_admin"
     },
     {
-      "title": "Scanner son attestation d'assurance",
-      "description": "Assurance santé, rapatriement ou CEAM : l'ajouter dans l'espace documents pour la présenter en cas de besoin. Le document reste privé : l'établissement voit seulement que la tâche est faite.",
+      "id": "scan-insurance",
+      "title": {
+        "en-GB": "Scan your insurance certificate",
+        "fr": "Scanner son attestation d'assurance",
+        "es": "Escanea tu certificado de seguro"
+      },
+      "description": {
+        "en-GB": "Health insurance, repatriation or EHIC: add it to the documents space so you can show it when needed. The document stays private: your school only sees that the task is done.",
+        "fr": "Assurance santé, rapatriement ou CEAM : l'ajouter dans l'espace documents pour la présenter en cas de besoin. Le document reste privé : l'établissement voit seulement que la tâche est faite.",
+        "es": "Seguro médico, repatriación o TSE: añádelo al espacio de documentos para presentarlo cuando haga falta. El documento sigue siendo privado: tu centro solo ve que la tarea está hecha."
+      },
       "category": "health",
       "priority": 2,
       "days_before_departure": 21,
       "document_category": "insurance"
     },
     {
-      "title": "Scanner sa lettre d'admission ou sa convention",
-      "description": "Souvent demandée à la frontière et à l'arrivée : l'ajouter dans l'espace documents. Le document reste privé : l'établissement voit seulement que la tâche est faite.",
+      "id": "scan-admission",
+      "title": {
+        "en-GB": "Scan your admission letter or internship agreement",
+        "fr": "Scanner sa lettre d'admission ou sa convention",
+        "es": "Escanea tu carta de admisión o tu convenio"
+      },
+      "description": {
+        "en-GB": "Often requested at the border and on arrival: add it to the documents space. The document stays private: your school only sees that the task is done.",
+        "fr": "Souvent demandée à la frontière et à l'arrivée : l'ajouter dans l'espace documents. Le document reste privé : l'établissement voit seulement que la tâche est faite.",
+        "es": "Suele pedirse en la frontera y a la llegada: añádelo al espacio de documentos. El documento sigue siendo privado: tu centro solo ve que la tarea está hecha."
+      },
       "category": "admin",
       "priority": 2,
       "days_before_departure": 30,
       "document_category": "university"
     },
     {
-      "title": "Choisir un forfait téléphone adapté",
-      "description": "Vérifier l'itinérance incluse dans le forfait actuel ou prévoir une carte SIM locale.",
+      "id": "phone-plan",
+      "title": {
+        "en-GB": "Choose a suitable phone plan",
+        "fr": "Choisir un forfait téléphone adapté",
+        "es": "Elige una tarifa de móvil adecuada"
+      },
+      "description": {
+        "en-GB": "Check the roaming included in your current plan or plan to get a local SIM card.",
+        "fr": "Vérifier l'itinérance incluse dans le forfait actuel ou prévoir une carte SIM locale.",
+        "es": "Comprueba el roaming incluido en tu tarifa actual o prevé una tarjeta SIM local."
+      },
       "category": "practical",
       "priority": 3,
       "days_before_departure": 14
     },
     {
-      "title": "Préparer ses bagages",
-      "description": "Vérifier les franchises bagages et garder les documents essentiels dans le bagage à main.",
+      "id": "packing",
+      "title": {
+        "en-GB": "Pack your bags",
+        "fr": "Préparer ses bagages",
+        "es": "Prepara tu equipaje"
+      },
+      "description": {
+        "en-GB": "Check your baggage allowance and keep your essential documents in your hand luggage.",
+        "fr": "Vérifier les franchises bagages et garder les documents essentiels dans le bagage à main.",
+        "es": "Comprueba la franquicia de equipaje y lleva los documentos esenciales en el equipaje de mano."
+      },
       "category": "practical",
       "priority": 3,
       "days_before_departure": 3
     },
     {
-      "title": "Accomplir les formalités d'arrivée",
-      "description": "Selon le pays : enregistrement à la mairie ou auprès des autorités locales, activation du titre de séjour.",
+      "id": "arrival-formalities",
+      "title": {
+        "en-GB": "Complete the arrival formalities",
+        "fr": "Accomplir les formalités d'arrivée",
+        "es": "Completa los trámites de llegada"
+      },
+      "description": {
+        "en-GB": "Depending on the country: registering at the town hall or with the local authorities, activating your residence permit.",
+        "fr": "Selon le pays : enregistrement à la mairie ou auprès des autorités locales, activation du titre de séjour.",
+        "es": "Según el país: empadronamiento en el ayuntamiento o registro ante las autoridades locales, activación del permiso de residencia."
+      },
       "category": "admin",
       "priority": 1,
       "days_before_departure": -7
     },
     {
-      "title": "Ouvrir un compte bancaire local si nécessaire",
-      "description": "Souvent utile pour le loyer, la gratification ou un abonnement de transport.",
+      "id": "local-bank-account",
+      "title": {
+        "en-GB": "Open a local bank account if needed",
+        "fr": "Ouvrir un compte bancaire local si nécessaire",
+        "es": "Abre una cuenta bancaria local si hace falta"
+      },
+      "description": {
+        "en-GB": "Often useful for rent, your internship allowance or a transport pass.",
+        "fr": "Souvent utile pour le loyer, la gratification ou un abonnement de transport.",
+        "es": "Suele ser útil para el alquiler, la remuneración de las prácticas o un abono de transporte."
+      },
       "category": "finance",
       "priority": 3,
       "days_before_departure": -14
     },
     {
-      "title": "Signer le contrat pédagogique (Learning Agreement)",
-      "description": "Faire valider le choix de cours par l'établissement d'origine et l'établissement d'accueil.",
+      "id": "learning-agreement",
+      "title": {
+        "en-GB": "Sign the Learning Agreement",
+        "fr": "Signer le contrat pédagogique (Learning Agreement)",
+        "es": "Firma el acuerdo de estudios (Learning Agreement)"
+      },
+      "description": {
+        "en-GB": "Have your choice of courses approved by your home institution and your host institution.",
+        "fr": "Faire valider le choix de cours par l'établissement d'origine et l'établissement d'accueil.",
+        "es": "Haz que tu centro de origen y tu centro de acogida validen tu elección de asignaturas."
+      },
       "category": "admin",
       "priority": 1,
       "days_before_departure": 120,
       "mobility_types": ["erasmus"]
     },
     {
-      "title": "Signer le contrat de mobilité Erasmus+",
-      "description": "Il conditionne le versement de la bourse Erasmus+ : le signer avant le départ.",
+      "id": "erasmus-grant-agreement",
+      "title": {
+        "en-GB": "Sign the Erasmus+ grant agreement",
+        "fr": "Signer le contrat de mobilité Erasmus+",
+        "es": "Firma el convenio de subvención Erasmus+"
+      },
+      "description": {
+        "en-GB": "The Erasmus+ grant is only paid once it is signed: sign it before you leave.",
+        "fr": "Il conditionne le versement de la bourse Erasmus+ : le signer avant le départ.",
+        "es": "Es imprescindible para cobrar la beca Erasmus+: fírmalo antes de irte."
+      },
       "category": "finance",
       "priority": 1,
       "days_before_departure": 60,
       "mobility_types": ["erasmus"]
     },
     {
-      "title": "Faire signer l'attestation d'arrivée",
-      "description": "À faire compléter par l'établissement d'accueil puis à renvoyer à son établissement d'origine.",
+      "id": "certificate-of-arrival",
+      "title": {
+        "en-GB": "Get your certificate of arrival signed",
+        "fr": "Faire signer l'attestation d'arrivée",
+        "es": "Haz firmar el certificado de llegada"
+      },
+      "description": {
+        "en-GB": "Have it completed by your host institution, then send it back to your home institution.",
+        "fr": "À faire compléter par l'établissement d'accueil puis à renvoyer à son établissement d'origine.",
+        "es": "Tu centro de acogida debe rellenarlo y después tienes que enviarlo a tu centro de origen."
+      },
       "category": "admin",
       "priority": 1,
       "days_before_departure": -7,
       "mobility_types": ["erasmus", "semestre"]
     },
     {
-      "title": "Valider le choix de cours avec l'université d'accueil",
-      "description": "Vérifier que les cours choisis sont reconnus par l'établissement d'origine.",
+      "id": "course-choice",
+      "title": {
+        "en-GB": "Confirm your choice of courses with the host university",
+        "fr": "Valider le choix de cours avec l'université d'accueil",
+        "es": "Confirma tu elección de asignaturas con la universidad de acogida"
+      },
+      "description": {
+        "en-GB": "Check that the courses you have chosen are recognised by your home institution.",
+        "fr": "Vérifier que les cours choisis sont reconnus par l'établissement d'origine.",
+        "es": "Comprueba que tu centro de origen reconoce las asignaturas elegidas."
+      },
       "category": "admin",
       "priority": 1,
       "days_before_departure": 120,
       "mobility_types": ["semestre"]
     },
     {
-      "title": "S'inscrire administrativement à l'université d'accueil",
-      "description": "Compléter le dossier d'inscription et récupérer la lettre d'admission.",
+      "id": "host-enrolment",
+      "title": {
+        "en-GB": "Enrol at the host university",
+        "fr": "S'inscrire administrativement à l'université d'accueil",
+        "es": "Matricúlate en la universidad de acogida"
+      },
+      "description": {
+        "en-GB": "Complete the enrolment file and get your admission letter.",
+        "fr": "Compléter le dossier d'inscription et récupérer la lettre d'admission.",
+        "es": "Completa el expediente de matrícula y consigue la carta de admisión."
+      },
       "category": "admin",
       "priority": 1,
       "days_before_departure": 90,
       "mobility_types": ["semestre", "double_diplome"]
     },
     {
-      "title": "Valider le programme de double diplôme avec les deux établissements",
-      "description": "Confirmer le parcours, la durée et les conditions d'obtention des deux diplômes.",
+      "id": "double-degree-agreement",
+      "title": {
+        "en-GB": "Confirm the double degree programme with both institutions",
+        "fr": "Valider le programme de double diplôme avec les deux établissements",
+        "es": "Confirma el programa de doble titulación con ambos centros"
+      },
+      "description": {
+        "en-GB": "Confirm the programme, its length and the requirements for obtaining both degrees.",
+        "fr": "Confirmer le parcours, la durée et les conditions d'obtention des deux diplômes.",
+        "es": "Confirma el itinerario, la duración y los requisitos para obtener los dos títulos."
+      },
       "category": "admin",
       "priority": 1,
       "days_before_departure": 150,
       "mobility_types": ["double_diplome"]
     },
     {
-      "title": "Faire valider la reconnaissance des crédits",
-      "description": "Obtenir par écrit la table d'équivalence des crédits entre les deux établissements.",
+      "id": "credit-recognition",
+      "title": {
+        "en-GB": "Get your credit recognition approved",
+        "fr": "Faire valider la reconnaissance des crédits",
+        "es": "Haz validar el reconocimiento de créditos"
+      },
+      "description": {
+        "en-GB": "Get the table of credit equivalences between the two institutions in writing.",
+        "fr": "Obtenir par écrit la table d'équivalence des crédits entre les deux établissements.",
+        "es": "Consigue por escrito la tabla de equivalencias de créditos entre los dos centros."
+      },
       "category": "admin",
       "priority": 2,
       "days_before_departure": 60,
       "mobility_types": ["double_diplome"]
     },
     {
-      "title": "Signer la convention de stage",
-      "description": "Convention tripartite entre l'étudiant, l'établissement et l'entreprise d'accueil.",
+      "id": "internship-agreement",
+      "title": {
+        "en-GB": "Sign the internship agreement",
+        "fr": "Signer la convention de stage",
+        "es": "Firma el convenio de prácticas"
+      },
+      "description": {
+        "en-GB": "A three-way agreement between you, your school and the host company.",
+        "fr": "Convention tripartite entre l'étudiant, l'établissement et l'entreprise d'accueil.",
+        "es": "Convenio tripartito entre tú, tu centro y la empresa de acogida."
+      },
       "category": "admin",
       "priority": 1,
       "days_before_departure": 90,
       "mobility_types": ["stage"]
     },
     {
-      "title": "Clarifier la gratification et les conditions du stage",
-      "description": "Montant, horaires, congés et avantages (logement, transport) avec l'entreprise d'accueil.",
+      "id": "internship-allowance",
+      "title": {
+        "en-GB": "Clarify your internship allowance and conditions",
+        "fr": "Clarifier la gratification et les conditions du stage",
+        "es": "Aclara la remuneración y las condiciones de las prácticas"
+      },
+      "description": {
+        "en-GB": "Amount, working hours, leave and benefits (housing, transport) with the host company.",
+        "fr": "Montant, horaires, congés et avantages (logement, transport) avec l'entreprise d'accueil.",
+        "es": "Importe, horario, vacaciones y ventajas (alojamiento, transporte) con la empresa de acogida."
+      },
       "category": "finance",
       "priority": 2,
       "days_before_departure": 60,
       "mobility_types": ["stage"]
     },
     {
-      "title": "Vérifier la couverture accident du travail pendant le stage",
-      "description": "Selon le pays et la convention, la couverture peut relever de l'établissement, de l'entreprise ou d'une assurance à souscrire.",
+      "id": "work-accident-cover",
+      "title": {
+        "en-GB": "Check your work accident cover during the internship",
+        "fr": "Vérifier la couverture accident du travail pendant le stage",
+        "es": "Comprueba la cobertura por accidente laboral durante las prácticas"
+      },
+      "description": {
+        "en-GB": "Depending on the country and the agreement, cover may come from your school, the company or an insurance policy you take out.",
+        "fr": "Selon le pays et la convention, la couverture peut relever de l'établissement, de l'entreprise ou d'une assurance à souscrire.",
+        "es": "Según el país y el convenio, la cobertura puede depender de tu centro, de la empresa o de un seguro que tengas que contratar."
+      },
       "category": "health",
       "priority": 1,
       "days_before_departure": 45,
       "mobility_types": ["stage"]
     },
     {
-      "title": "Préparer son premier jour en entreprise",
-      "description": "Adresse, horaires, contact du tuteur et documents à apporter.",
+      "id": "first-day-at-company",
+      "title": {
+        "en-GB": "Prepare your first day at the company",
+        "fr": "Préparer son premier jour en entreprise",
+        "es": "Prepara tu primer día en la empresa"
+      },
+      "description": {
+        "en-GB": "Address, working hours, your supervisor's contact details and the documents to bring.",
+        "fr": "Adresse, horaires, contact du tuteur et documents à apporter.",
+        "es": "Dirección, horario, contacto de tu tutor y documentos que debes llevar."
+      },
       "category": "practical",
       "priority": 3,
       "days_before_departure": 3,

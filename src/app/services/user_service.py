@@ -61,6 +61,7 @@ async def build_user_read(db: AsyncSession, user: User) -> UserRead:
         avatar_emoji=user.avatar_emoji,
         phone=user.phone,
         enable_notifications=user.enable_notifications,
+        locale=user.locale,
         created_at=user.created_at,
     )
 

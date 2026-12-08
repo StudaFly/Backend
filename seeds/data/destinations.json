@@ -6,7 +6,7 @@
     "country_code": "ES",
     "cost_of_living": {
       "currency": "EUR",
-      "monthly_budget": { "min": 900, "max": 1300 },
+      "monthly_budget": { "min": 995, "max": 1345 },
       "rent": { "shared": 500, "studio": 850 },
       "food": 280,
       "transport": 55,
@@ -36,7 +36,7 @@
     "country_code": "ES",
     "cost_of_living": {
       "currency": "EUR",
-      "monthly_budget": { "min": 900, "max": 1350 },
+      "monthly_budget": { "min": 1000, "max": 1380 },
       "rent": { "shared": 520, "studio": 900 },
       "food": 270,
       "transport": 55,
@@ -65,7 +65,7 @@
     "country_code": "PT",
     "cost_of_living": {
       "currency": "EUR",
-      "monthly_budget": { "min": 800, "max": 1200 },
+      "monthly_budget": { "min": 880, "max": 1180 },
       "rent": { "shared": 450, "studio": 750 },
       "food": 250,
       "transport": 40,
@@ -94,7 +94,7 @@
     "country_code": "IT",
     "cost_of_living": {
       "currency": "EUR",
-      "monthly_budget": { "min": 950, "max": 1400 },
+      "monthly_budget": { "min": 1050, "max": 1400 },
       "rent": { "shared": 550, "studio": 900 },
       "food": 300,
       "transport": 35,
@@ -123,7 +123,7 @@
     "country_code": "IT",
     "cost_of_living": {
       "currency": "EUR",
-      "monthly_budget": { "min": 1100, "max": 1600 },
+      "monthly_budget": { "min": 1198, "max": 1598 },
       "rent": { "shared": 650, "studio": 1050 },
       "food": 320,
       "transport": 38,
@@ -152,7 +152,7 @@
     "country_code": "DE",
     "cost_of_living": {
       "currency": "EUR",
-      "monthly_budget": { "min": 900, "max": 1300 },
+      "monthly_budget": { "min": 999, "max": 1299 },
       "rent": { "shared": 550, "studio": 850 },
       "food": 260,
       "transport": 29,
@@ -181,7 +181,7 @@
     "country_code": "DE",
     "cost_of_living": {
       "currency": "EUR",
-      "monthly_budget": { "min": 1100, "max": 1600 },
+      "monthly_budget": { "min": 1247, "max": 1647 },
       "rent": { "shared": 700, "studio": 1100 },
       "food": 300,
       "transport": 57,
@@ -210,7 +210,7 @@
     "country_code": "NL",
     "cost_of_living": {
       "currency": "EUR",
-      "monthly_budget": { "min": 1100, "max": 1600 },
+      "monthly_budget": { "min": 1290, "max": 1690 },
       "rent": { "shared": 700, "studio": 1100 },
       "food": 290,
       "transport": 100,
@@ -239,7 +239,7 @@
     "country_code": "CZ",
     "cost_of_living": {
       "currency": "CZK",
-      "monthly_budget": { "min": 600, "max": 900 },
+      "monthly_budget": { "min": 675, "max": 925 },
       "rent": { "shared": 350, "studio": 600 },
       "food": 180,
       "transport": 25,
@@ -268,7 +268,7 @@
     "country_code": "AT",
     "cost_of_living": {
       "currency": "EUR",
-      "monthly_budget": { "min": 900, "max": 1300 },
+      "monthly_budget": { "min": 970, "max": 1270 },
       "rent": { "shared": 500, "studio": 800 },
       "food": 280,
       "transport": 30,
@@ -297,7 +297,7 @@
     "country_code": "IE",
     "cost_of_living": {
       "currency": "EUR",
-      "monthly_budget": { "min": 1300, "max": 1900 },
+      "monthly_budget": { "min": 1560, "max": 2160 },
       "rent": { "shared": 900, "studio": 1500 },
       "food": 320,
       "transport": 120,
@@ -326,7 +326,7 @@
     "country_code": "SE",
     "cost_of_living": {
       "currency": "SEK",
-      "monthly_budget": { "min": 1100, "max": 1600 },
+      "monthly_budget": { "min": 1230, "max": 1580 },
       "rent": { "shared": 600, "studio": 950 },
       "food": 320,
       "transport": 100,
@@ -355,7 +355,7 @@
     "country_code": "DK",
     "cost_of_living": {
       "currency": "DKK",
-      "monthly_budget": { "min": 1200, "max": 1700 },
+      "monthly_budget": { "min": 1360, "max": 1760 },
       "rent": { "shared": 700, "studio": 1100 },
       "food": 350,
       "transport": 80,
@@ -384,7 +384,7 @@
     "country_code": "FI",
     "cost_of_living": {
       "currency": "EUR",
-      "monthly_budget": { "min": 1000, "max": 1400 },
+      "monthly_budget": { "min": 1110, "max": 1410 },
       "rent": { "shared": 550, "studio": 850 },
       "food": 310,
       "transport": 60,
@@ -413,7 +413,7 @@
     "country_code": "PL",
     "cost_of_living": {
       "currency": "PLN",
-      "monthly_budget": { "min": 600, "max": 900 },
+      "monthly_budget": { "min": 705, "max": 935 },
       "rent": { "shared": 350, "studio": 580 },
       "food": 200,
       "transport": 25,
@@ -442,7 +442,7 @@
     "country_code": "HU",
     "cost_of_living": {
       "currency": "HUF",
-      "monthly_budget": { "min": 600, "max": 900 },
+      "monthly_budget": { "min": 670, "max": 880 },
       "rent": { "shared": 320, "studio": 530 },
       "food": 200,
       "transport": 20,
@@ -471,7 +471,7 @@
     "country_code": "BE",
     "cost_of_living": {
       "currency": "EUR",
-      "monthly_budget": { "min": 1000, "max": 1400 },
+      "monthly_budget": { "min": 1060, "max": 1360 },
       "rent": { "shared": 550, "studio": 850 },
       "food": 290,
       "transport": 50,
@@ -500,7 +500,7 @@
     "country_code": "GR",
     "cost_of_living": {
       "currency": "EUR",
-      "monthly_budget": { "min": 750, "max": 1100 },
+      "monthly_budget": { "min": 780, "max": 1020 },
       "rent": { "shared": 380, "studio": 620 },
       "food": 230,
       "transport": 30,
@@ -529,7 +529,7 @@
     "country_code": "ES",
     "cost_of_living": {
       "currency": "EUR",
-      "monthly_budget": { "min": 800, "max": 1150 },
+      "monthly_budget": { "min": 865, "max": 1145 },
       "rent": { "shared": 420, "studio": 700 },
       "food": 260,
       "transport": 40,
@@ -558,7 +558,7 @@
     "country_code": "PT",
     "cost_of_living": {
       "currency": "EUR",
-      "monthly_budget": { "min": 750, "max": 1100 },
+      "monthly_budget": { "min": 815, "max": 1095 },
       "rent": { "shared": 400, "studio": 680 },
       "food": 240,
       "transport": 40,
@@ -588,8 +588,8 @@
     "cost_of_living": {
       "currency": "ARS",
       "monthly_budget": {
-        "min": 550,
-        "max": 900
+        "min": 610,
+        "max": 790
       },
       "rent": {
         "shared": 300,
@@ -622,8 +622,8 @@
     "cost_of_living": {
       "currency": "MXN",
       "monthly_budget": {
-        "min": 600,
-        "max": 1000
+        "min": 655,
+        "max": 885
       },
       "rent": {
         "shared": 320,
@@ -656,8 +656,8 @@
     "cost_of_living": {
       "currency": "MAD",
       "monthly_budget": {
-        "min": 500,
-        "max": 850
+        "min": 555,
+        "max": 745
       },
       "rent": {
         "shared": 260,

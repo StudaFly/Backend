@@ -22,6 +22,7 @@ def test_get_budget_returns_camel_case_payload():
         destination_id=DESTINATION_ID,
         city="Barcelone",
         country="Espagne",
+        lifestyle="standard",
         monthly_total_min=900,
         monthly_total_max=1300,
         breakdown=[BudgetCategory(key="food", label="Nourriture", amount_min=280, amount_max=280)],
@@ -37,6 +38,7 @@ def test_get_budget_returns_camel_case_payload():
     data = r.json()["data"]
     assert data["monthlyTotalMin"] == 900
     assert data["breakdown"][0]["amountMax"] == 280
+    assert data["lifestyle"] == "standard"
 
 
 def test_get_guide_returns_sections():
@@ -44,7 +46,11 @@ def test_get_guide_returns_sections():
         destination_id=DESTINATION_ID,
         city="Barcelone",
         country="Espagne",
-        sections=[GuideSection(key="overview", title="Présentation", content="...")],
+        locale="fr",
+        source="curated",
+        sections=[
+            GuideSection(key="overview", title="Présentation", content="...", source="curated")
+        ],
         emergency_contacts={"urgences": "112"},
     )
     with patch(
@@ -58,6 +64,7 @@ def test_get_guide_returns_sections():
     data = r.json()["data"]
     assert data["sections"][0]["key"] == "overview"
     assert data["emergencyContacts"] == {"urgences": "112"}
+    assert (data["locale"], data["source"]) == ("fr", "curated")
 
 
 def test_get_budget_unknown_destination_returns_404():

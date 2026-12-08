@@ -1,0 +1,64 @@
+{
+  "promptVersion": 2,
+  "kind": "tips",
+  "locale": "fr",
+  "items": [
+    {
+      "destination": {
+        "city": "Dublin",
+        "country": "Irlande"
+      },
+      "mobilityType": "",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "payload": {
+        "daily": [
+          "Inscris-toi à la bibliothèque de ton université dès le premier jour pour emprunter des livres gratuitement.",
+          "Achète une Leap Card à la station de Luas dès ton arrivée pour voyager dès le lendemain.",
+          "Visite le parc Phoenix le dimanche matin pour courir ou pique-niquer sans frais.",
+          "Utilise Dublin Bikes pour les trajets de moins de 30 minutes et économiser sur le transport.",
+          "Mange un fish and chips dans un petit shop du quartier de St. Stephen's Green pour goûter la cuisine locale.",
+          "Participe aux soirées étudiantes du Student Union pour élargir ton réseau social.",
+          "Explore le marché de Dublin à la porte de la ville le samedi pour des produits frais et locaux.",
+          "Écoute la radio RTÉ pendant tes trajets pour t’habituer à l’accent irlandais.",
+          "Apprends à dire 'How's the craic?' pour demander comment ça va de façon typiquement irlandaise.",
+          "Respecte l’interdiction de fumer dans les lieux publics fermés, c’est strictement appliqué.",
+          "Prends le bus 46A depuis le centre-ville pour rejoindre rapidement le campus.",
+          "Adapte-toi à la conduite à gauche si tu viens d’un pays où l’on conduit à droite, sois vigilant.",
+          "Vérifie les horaires des tramways sur le site officiel de Transport for Ireland avant de partir.",
+          "Profite des concerts gratuits au St. Stephen's Green Summer Festival chaque été.",
+          "Utilise les cartes étudiantes pour obtenir des réductions dans les cinémas du centre-ville.",
+          "Fais du shopping dans les boutiques d'occasion de Dublin’s Vintage Market pour économiser sur tes vêtements.",
+          "Apporte toujours un parapluie, la météo irlandaise change rapidement même en été.",
+          "Quand tu entres dans un pub, attends d’être invité à t’asseoir avant de commander.",
+          "Utilise les services de la poste irlandaise pour envoyer du courrier sans frais supplémentaires pour les étudiants.",
+          "Participe aux ateliers de langue organisés par le centre culturel irlandais pour améliorer ton anglais.",
+          "Visite le Trinity College Library le mercredi, l’entrée est gratuite pour les étudiants.",
+          "Évite de parler fort dans le DART, les Irlandais apprécient le calme pendant le trajet.",
+          "Prends le temps de saluer les voisins du bâtiment, les Irlandais sont très sociables.",
+          "Utilise les distributeurs de boissons gratuits dans les résidences universitaires pour économiser."
+        ],
+        "saving": [
+          "Cuisiner chez toi en colocation et faire les courses au marché de Temple Bar en fin de journée pour profiter des promotions.",
+          "Privilégie la colocation dans les quartiers de Rathmines ou Phibsborough où les loyers sont plus abordables.",
+          "Utilise la Leap Card pour les bus, tram et train, elle réduit le coût des trajets quotidiens.",
+          "Profite des réductions étudiantes dans les musées comme le Musée national d'Irlande ou la Galerie d'art moderne.",
+          "Ouvre un compte bancaire irlandais pour éviter les frais de change et retirer de l'argent gratuitement.",
+          "Achète tes livres d'occasion dans les librairies du campus ou lors des vide-greniers étudiants.",
+          "Participe aux soirées gratuites organisées par le Student Union ou les clubs universitaires.",
+          "Utilise les transports à vélo avec Dublin Bikes pour les courts déplacements et économiser sur le bus."
+        ],
+        "cultural": [
+          "Les Irlandais sont très accueillants, n’hésite pas à engager la conversation dans les pubs en disant 'How are you?'",
+          "On dit souvent 'Cheers' en levant son verre, c’est la formule de politesse habituelle.",
+          "Le pourboire n’est pas obligatoire, mais laisser 5‑10 % dans un restaurant est apprécié.",
+          "Apprends quelques mots irlandais comme 'Sláinte' (à la santé) pour faire bonne impression.",
+          "Arriver à l’heure est important, mais un léger retard de 5‑10 minutes est généralement toléré.",
+          "Parler du temps est un sujet de conversation sûr, les Irlandais aiment partager leurs prévisions météo.",
+          "Le rugby et le football gaélique sont très populaires, assister à un match local te fera rencontrer des locaux.",
+          "Dans les transports, garde le silence ou parle doucement, c’est la norme de courtoisie."
+        ]
+      }
+    }
+  ]
+}

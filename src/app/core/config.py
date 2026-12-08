@@ -1,4 +1,29 @@
+import json
+from typing import Literal
+
+from pydantic import model_validator
 from pydantic_settings import BaseSettings
+
+ResponseFormat = Literal["json_schema", "json_object", "none"]
+
+
+def parse_provider_chain(value: str) -> list[str]:
+    names: list[str] = []
+    for part in value.split(","):
+        name = part.strip().lower()
+        if name and name not in names:
+            names.append(name)
+    return names
+
+
+def parse_extra_body(field: str, value: str) -> dict:
+    try:
+        body = json.loads(value or "{}")
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"{field} must be a JSON object, got invalid JSON: {exc.msg}") from None
+    if not isinstance(body, dict):
+        raise ValueError(f"{field} must be a JSON object, got {type(body).__name__}")
+    return body
 
 
 class Settings(BaseSettings):
@@ -17,10 +42,26 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "postgresql+asyncpg://user:password@localhost:5432/studafly"
     REDIS_URL: str = "redis://localhost:6379/0"
 
-    ANTHROPIC_API_KEY: str = ""
-    ANTHROPIC_MODEL: str = "claude-sonnet-5-5"
-    AI_CACHE_TTL: int = 86400
-    AI_TASK_GENERATION_ENABLED: bool = False
+    AI_ENABLED: bool = False
+    AI_PROVIDER_CHAIN: str = "groq"
+    AI_SYNC_BUDGET_S: float = 8
+    AI_USER_DAILY_LIMIT: int = 10
+    AI_GLOBAL_DAILY_LIMIT: int = 300
+
+    AI_OLLAMA_BASE_URL: str = "http://localhost:11434/v1"
+    AI_OLLAMA_MODEL: str = "qwen3.6:35b"
+    AI_OLLAMA_TIMEOUT_S: float = 300
+    AI_OLLAMA_RESPONSE_FORMAT: ResponseFormat = "json_schema"
+    AI_OLLAMA_EXTRA_BODY: str = '{"max_tokens": 32768}'
+    AI_OLLAMA_BACKGROUND_ONLY: bool = True
+
+    AI_GROQ_BASE_URL: str = "https://api.groq.com/openai/v1"
+    AI_GROQ_API_KEY: str = ""
+    AI_GROQ_MODEL: str = "openai/gpt-oss-120b"
+    AI_GROQ_TIMEOUT_S: float = 60
+    AI_GROQ_RESPONSE_FORMAT: ResponseFormat = "json_schema"
+    AI_GROQ_EXTRA_BODY: str = "{}"
+    AI_GROQ_BACKGROUND_ONLY: bool = False
 
     # Object storage of the documents: any S3-compatible service (Cloudflare R2 in production,
     # MinIO in development). Changing provider only changes these variables.
@@ -73,6 +114,13 @@ class Settings(BaseSettings):
     SES_FROM_EMAIL: str = "noreply@studafly.com"
 
     model_config = {"env_file": ".env", "env_file_encoding": "utf-8", "extra": "ignore"}
+
+    @model_validator(mode="after")
+    def _check_ai_extra_bodies(self) -> "Settings":
+        for field in type(self).model_fields:
+            if field.startswith("AI_") and field.endswith("_EXTRA_BODY"):
+                parse_extra_body(field, getattr(self, field))
+        return self
 
 
 settings = Settings()

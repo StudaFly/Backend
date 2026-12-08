@@ -4,7 +4,7 @@ from fastapi import Depends
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.app.core.exceptions import ForbiddenError, UnauthorizedError
+from src.app.core.exceptions import PremiumRequiredError, UnauthorizedError
 from src.app.db.session import get_db
 
 security = HTTPBearer(auto_error=False)
@@ -64,5 +64,13 @@ async def require_premium(
     from src.app.services.entitlements import premium_for
 
     if not (await premium_for(db, current_user.id)).active:
-        raise ForbiddenError("Premium subscription required")
+        raise PremiumRequiredError()
     return current_user
+
+
+async def get_ai_access(
+    user=Depends(get_optional_user), db: AsyncSession = Depends(get_db)
+) -> bool:
+    from src.app.services.entitlements import premium_for
+
+    return user is not None and (await premium_for(db, user.id)).active

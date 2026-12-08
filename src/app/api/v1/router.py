@@ -4,6 +4,7 @@ from src.app.api.v1 import (
     auth,
     budget,
     checklist,
+    departure_plan,
     destinations,
     documents,
     guide,
@@ -15,6 +16,7 @@ from src.app.api.v1 import (
     platform_admin,
     reference,
     timeline,
+    tips,
     users,
 )
 
@@ -30,6 +32,9 @@ api_router.include_router(checklist.task_router, prefix="", tags=["Tasks"])
 api_router.include_router(destinations.router, prefix="/destinations", tags=["Destinations"])
 api_router.include_router(budget.router, prefix="/destinations", tags=["Budget"])
 api_router.include_router(guide.router, prefix="/destinations", tags=["Guide"])
+api_router.include_router(tips.destination_router, prefix="/destinations", tags=["Tips"])
+api_router.include_router(tips.mobility_router, prefix="/mobilities", tags=["Tips"])
+api_router.include_router(departure_plan.router, prefix="/mobilities", tags=["Departure plan"])
 api_router.include_router(documents.mobility_router, prefix="/mobilities", tags=["Documents"])
 api_router.include_router(documents.document_router, prefix="/documents", tags=["Documents"])
 api_router.include_router(notifications.router, prefix="/notifications", tags=["Notifications"])

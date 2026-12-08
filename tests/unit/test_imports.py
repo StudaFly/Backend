@@ -15,10 +15,12 @@ def test_import_schemas():
     for mod in [
         "src.app.schemas.budget",
         "src.app.schemas.common",
+        "src.app.schemas.departure_plan",
         "src.app.schemas.document",
         "src.app.schemas.guide",
         "src.app.schemas.mobility",
         "src.app.schemas.task",
+        "src.app.schemas.tips",
         "src.app.schemas.user",
     ]:
         importlib.import_module(mod)
@@ -26,12 +28,15 @@ def test_import_schemas():
 
 def test_import_services():
     for mod in [
+        "src.app.services.ai_content_service",
+        "src.app.services.ai_content_tools",
         "src.app.services.audit_service",
         "src.app.services.auth_service",
         "src.app.services.google_oauth_service",
         "src.app.services.budget_service",
         "src.app.services.cache_service",
         "src.app.services.checklist_service",
+        "src.app.services.departure_plan_service",
         "src.app.services.document_service",
         "src.app.services.guide_service",
         "src.app.services.mfa_service",
@@ -41,6 +46,7 @@ def test_import_services():
         "src.app.services.platform_admin_service",
         "src.app.services.storage_service",
         "src.app.services.timeline_service",
+        "src.app.services.tips_service",
         "src.app.services.user_service",
     ]:
         importlib.import_module(mod)
@@ -48,22 +54,25 @@ def test_import_services():
 
 def test_import_ai():
     for mod in [
-        "src.app.services.ai.ai_service",
-        "src.app.services.ai.cache",
-        "src.app.services.ai.client",
-        "src.app.services.ai.prompts.base",
-        "src.app.services.ai.prompts.budget",
+        "src.app.services.ai.benchmark",
+        "src.app.services.ai.errors",
         "src.app.services.ai.prompts.checklist",
-        "src.app.services.ai.prompts.day_zero",
+        "src.app.services.ai.prompts.common",
+        "src.app.services.ai.prompts.departure_plan",
         "src.app.services.ai.prompts.guide",
-        "src.app.services.ai.prompts.timeline",
+        "src.app.services.ai.prompts.tips",
+        "src.app.services.ai.providers",
+        "src.app.services.ai.quota",
+        "src.app.services.ai.router",
+        "src.app.services.ai.safety",
+        "src.app.services.ai.schemas",
+        "src.app.services.ai.types",
     ]:
         importlib.import_module(mod)
 
 
 def test_import_workers():
     for mod in [
-        "src.app.workers.ai_prefetch_worker",
         "src.app.workers.notification_worker",
     ]:
         importlib.import_module(mod)

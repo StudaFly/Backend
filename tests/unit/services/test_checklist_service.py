@@ -39,6 +39,7 @@ def _make_task_orm(user_id=USER_ID):
         deadline=date(2025, 3, 22),
         is_completed=False,
         priority=2,
+        content_ref=None,
         mobility=_make_mobility(user_id=user_id),
     )
 
@@ -64,7 +65,7 @@ async def test_list_tasks_ensures_parcours_then_returns_tasks():
     ) as mock_ensure:
         result = await checklist_service.list_tasks(mock_db, USER_ID, MOBILITY_ID)
 
-    mock_ensure.assert_awaited_once_with(mock_db, mobility)
+    mock_ensure.assert_awaited_once_with(mock_db, mobility, locale="fr")
     assert len(result) == 1
     assert result[0].title == "Get passport"
 
