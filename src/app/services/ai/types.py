@@ -29,5 +29,4 @@ class AIProvider(Protocol):
     background_only: bool
     timeout_s: float
 
-    async def generate(self, request: AIRequest, *, timeout_s: float) -> AIResult:
-        ...
+    async def generate(self, request: AIRequest, *, timeout_s: float) -> AIResult: ...
