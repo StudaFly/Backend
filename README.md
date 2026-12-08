@@ -69,13 +69,17 @@ make seed-roles-demo                              # demo schools, staff, student
 make demo-check                                   # smoke check of the running API against a fresh demo
 make platform-admin EMAIL=founder@example.com     # create or promote a platform admin (CLI only)
 make revoke-platform-admin EMAIL=founder@example.com
-make maintenance                                  # daily: expire contracts/invitations, GDPR purge, audit retention, deadline reminders
+make maintenance                                  # daily: expire contracts/invitations, GDPR purge, audit retention, deadline reminders, document expiry reminders
 make reminders                                    # only the task deadline notifications (in-app + push)
+make document-reminders                           # only the document expiry reminders (+ access log retention)
 ```
 
 Every demo account uses the password printed by `make seed-roles-demo`. Password setup links and
 invitation links are written to the API log (`[DEV] …`) until emails are sent through SES.
 `MFA_ENCRYPTION_KEY` (Fernet key) is required in production.
+
+Documents space (encrypted storage, R2 setup, key rotation, GDPR): see
+[docs/documents-storage.md](docs/documents-storage.md).
 
 ## Parcours generation
 
@@ -85,7 +89,7 @@ from the departure date. The checklist comes from the first available source:
 
 1. the AI checklist stored in the `ai_content` table for the destination, mobility type and language;
 2. the AI, when `AI_ENABLED=true`, within `AI_SYNC_BUDGET_S` seconds (the result is stored);
-3. `src/app/data/task_templates.json` (30 tasks in `en-GB`, `fr` and `es`).
+3. `src/app/data/task_templates.json` (33 tasks in `en-GB`, `fr` and `es`).
 
 Each task records its origin in `source`: `template`, `ai` or `custom` (added by the student, or
 renamed: a new title makes it `custom`). Tasks created before this field have no origin.
@@ -95,6 +99,10 @@ from `src/app/data/official_sources.json`. The AI never writes a link: the promp
 the sources that apply to the trip (every destination abroad, EU or non-EU destinations, the
 destination country, sometimes a mobility type) and the AI may cite up to three ids per task;
 unknown ids and ids of another destination are dropped. Other tasks answer `links: []`.
+Some sources also name the document they lead to (`document_category`: passport and ID card →
+`identity`, visas and travel authorisations → `visa_admin`, health cover → `insurance`). An AI
+task takes the category of the first such source it cites, so the apps offer to add that
+document from the task, as for the "Scanner …" template tasks.
 Every URL of the library was checked on the date of `checked_on`: opened with a matching page
 title, or, for sites that refuse automated checks, found at that exact address in a search index.
 Check them again from time to time (real requests to the official sites, no AI involved):

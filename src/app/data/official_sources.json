@@ -38,6 +38,7 @@
       "categories": [
         "admin"
       ],
+      "document_category": "identity",
       "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F14929",
       "labels": {
         "fr": "Passeport : première demande (Service-Public)",
@@ -80,6 +81,7 @@
       "categories": [
         "health"
       ],
+      "document_category": "insurance",
       "url": "https://www.ameli.fr/assure/droits-demarches/europe-international/protection-sociale-etranger/etudes-etranger",
       "labels": {
         "fr": "Études à l'étranger : ta prise en charge santé (ameli)",
@@ -94,6 +96,7 @@
       "categories": [
         "health"
       ],
+      "document_category": "insurance",
       "url": "https://www.cleiss.fr/",
       "labels": {
         "fr": "CLEISS : sécurité sociale et séjours à l'étranger",
@@ -216,6 +219,7 @@
       "categories": [
         "admin"
       ],
+      "document_category": "identity",
       "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1341",
       "labels": {
         "fr": "Carte d'identité : première demande (Service-Public)",
@@ -280,6 +284,7 @@
       "categories": [
         "health"
       ],
+      "document_category": "insurance",
       "url": "https://europa.eu/youreurope/citizens/health/unplanned-healthcare/temporary-stays/index_fr.htm",
       "labels": {
         "fr": "Soins lors d'un séjour temporaire dans l'UE (L'Europe est à vous)",
@@ -1157,6 +1162,7 @@
       "categories": [
         "health"
       ],
+      "document_category": "insurance",
       "url": "https://www.government.nl/topics/health-insurance",
       "labels": {
         "fr": "Assurance maladie aux Pays-Bas (gouvernement néerlandais)",
@@ -1285,6 +1291,7 @@
         "admin",
         "finance"
       ],
+      "document_category": "visa_admin",
       "mobility_types": [
         "erasmus",
         "semestre",
@@ -1304,6 +1311,7 @@
       "categories": [
         "admin"
       ],
+      "document_category": "visa_admin",
       "url": "https://www.gov.uk/eta",
       "labels": {
         "fr": "Autorisation de voyage électronique ETA (GOV.UK)",
@@ -1318,6 +1326,7 @@
       "categories": [
         "admin"
       ],
+      "document_category": "visa_admin",
       "mobility_types": [
         "stage"
       ],
@@ -1365,6 +1374,7 @@
         "admin",
         "finance"
       ],
+      "document_category": "visa_admin",
       "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
       "labels": {
         "fr": "Visa étudiant américain (Département d'État)",
@@ -1379,6 +1389,7 @@
       "categories": [
         "admin"
       ],
+      "document_category": "visa_admin",
       "url": "https://esta.cbp.dhs.gov/",
       "labels": {
         "fr": "ESTA (site officiel, CBP)",
@@ -1408,6 +1419,7 @@
         "admin",
         "finance"
       ],
+      "document_category": "visa_admin",
       "url": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/etudier-canada/permis-etudes.html",
       "labels": {
         "fr": "Permis d'études (gouvernement du Canada)",
@@ -1422,6 +1434,7 @@
       "categories": [
         "admin"
       ],
+      "document_category": "visa_admin",
       "url": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/visiter-canada/ave.html",
       "labels": {
         "fr": "Autorisation de voyage électronique AVE (gouvernement du Canada)",
@@ -1436,6 +1449,7 @@
       "categories": [
         "admin"
       ],
+      "document_category": "visa_admin",
       "mobility_types": [
         "stage"
       ],
@@ -1454,6 +1468,7 @@
         "admin",
         "finance"
       ],
+      "document_category": "visa_admin",
       "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
       "labels": {
         "fr": "Visa étudiant australien sous-classe 500 (Home Affairs)",
@@ -1468,6 +1483,7 @@
       "categories": [
         "health"
       ],
+      "document_category": "insurance",
       "url": "https://www.privatehealth.gov.au/health_insurance/overseas/overseas_student_health_cover.htm",
       "labels": {
         "fr": "Assurance santé étudiante OSHC (gouvernement australien)",
@@ -1511,6 +1527,7 @@
       "categories": [
         "admin"
       ],
+      "document_category": "visa_admin",
       "url": "https://www.fr.emb-japan.go.jp/itpr_fr/coe.html",
       "labels": {
         "fr": "Certificat d'éligibilité (ambassade du Japon en France)",
@@ -1539,6 +1556,7 @@
       "categories": [
         "admin"
       ],
+      "document_category": "visa_admin",
       "url": "https://www.visa.go.kr/",
       "labels": {
         "fr": "Korea Visa Portal (visas coréens)",
@@ -1567,6 +1585,7 @@
       "categories": [
         "admin"
       ],
+      "document_category": "visa_admin",
       "url": "https://www.visaforchina.cn/",
       "labels": {
         "fr": "Centre de demande de visa pour la Chine",
@@ -1609,6 +1628,7 @@
       "categories": [
         "admin"
       ],
+      "document_category": "visa_admin",
       "mobility_types": [
         "erasmus",
         "semestre",
@@ -1628,6 +1648,7 @@
       "categories": [
         "admin"
       ],
+      "document_category": "visa_admin",
       "mobility_types": [
         "stage"
       ],

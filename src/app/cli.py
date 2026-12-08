@@ -8,6 +8,7 @@ from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
+from src.app.core import document_crypto
 from src.app.core.config import parse_provider_chain, settings
 from src.app.core.exceptions import StudaFlyException
 from src.app.core.locale import SUPPORTED_LOCALES
@@ -15,6 +16,7 @@ from src.app.models.destination import Destination
 from src.app.services import (
     account_service,
     contract_service,
+    document_reminder_service,
     notification_service,
     platform_admin_service,
 )
@@ -100,6 +102,11 @@ async def _maintenance(db: AsyncSession, tasks: tuple[str, ...]) -> dict:
         results["purged_audit_logs"] = await account_service.purge_audit_logs(db)
     if "reminders" in tasks:
         results["deadline_reminders"] = await notification_service.send_deadline_reminders(db)
+    if "documents" in tasks:
+        results["document_reminders"] = await document_reminder_service.send_expiry_reminders(db)
+        results["purged_document_access_logs"] = await account_service.purge_document_access_logs(
+            db
+        )
     return results
 
 
@@ -259,6 +266,30 @@ def run_ai_check_links(args: argparse.Namespace) -> None:
         sys.exit(1)
 
 
+def generate_documents_key() -> None:
+    print(document_crypto.generate_master_key())
+    print(
+        "\nSet it as DOCUMENTS_MASTER_KEY and store it in the team's secret manager.\n"
+        "Never change it on a running environment: documents would become unreadable.",
+        file=sys.stderr,
+    )
+
+
+def ensure_storage_bucket() -> None:
+    from src.app.services import storage_service
+
+    if settings.APP_ENV == "production":
+        sys.exit(
+            "Refused in production: create the bucket in Cloudflare R2 with the EU jurisdiction "
+            "(docs/documents-storage.md)."
+        )
+    backend = storage_service.get_storage()
+    if not isinstance(backend, storage_service.S3StorageBackend):
+        return
+    created = asyncio.run(backend.ensure_bucket())
+    print(f"Bucket {backend.bucket} {'created' if created else 'already exists'}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m src.app.cli", description="StudaFly administration commands"
@@ -273,7 +304,18 @@ def build_parser() -> argparse.ArgumentParser:
     commands.add_parser("purge-deleted-users", help="Delete accounts whose grace period is over")
     commands.add_parser("send-reminders", help="Notify students about upcoming task deadlines")
     commands.add_parser(
-        "maintenance", help="Daily jobs: contracts, invitations, purge, audit, reminders"
+        "document-reminders",
+        help="Notify students about expiring documents and purge old document access logs",
+    )
+    commands.add_parser(
+        "generate-documents-key", help="Print a new master key for the document encryption"
+    )
+    commands.add_parser(
+        "ensure-storage-bucket", help="Development: create the documents bucket if missing"
+    )
+    commands.add_parser(
+        "maintenance",
+        help="Daily jobs: contracts, invitations, purge, audit, reminders, documents",
     )
     benchmark = commands.add_parser(
         "ai-benchmark", help="Compare AI providers on checklist generation (real API calls)"
@@ -360,6 +402,12 @@ def main(argv: list[str] | None = None) -> None:
             run_maintenance("accounts")
         elif args.command == "send-reminders":
             run_maintenance("reminders")
+        elif args.command == "document-reminders":
+            run_maintenance("documents")
+        elif args.command == "generate-documents-key":
+            generate_documents_key()
+        elif args.command == "ensure-storage-bucket":
+            ensure_storage_bucket()
         elif args.command == "ai-benchmark":
             run_ai_benchmark(args)
         elif args.command == "ai-pregenerate":
@@ -371,7 +419,9 @@ def main(argv: list[str] | None = None) -> None:
         elif args.command == "ai-check-links":
             run_ai_check_links(args)
         else:
-            run_maintenance("contracts", "invitations", "accounts", "audit", "reminders")
+            run_maintenance(
+                "contracts", "invitations", "accounts", "audit", "reminders", "documents"
+            )
     except StudaFlyException as exc:
         sys.exit(f"Error: {exc.message}")
 

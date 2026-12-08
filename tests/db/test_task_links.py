@@ -34,6 +34,7 @@ async def _setup(db, *, premium=True):
 async def _store_checklist(db, destination, locale="fr"):
     data = checklist_data(20)
     data["tasks"][0]["source_ids"] = ["pt-travel-advice", "invented-id", "us-esta"]
+    data["tasks"][1]["source_ids"] = ["pt-travel-advice", "fr-ameli-study-abroad"]
     await store_ai_content(
         db,
         kind="checklist",
@@ -80,7 +81,20 @@ async def test_ai_tasks_carry_their_official_sources(api, db):
             "conseils-par-pays-destination/portugal/",
         }
     ]
-    assert all(t["links"] == [] for t in tasks if t["title"] != "Prepare step 0")
+    assert all(
+        t["links"] == [] for t in tasks if t["title"] not in ("Prepare step 0", "Prepare step 1")
+    )
+
+
+async def test_ai_tasks_offer_the_document_of_their_sources(api, db):
+    student, destination = await _setup(db)
+    await _store_checklist(db, destination)
+
+    tasks = {t["title"]: t for t in await _tasks(api, student, destination)}
+
+    assert tasks["Prepare step 1"]["documentCategory"] == "insurance"
+    assert tasks["Prepare step 0"]["documentCategory"] is None
+    assert tasks["Prepare step 2"]["documentCategory"] is None
 
 
 async def test_template_tasks_have_no_links(api, db):

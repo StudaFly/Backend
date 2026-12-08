@@ -20,7 +20,11 @@ from src.app.services import ai_content_service
 from src.app.services.ai.schemas import ChecklistPayload
 from src.app.services.ai_content_service import parse_checklist
 from src.app.services.entitlements import premium_for
-from src.app.services.official_sources import resolve_links, sources_for
+from src.app.services.official_sources import (
+    document_category_for,
+    resolve_links,
+    sources_for,
+)
 from src.app.services.task_refs import ai_ref, template_ref
 
 TEMPLATES_PATH = Path(__file__).resolve().parents[1] / "data" / "task_templates.json"
@@ -79,6 +83,7 @@ def build_template_tasks(
             priority=template["priority"],
             source="template",
             content_ref=template_ref(template["id"]),
+            document_category=template.get("document_category"),
         )
         for template in templates["tasks"]
         if _template_applies(template, mobility_type, zone)
@@ -109,6 +114,7 @@ def build_checklist_tasks(
             priority=item.priority,
             source="ai",
             links=resolve_links(item.source_ids, sources, locale),
+            document_category=document_category_for(item.source_ids, sources),
             content_ref=ai_ref(content_id, index, titles[index]) if content_id else None,
         )
         for index, item in enumerate(payload.tasks)

@@ -7,9 +7,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.app.core.exceptions import NotFoundError
 from src.app.core.locale import DEFAULT_LOCALE
 from src.app.models.destination import Destination
+from src.app.models.document import Document
 from src.app.models.mobility import Mobility
 from src.app.schemas.mobility import MobilityCreate, MobilityRead, MobilityUpdate
-from src.app.services import task_generation_service
+from src.app.services import document_service, task_generation_service
 from src.app.services.entitlements import premium_for
 
 
@@ -81,5 +82,7 @@ async def update(
 
 async def delete(db: AsyncSession, user_id: UUID, mobility_id: UUID) -> None:
     mobility = await _get_owned(db, user_id, mobility_id)
+    # The encrypted files first: the rows go with the mobility (cascade).
+    await document_service.delete_objects(db, Document.mobility_id == mobility.id)
     await db.delete(mobility)
     await db.commit()

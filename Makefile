@@ -20,7 +20,10 @@ migration:
 	alembic revision --autogenerate -m "$(MSG)"
 
 db-setup:
-	$(MAKE) migrate && $(MAKE) seed
+	$(MAKE) migrate && $(MAKE) seed && $(MAKE) storage-bucket
+
+storage-bucket:
+	python -m src.app.cli ensure-storage-bucket
 
 seed:
 	python -m seeds.seed
@@ -55,16 +58,22 @@ maintenance:
 reminders:
 	python -m src.app.cli send-reminders
 
+document-reminders:
+	python -m src.app.cli document-reminders
+
+documents-key:
+	python -m src.app.cli generate-documents-key
+
 shell:
 	python -c "import asyncio; from src.app.db.session import AsyncSessionLocal; print('Shell ready')"
 
 COMPOSE = docker compose -f docker/docker-compose.yml
 
 services:
-	$(COMPOSE) up -d --wait db redis
+	$(COMPOSE) up -d --wait db redis storage
 
 services-stop:
-	$(COMPOSE) stop db redis
+	$(COMPOSE) stop db redis storage
 
 dev: services db-setup run
 
@@ -83,4 +92,4 @@ docker-logs:
 docker-ps:
 	$(COMPOSE) ps
 
-.PHONY: run dev services services-stop docker-reset test lint format migrate migration db-setup seed seed-force seed-dry seed-dest seed-org seed-roles-demo demo-check platform-admin revoke-platform-admin maintenance reminders shell docker-up docker-down docker-logs docker-ps
+.PHONY: run dev services services-stop docker-reset test lint format migrate migration db-setup seed seed-force seed-dry seed-dest seed-org seed-roles-demo demo-check platform-admin revoke-platform-admin maintenance reminders document-reminders documents-key storage-bucket shell docker-up docker-down docker-logs docker-ps

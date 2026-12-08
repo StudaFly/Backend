@@ -5,6 +5,8 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
 
+from src.app.models.enums import DocumentCategory
+
 SOURCES_PATH = Path(__file__).resolve().parents[1] / "data" / "official_sources.json"
 HOME_COUNTRY = "FR"
 ABROAD, EU, NON_EU = "ABROAD", "EU", "NON_EU"
@@ -16,6 +18,7 @@ class OfficialSource(BaseModel):
     id: str
     scope: str
     categories: tuple[str, ...]
+    document_category: DocumentCategory | None = None
     mobility_types: tuple[str, ...] | None = None
     url: str
     labels: dict[str, str]
@@ -70,3 +73,14 @@ def resolve_links(
         if source is not None:
             links.append({"label": source.labels[locale], "url": source.url})
     return links or None
+
+
+def document_category_for(
+    source_ids: Iterable[str], allowed: Iterable[OfficialSource]
+) -> DocumentCategory | None:
+    by_id = {source.id: source for source in allowed}
+    for source_id in source_ids:
+        source = by_id.get(source_id)
+        if source is not None and source.document_category is not None:
+            return source.document_category
+    return None

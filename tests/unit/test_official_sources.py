@@ -1,4 +1,5 @@
-"""Official sources library: integrity, destination coverage and the sources offered per trip."""
+"""Official sources library: integrity, destination coverage, the sources offered per trip and the
+document each source asks for."""
 
 import json
 from pathlib import Path
@@ -7,7 +8,12 @@ import pytest
 from src.app.core.locale import SUPPORTED_LOCALES
 from src.app.services.ai.prompts.common import MOBILITY_TYPE_NAMES
 from src.app.services.ai.safety import _unsafe_reason
-from src.app.services.official_sources import load_library, resolve_links, sources_for
+from src.app.services.official_sources import (
+    document_category_for,
+    load_library,
+    resolve_links,
+    sources_for,
+)
 
 SEEDS = Path(__file__).resolve().parents[2] / "seeds" / "data"
 TASK_CATEGORIES = {"admin", "finance", "housing", "health", "practical"}
@@ -103,3 +109,24 @@ def test_resolve_links_keeps_the_order_and_drops_repeats():
         },
     ]
     assert resolve_links([], allowed, "fr") is None
+
+
+def test_document_sources_point_to_identity_visa_or_insurance_documents():
+    tagged = {s.id: s.document_category for s in load_library().sources if s.document_category}
+
+    assert tagged["fr-passport"] == tagged["fr-id-card"] == "identity"
+    assert (
+        tagged["gb-student-visa"] == tagged["us-esta"] == tagged["ca-study-permit"] == "visa_admin"
+    )
+    assert tagged["fr-ameli-study-abroad"] == tagged["eu-health-cover"] == "insurance"
+    assert "ie-travel-advice" not in tagged
+
+
+def test_document_category_comes_from_the_first_tagged_source_of_the_destination():
+    ireland = sources_for("IE", "erasmus")
+
+    assert document_category_for(["ie-study", "fr-cleiss", "fr-passport"], ireland) == "insurance"
+    assert document_category_for(["ie-travel-advice", "ie-study"], ireland) is None
+    assert document_category_for(["us-esta"], ireland) is None
+    assert document_category_for(["us-esta"], sources_for("US", "stage")) == "visa_admin"
+    assert document_category_for([], ireland) is None

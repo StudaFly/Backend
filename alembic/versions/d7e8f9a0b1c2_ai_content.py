@@ -3,8 +3,8 @@
 AI-generated content (checklist, guide, tips, departure plan) per destination, mobility type,
 locale and prompt version.
 
-Revision ID: d6e7f8a9b0c1
-Revises: c5d6e7f8a9b0
+Revision ID: d7e8f9a0b1c2
+Revises: c6d7e8f9a0b1
 Create Date: 2026-12-04 00:00:00.000000
 
 """
@@ -14,8 +14,8 @@ import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql
 
-revision: str = "d6e7f8a9b0c1"
-down_revision: str | None = "c5d6e7f8a9b0"
+revision: str = "d7e8f9a0b1c2"
+down_revision: str | None = "c6d7e8f9a0b1"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 

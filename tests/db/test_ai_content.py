@@ -438,7 +438,7 @@ def test_migration_round_trip():
         assert run(_schema()) == (True, True)
         alembic("downgrade", "c0d1e2f3a4b5")
         assert run(_schema()) == (True, False)
-        alembic("downgrade", "c5d6e7f8a9b0")
+        alembic("downgrade", "c6d7e8f9a0b1")
         assert run(_schema()) == (False, False)
     finally:
         alembic("upgrade", "head")

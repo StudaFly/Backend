@@ -8,6 +8,7 @@ from sqlalchemy.dialects.postgresql import UUID as PGUUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.app.db.base import Base
+from src.app.models.enums import DocumentCategory, pg_enum
 
 if TYPE_CHECKING:
     from src.app.models.mobility import Mobility
@@ -31,5 +32,10 @@ class Task(Base):
     source: Mapped[str | None] = mapped_column(String(20), nullable=True)
     links: Mapped[list[dict] | None] = mapped_column(JSONB, nullable=True)
     content_ref: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    # Set when the task is done by adding a document (e.g. "Scanner son passeport"): the apps
+    # offer to add it with this category. The school only sees whether the task is done.
+    document_category: Mapped[DocumentCategory | None] = mapped_column(
+        pg_enum(DocumentCategory, "document_category"), nullable=True
+    )
 
     mobility: Mapped["Mobility"] = relationship("Mobility", back_populates="tasks")

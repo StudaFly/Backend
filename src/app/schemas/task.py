@@ -4,6 +4,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, computed_field, field_validator
 
+from src.app.models.enums import DocumentCategory
 from src.app.schemas.common import StudaFlyBaseModel
 
 TaskCategory = Literal["admin", "finance", "housing", "health", "practical"]
@@ -36,6 +37,7 @@ class TaskRead(StudaFlyBaseModel):
     priority: int
     source: TaskSource | None = None
     links: list[TaskLink] = []
+    document_category: DocumentCategory | None = None
 
     @field_validator("links", mode="before")
     @classmethod

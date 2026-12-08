@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, Response
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.app.authz import Actor, require_account_type
@@ -53,6 +53,28 @@ async def export_me(
     return JSONResponse(
         content=data,
         headers={"Content-Disposition": 'attachment; filename="studafly-export.json"'},
+    )
+
+
+@router.get(
+    "/me/export/archive",
+    response_class=StreamingResponse,
+    responses={200: {"content": {"application/zip": {}}}},
+)
+async def export_me_archive(
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> StreamingResponse:
+    """GDPR portability: every personal data (JSON) and the decrypted documents, as a ZIP."""
+    archive = await export_service.export_archive(db, current_user)
+    return StreamingResponse(
+        archive.chunks(),
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": f'attachment; filename="{archive.filename}"',
+            "Content-Length": str(archive.size),
+            "Cache-Control": "no-store",
+        },
     )
 
 

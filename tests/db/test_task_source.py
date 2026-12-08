@@ -160,7 +160,7 @@ def test_migration_round_trip():
     run(truncate_all())
     try:
         assert run(_source_column_exists())
-        alembic("downgrade", "d6e7f8a9b0c1")
+        alembic("downgrade", "d7e8f9a0b1c2")
         assert not run(_source_column_exists())
     finally:
         alembic("upgrade", "head")
