@@ -71,11 +71,37 @@ class NotificationType(StrEnum):
     TASK_OVERDUE = "task_overdue"
     ORGANIZATION_INVITATION = "organization_invitation"
     INVITATION_ACCEPTED = "invitation_accepted"
+    DOCUMENT_EXPIRING = "document_expiring"
+    DOCUMENT_EXPIRED = "document_expired"
 
 
 class PushPlatform(StrEnum):
     IOS = "ios"
     ANDROID = "android"
+
+
+class DocumentCategory(StrEnum):
+    IDENTITY = "identity"
+    VISA_ADMIN = "visa_admin"
+    INSURANCE = "insurance"
+    UNIVERSITY = "university"
+    OTHER = "other"
+
+
+class DocumentStatus(StrEnum):
+    VALID = "valid"
+    EXPIRING_SOON = "expiring_soon"
+    EXPIRED = "expired"
+    NO_EXPIRY = "no_expiry"
+
+
+class DocumentAction(StrEnum):
+    UPLOAD = "upload"
+    VIEW = "view"
+    DOWNLOAD = "download"
+    UPDATE = "update"
+    DELETE = "delete"
+    EXPORT = "export"
 
 
 def pg_enum(enum_cls: type[StrEnum], name: str) -> Enum:

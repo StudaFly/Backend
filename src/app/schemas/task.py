@@ -4,6 +4,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, computed_field
 
+from src.app.models.enums import DocumentCategory
 from src.app.schemas.common import StudaFlyBaseModel
 
 TaskCategory = Literal["admin", "finance", "housing", "health", "practical"]
@@ -27,6 +28,7 @@ class TaskRead(StudaFlyBaseModel):
     deadline: date | None
     is_completed: bool
     priority: int
+    document_category: DocumentCategory | None = None
 
     @computed_field(alias="daysUntilDeadline")
     @property

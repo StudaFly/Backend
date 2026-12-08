@@ -69,13 +69,17 @@ make seed-roles-demo                              # demo schools, staff, student
 make demo-check                                   # smoke check of the running API against a fresh demo
 make platform-admin EMAIL=founder@example.com     # create or promote a platform admin (CLI only)
 make revoke-platform-admin EMAIL=founder@example.com
-make maintenance                                  # daily: expire contracts/invitations, GDPR purge, audit retention, deadline reminders
+make maintenance                                  # daily: expire contracts/invitations, GDPR purge, audit retention, deadline reminders, document expiry reminders
 make reminders                                    # only the task deadline notifications (in-app + push)
+make document-reminders                           # only the document expiry reminders (+ access log retention)
 ```
 
 Every demo account uses the password printed by `make seed-roles-demo`. Password setup links and
 invitation links are written to the API log (`[DEV] …`) until emails are sent through SES.
 `MFA_ENCRYPTION_KEY` (Fernet key) is required in production.
+
+Documents space (encrypted storage, R2 setup, key rotation, GDPR): see
+[docs/documents-storage.md](docs/documents-storage.md).
 
 ## Parcours generation
 

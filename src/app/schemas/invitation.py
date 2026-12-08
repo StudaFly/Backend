@@ -12,10 +12,9 @@ SHARED_WITH_SCHOOL = [
     "mobilities",
     "tasks",
     "progress",
-    "document_status",
     "staff_notes",
 ]
-NEVER_SHARED = ["document_content"]
+NEVER_SHARED = ["documents"]
 
 
 class InvitationPreview(StudaFlyBaseModel):

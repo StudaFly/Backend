@@ -75,6 +75,7 @@ def build_template_tasks(
             deadline=compute_deadline(departure_date, template["days_before_departure"], today),
             is_completed=False,
             priority=template["priority"],
+            document_category=template.get("document_category"),
         )
         for template in templates["tasks"]
         if _template_applies(template, mobility_type, zone)

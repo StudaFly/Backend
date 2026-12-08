@@ -22,10 +22,26 @@ class Settings(BaseSettings):
     AI_CACHE_TTL: int = 86400
     AI_TASK_GENERATION_ENABLED: bool = False
 
-    AWS_ACCESS_KEY_ID: str = ""
-    AWS_SECRET_ACCESS_KEY: str = ""
-    AWS_REGION: str = "eu-west-3"
-    S3_BUCKET_NAME: str = "studafly-documents"
+    # Object storage of the documents: any S3-compatible service (Cloudflare R2 in production,
+    # MinIO in development). Changing provider only changes these variables.
+    STORAGE_ENDPOINT_URL: str = ""
+    STORAGE_BUCKET: str = "studafly-documents"
+    STORAGE_ACCESS_KEY_ID: str = ""
+    STORAGE_SECRET_ACCESS_KEY: str = ""
+    STORAGE_REGION: str = "auto"
+
+    # Key encryption key (base64, 32 bytes) wrapping each user's document key. Required in
+    # every environment: losing it makes every stored document unreadable.
+    # Generate one with `make documents-key`.
+    DOCUMENTS_MASTER_KEY: str = ""
+    DOCUMENTS_MAX_FILE_SIZE_MB: int = 15
+    DOCUMENTS_USER_QUOTA_MB: int = 250
+    DOCUMENTS_UPLOADS_PER_HOUR: int = 30
+    DOCUMENTS_EXPIRING_SOON_DAYS: int = 30
+    # Expiry reminders, in days before the expiry date (plus one once it has expired).
+    DOCUMENTS_REMINDER_DAYS: list[int] = [90, 30, 7]
+    DOCUMENTS_EXPORTS_PER_HOUR: int = 5
+    DOCUMENTS_ACCESS_LOG_RETENTION_DAYS: int = 365
 
     GOOGLE_CLIENT_ID: str = ""
     GOOGLE_CLIENT_SECRET: str = ""

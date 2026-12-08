@@ -8,13 +8,17 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.app.core.config import settings
 from src.app.core.exceptions import ConflictError, ForbiddenError, StudaFlyException
 from src.app.models.audit_log import AuditLog
-from src.app.models.document import Document
+from src.app.models.document import Document, DocumentAccessLog
 from src.app.models.enums import AccountType, InvitationStatus, UserStatus
 from src.app.models.invitation import Invitation
-from src.app.models.mobility import Mobility
 from src.app.models.organization_member import OrganizationMember
 from src.app.models.user import User
-from src.app.services import audit_service, auth_service, organization_service, storage_service
+from src.app.services import (
+    audit_service,
+    auth_service,
+    document_service,
+    organization_service,
+)
 from src.app.services.audit_service import RequestMeta
 
 logger = logging.getLogger(__name__)
@@ -75,13 +79,10 @@ class PurgeReport:
 
 async def _purge(db: AsyncSession, user: User) -> None:
     await _ensure_not_last_manager(db, user)
-    file_urls = await db.scalars(
-        select(Document.file_url)
-        .join(Mobility, Mobility.id == Document.mobility_id)
-        .where(Mobility.user_id == user.id)
-    )
-    for file_url in file_urls:
-        await storage_service.delete_file(file_url)
+    # Crypto-shredding: the encrypted objects, then (with the user row, by cascade) the
+    # documents, their reminders and the user's data key: any residual copy is unreadable.
+    await document_service.delete_objects(db, Document.owner_id == user.id)
+    await db.execute(delete(DocumentAccessLog).where(DocumentAccessLog.actor_id == user.id))
     await db.execute(delete(Invitation).where(func.lower(Invitation.email) == user.email.lower()))
     audit_service.record(db, actor=None, action="user.purge", target_type="user", target_id=user.id)
     await db.delete(user)
@@ -104,9 +105,9 @@ async def purge_due_accounts(db: AsyncSession, now: datetime | None = None) -> P
         try:
             await _purge(db, user)
             report.purged += 1
-        except (StudaFlyException, NotImplementedError) as exc:
+        except StudaFlyException as exc:
             await db.rollback()
-            reason = exc.code if isinstance(exc, StudaFlyException) else "STORAGE_UNAVAILABLE"
+            reason = exc.code
             report.skipped.append(f"{user_id}: {reason}")
             logger.warning("Account %s not purged: %s", user_id, reason)
     return report
@@ -117,6 +118,18 @@ async def purge_audit_logs(db: AsyncSession, now: datetime | None = None) -> int
     result = await db.execute(
         delete(AuditLog).where(
             AuditLog.created_at < now - timedelta(days=settings.AUDIT_RETENTION_DAYS)
+        )
+    )
+    await db.commit()
+    return result.rowcount or 0
+
+
+async def purge_document_access_logs(db: AsyncSession, now: datetime | None = None) -> int:
+    now = now or datetime.now(UTC)
+    result = await db.execute(
+        delete(DocumentAccessLog).where(
+            DocumentAccessLog.created_at
+            < now - timedelta(days=settings.DOCUMENTS_ACCESS_LOG_RETENTION_DAYS)
         )
     )
     await db.commit()

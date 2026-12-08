@@ -23,34 +23,6 @@ from tests.db.factories import (
 TOKEN = "ExponentPushToken[device-one]"
 
 
-class FakeExpo(list):
-    """Messages sent to Expo; `errors` maps a token to the ticket error Expo answers for it."""
-
-    def __init__(self):
-        super().__init__()
-        self.errors: dict[str, str] = {}
-
-
-@pytest.fixture
-def expo(monkeypatch) -> FakeExpo:
-    """Fake Expo push API: records the messages and answers "ok" unless told otherwise."""
-    sent = FakeExpo()
-    errors = sent.errors
-
-    async def post(messages):
-        sent.extend(messages)
-        return [
-            {"status": "error", "message": "nope", "details": {"error": errors[m["to"]]}}
-            if m["to"] in errors
-            else {"status": "ok", "id": "ticket"}
-            for m in messages
-        ]
-
-    monkeypatch.setattr(notification_service, "_post_to_expo", post)
-    monkeypatch.setattr(settings, "PUSH_NOTIFICATIONS_ENABLED", True)
-    return sent
-
-
 @pytest.fixture
 def links(monkeypatch) -> dict[str, str]:
     sent: dict[str, str] = {}
