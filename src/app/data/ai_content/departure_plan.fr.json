@@ -1,0 +1,104 @@
+{
+  "promptVersion": 2,
+  "kind": "departure_plan",
+  "locale": "fr",
+  "items": [
+    {
+      "destination": {
+        "city": "Dublin",
+        "country": "Irlande"
+      },
+      "mobilityType": "erasmus",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "payload": {
+        "steps": [
+          {
+            "title": "Vérifier tes documents d’entrée (passeport, attestation, assurance)",
+            "category": "admin",
+            "description": "Assure-toi que ton passeport est valable 6 mois, imprime l’attestation d’inscription Erasmus, la carte européenne d’assurance maladie et garde-les dans ton bagage à main.",
+            "hours_before_departure": 48
+          },
+          {
+            "title": "Contrôler les exigences de visa ou d’autorisation pour l’Irlande",
+            "category": "admin",
+            "description": "Si tu n’es pas citoyen de l’UE, consulte le site du Service de l’immigration irlandais ou ton université pour savoir si un visa est nécessaire.",
+            "hours_before_departure": 36
+          },
+          {
+            "title": "Préparer la monnaie locale et les moyens de paiement",
+            "category": "finance",
+            "description": "Procure-toi quelques euros pour les dépenses immédiates, mais privilégie les cartes bancaires sans frais à l’étranger et informe ta banque de ton départ.",
+            "hours_before_departure": 30
+          },
+          {
+            "title": "Faire la valise principale adaptée au climat irlandais",
+            "category": "practical",
+            "description": "Emballe vêtements imperméables, pulls, articles de toilette dans un sac étanche et laisse de la place pour les souvenirs que tu ramèneras.",
+            "hours_before_departure": 24
+          },
+          {
+            "title": "Préparer le bagage à main avec documents et essentiels",
+            "category": "practical",
+            "description": "Place passeport, attestation, argent liquide, téléphone, chargeur et petite trousse de secours dans un sac à dos que tu garderas avec toi.",
+            "hours_before_departure": 18
+          },
+          {
+            "title": "Réserver le transport vers l’aéroport",
+            "category": "practical",
+            "description": "Vérifie les horaires du train ou du bus depuis ton domicile jusqu’à l’aéroport, et achète ton billet en ligne pour éviter les files.",
+            "hours_before_departure": 12
+          },
+          {
+            "title": "Arriver à l’aéroport et s’enregistrer",
+            "category": "practical",
+            "description": "Présente-toi au comptoir d’enregistrement, montre ton passeport et ton attestation, puis dépose ton bagage en soute.",
+            "hours_before_departure": 6
+          },
+          {
+            "title": "Passer le contrôle sécurité et attendre l’embarquement",
+            "category": "practical",
+            "description": "Garde ton passeport et tes documents à portée, profite du temps pour relire les consignes d’arrivée en Irlande.",
+            "hours_before_departure": 3
+          },
+          {
+            "title": "Embarquer et profiter du vol vers Dublin",
+            "category": "practical",
+            "description": "Installe-toi confortablement, garde tes écouteurs et ton livre de cours à portée pour le trajet.",
+            "hours_before_departure": 0
+          },
+          {
+            "title": "Prendre le bus Aircoach depuis l’aéroport vers le centre de Dublin",
+            "category": "practical",
+            "description": "Suis les panneaux « Airport Express », achète ton ticket à bord ou via l’application, le trajet dure environ 30 minutes.",
+            "hours_before_departure": 0
+          },
+          {
+            "title": "Acheter une carte SIM locale ou activer un forfait data européen",
+            "category": "finance",
+            "description": "Dans le centre‑ville, trouve un magasin de téléphonie (ex. Three, Vodafone) pour obtenir une carte SIM prépayée, indispensable pour les cours en ligne et la navigation.",
+            "hours_before_departure": 0
+          },
+          {
+            "title": "Se rendre à ton logement étudiant et récupérer les clés",
+            "category": "housing",
+            "description": "Utilise le bus ou la marche selon l’adresse, informe ton propriétaire ou ton responsable de résidence de ton arrivée, et récupère les clés.",
+            "hours_before_departure": 0
+          },
+          {
+            "title": "Faire le point avec le bureau des relations internationales de l’université d’accueil",
+            "category": "admin",
+            "description": "Présente ton attestation d’inscription et ton assurance, récupère ton badge d’étudiant et le planning des cours.",
+            "hours_before_departure": 0
+          },
+          {
+            "title": "Vérifier l’inscription à la carte de santé irlandaise (PPS) si nécessaire",
+            "category": "health",
+            "description": "Renseigne-toi auprès du service de santé de l’université pour savoir si tu dois obtenir un numéro PPS ou simplement utiliser ta carte européenne d’assurance maladie.",
+            "hours_before_departure": 0
+          }
+        ]
+      }
+    }
+  ]
+}

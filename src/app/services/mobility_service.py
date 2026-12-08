@@ -10,6 +10,7 @@ from src.app.models.destination import Destination
 from src.app.models.mobility import Mobility
 from src.app.schemas.mobility import MobilityCreate, MobilityRead, MobilityUpdate
 from src.app.services import task_generation_service
+from src.app.services.entitlements import premium_for
 
 
 async def list_by_user(db: AsyncSession, user_id: UUID) -> list[MobilityRead]:
@@ -38,7 +39,12 @@ async def create(
         status="preparing",
     )
     tasks = await task_generation_service.build_tasks(
-        db, mobility, destination, locale=locale, user_id=user_id
+        db,
+        mobility,
+        destination,
+        locale=locale,
+        user_id=user_id,
+        ai_access=(await premium_for(db, user_id)).active,
     )
     db.add(mobility)
     await db.flush()

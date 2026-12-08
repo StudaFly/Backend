@@ -6,8 +6,10 @@ class DestinationTips(StudaFlyBaseModel):
     locale: Locale
     saving: list[str]
     cultural: list[str]
+    ai_locked: bool = False
 
 
 class DailyTip(StudaFlyBaseModel):
     locale: Locale
     tip: str | None
+    ai_locked: bool = False

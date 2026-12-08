@@ -1,4 +1,8 @@
-"""Premium entitlement: purchase, admin grant, organization contract, grandfathering (D5)."""
+"""Premium entitlement: purchase, admin grant, organization contract, grandfathering (D5).
+
+A student never grants Premium to themselves: only a platform admin, a school contract or a
+recorded payment does.
+"""
 
 from datetime import UTC, date, datetime, timedelta
 
@@ -110,6 +114,47 @@ async def test_an_enrolled_student_gets_premium_from_the_contract(api, db, statu
         "source": "organization",
         "until": contract.end_date.isoformat(),
     }
+
+
+async def test_a_student_cannot_give_themselves_premium(api, db):
+    student = await make_user(db)
+    destination = await make_destination(db)
+    mobility = await make_mobility(db, student, destination)
+    await db.commit()
+    headers = auth_headers(student)
+
+    patched = await api.patch(
+        "/users/me",
+        json={
+            "isPremium": True,
+            "is_premium": True,
+            "premium": {"active": True, "source": "purchase", "until": None},
+        },
+        headers=headers,
+    )
+    granted = await api.post(
+        f"/admin/users/{student.id}/premium-grants", json={"reason": "Myself"}, headers=headers
+    )
+    upgrade = await api.post(f"/mobilities/{mobility.id}/tasks/ai-upgrade", headers=headers)
+
+    assert patched.status_code == 200
+    assert granted.status_code == 403
+    assert upgrade.status_code == 403
+    assert (await _premium(api, student))["active"] is False
+
+
+async def test_joining_a_school_under_contract_gives_premium(api, db):
+    organization = await make_organization(db)
+    await make_contract(db, organization)
+    student = await make_user(db)
+    await db.commit()
+
+    joined = await api.post(
+        "/organizations/join", json={"code": organization.join_code}, headers=auth_headers(student)
+    )
+
+    assert joined.status_code == 200, joined.text
+    assert (await _premium(api, student))["source"] == "organization"
 
 
 async def test_no_premium_without_a_current_contract(api, db):

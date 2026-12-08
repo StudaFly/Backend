@@ -145,7 +145,9 @@ async def test_budget_supports_country_ranges_and_currency():
 async def test_guide_exposes_key_steps():
     steps = [{"title": "Visa", "description": "Student Visa", "timing": "-4 mois"}]
     guide = await guide_service.get_guide(
-        _db(_destination(guide_content={"overview": "Londres", "key_steps": steps})), uuid.uuid4()
+        _db(_destination(guide_content={"overview": "Londres", "key_steps": steps})),
+        uuid.uuid4(),
+        ai_access=False,
     )
     assert [s.title for s in guide.key_steps] == ["Visa"]
 

@@ -48,7 +48,9 @@ def test_get_guide_returns_sections():
         country="Espagne",
         locale="fr",
         source="curated",
-        sections=[GuideSection(key="overview", title="Présentation", content="...")],
+        sections=[
+            GuideSection(key="overview", title="Présentation", content="...", source="curated")
+        ],
         emergency_contacts={"urgences": "112"},
     )
     with patch(

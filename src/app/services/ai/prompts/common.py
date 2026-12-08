@@ -85,8 +85,15 @@ def build_system_prompt(
     )
 
 
+STUDENT_CONTEXT = (
+    "Student: enrolled in a French higher-education institution and leaving from France. "
+    "Their nationality is unknown."
+)
+
+
 def place_facts(city: str, country: str) -> str:
     return (
+        f"{STUDENT_CONTEXT}\n"
         f"Destination city: {city} (the name may be written in French)\n"
         f"Destination country: {country}"
     )

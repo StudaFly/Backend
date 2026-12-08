@@ -2,7 +2,7 @@ from src.app.services.ai.prompts.common import build_system_prompt, destination_
 from src.app.services.ai.schemas import DeparturePlanPayload
 from src.app.services.ai.types import AIRequest
 
-DEPARTURE_PLAN_PROMPT_VERSION = 1
+DEPARTURE_PLAN_PROMPT_VERSION = 2
 
 _ROLE = (
     "You help students prepare a study or work stay abroad. You write the step-by-step plan "

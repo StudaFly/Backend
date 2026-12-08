@@ -1,13 +1,19 @@
-"""Guide (curated + stored AI content), destination tips and the daily tip, over HTTP."""
+"""Guide (curated + stored AI content), destination tips and the daily tip, over HTTP.
+
+AI access is granted to every request here; the Premium gate is covered in test_ai_access.py.
+"""
 
 import uuid
 from datetime import UTC, date, datetime, timedelta
 
 import pytest
+from src.app.core.dependencies import get_ai_access
+from src.app.main import app
 from src.app.services import ai_content_service, tips_service
 from src.app.services.ai.prompts.guide import GUIDE_PROMPT_VERSION
 from src.app.services.ai.prompts.tips import TIPS_PROMPT_VERSION
 
+from tests.db.ai_fakes import store_ai_content
 from tests.db.factories import auth_headers, make_destination, make_mobility, make_user
 from tests.unit.ai.fakes import guide_data, tips_data
 
@@ -23,7 +29,20 @@ CURATED = {
 STEP = {"title": "Logement", "description": "Chercher tôt.", "timing": "-3 mois"}
 
 
+@pytest.fixture(autouse=True)
+def ai_access():
+    app.dependency_overrides[get_ai_access] = lambda: True
+    yield
+    app.dependency_overrides.pop(get_ai_access, None)
+
+
 async def _store(db, destination, kind, locale, payload):
+    await store_ai_content(
+        db, kind=kind, destination_id=destination.id, locale=locale, payload=payload
+    )
+
+
+async def _store_unlinked(db, destination, kind, locale, payload):
     await ai_content_service.store_content(
         db,
         kind=kind,
@@ -60,25 +79,44 @@ async def test_curated_guide_without_locale_is_unchanged(api, db):
         "locale": "fr",
         "source": "curated",
         "sections": [
-            {"key": "overview", "title": "Présentation", "content": CURATED["overview"]},
-            {"key": "housing", "title": "Logement", "content": CURATED["housing"]},
-            {"key": "transport", "title": "Transports", "content": CURATED["transport"]},
+            {
+                "key": "overview",
+                "title": "Présentation",
+                "content": CURATED["overview"],
+                "source": "curated",
+            },
+            {
+                "key": "housing",
+                "title": "Logement",
+                "content": CURATED["housing"],
+                "source": "curated",
+            },
+            {
+                "key": "transport",
+                "title": "Transports",
+                "content": CURATED["transport"],
+                "source": "curated",
+            },
         ],
         "tips": CURATED["tips"],
         "keySteps": [],
+        "keyStepsSource": None,
         "emergencyContacts": {"urgences": "112", "police": "091"},
         "usefulApps": ["TMB App"],
+        "aiLocked": False,
     }
 
 
 async def test_browser_language_does_not_change_the_guide(api, db):
     destination = await make_destination(db, guide_content=CURATED)
     await db.commit()
+    await _store(db, destination, "guide", "fr", guide_data("IA"))
     await _store(db, destination, "guide", "en-GB", guide_data("English"))
 
     guide = await _guide(api, destination, headers={"Accept-Language": "en-GB,en;q=0.9"})
 
-    assert (guide["locale"], guide["source"]) == ("fr", "curated")
+    assert guide["locale"] == "fr"
+    assert "English" not in str(guide)
 
 
 async def test_ai_fills_the_missing_french_sections(api, db):
@@ -101,6 +139,14 @@ async def test_ai_fills_the_missing_french_sections(api, db):
     assert sections["health"] == "IA health content."
     assert guide["sections"][3]["title"] == "Santé"
     assert guide["keySteps"] == [STEP]
+    assert {s["key"]: s["source"] for s in guide["sections"]} == {
+        "overview": "curated",
+        "housing": "curated",
+        "transport": "curated",
+        "health": "ai",
+        "culture": "ai",
+    }
+    assert guide["keyStepsSource"] == "curated"
 
 
 async def test_ai_completes_a_city_reduced_to_its_overview(api, db):
@@ -114,6 +160,7 @@ async def test_ai_completes_a_city_reduced_to_its_overview(api, db):
     assert _sections(guide)["overview"] == "Porto, ville du Nord."
     assert _sections(guide)["housing"] == "IA housing content."
     assert [s["title"] for s in guide["keySteps"]] == ["IA step 0", "IA step 1", "IA step 2"]
+    assert guide["keyStepsSource"] == "ai"
     assert guide["emergencyContacts"] == {}
 
 
@@ -126,6 +173,7 @@ async def test_ai_only_guide(api, db):
 
     assert (guide["locale"], guide["source"]) == ("fr", "ai")
     assert len(guide["sections"]) == 5
+    assert {s["source"] for s in guide["sections"]} == {"ai"}
 
 
 async def test_spanish_guide_when_stored(api, db):
@@ -195,7 +243,7 @@ async def test_emergency_contacts_never_come_from_the_ai(api, db):
 async def test_guide_404_without_any_content(api, db):
     destination = await make_destination(db, guide_content=None)
     await db.commit()
-    await _store(db, destination, "guide", "es", guide_data("ES"))
+    await _store_unlinked(db, destination, "guide", "es", guide_data("ES"))
 
     missing = await api.get(f"/destinations/{destination.id}/guide")
     unknown = await api.get(f"/destinations/{uuid.uuid4()}/guide")
@@ -208,7 +256,7 @@ async def test_guide_404_without_any_content(api, db):
 async def test_tips_in_each_language(api, db, locale):
     destination = await make_destination(db)
     await db.commit()
-    for stored in ("en-GB", "fr", "es"):
+    for stored in ("fr", "en-GB", "es"):
         await _store(db, destination, "tips", stored, tips_data(stored))
 
     response = await api.get(f"/destinations/{destination.id}/tips", params={"locale": locale})
@@ -229,7 +277,12 @@ async def test_tips_are_empty_without_content_and_never_fall_back(api, db):
     response = await api.get(f"/destinations/{destination.id}/tips?locale=es")
 
     assert response.status_code == 200
-    assert response.json()["data"] == {"locale": "es", "saving": [], "cultural": []}
+    assert response.json()["data"] == {
+        "locale": "es",
+        "saving": [],
+        "cultural": [],
+        "aiLocked": False,
+    }
 
 
 async def test_tips_unknown_destination(api, db):
@@ -314,17 +367,19 @@ async def test_daily_tip_language_from_query_then_profile(api, db):
 
 async def test_daily_tip_ignores_the_browser_language(api, db):
     student, destination, mobility = await _daily_setup(db)
+    await _store(db, destination, "tips", "fr", tips_data("fr"))
     await _store(db, destination, "tips", "en-GB", tips_data("en-GB"))
 
     data = await _daily(api, student, mobility, **{"Accept-Language": "en-GB"})
 
-    assert data == {"locale": "fr", "tip": None}
+    assert data["locale"] == "fr"
+    assert data["tip"].startswith("fr daily tip")
 
 
 async def test_daily_tip_is_null_without_content(api, db):
     student, _, mobility = await _daily_setup(db)
 
-    assert await _daily(api, student, mobility) == {"locale": "fr", "tip": None}
+    assert await _daily(api, student, mobility) == {"locale": "fr", "tip": None, "aiLocked": False}
 
 
 async def test_daily_tip_is_private(api, db):
@@ -346,7 +401,7 @@ async def test_has_guide_counts_a_stored_french_ai_guide(api, db):
     nothing = await make_destination(db, guide_content=None)
     await db.commit()
     await _store(db, french_ai, "guide", "fr", guide_data("IA"))
-    await _store(db, spanish_ai, "guide", "es", guide_data("ES"))
+    await _store_unlinked(db, spanish_ai, "guide", "es", guide_data("ES"))
 
     flags = {}
     for name, destination in [

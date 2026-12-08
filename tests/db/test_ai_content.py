@@ -1,4 +1,4 @@
-"""`ai_content`: storage, lookup by prompt version, online generation, background generation."""
+"""`ai_content`: storage, French reference and its translations, online and background generation."""
 
 import asyncio
 import logging
@@ -153,16 +153,105 @@ async def test_stored_content_is_returned_without_calling_the_ai(db, ai):
     assert ai.calls == []
 
 
-async def test_missing_content_is_generated_and_stored(db, ai):
+async def test_missing_content_is_generated_in_french(db, ai):
+    destination = await make_destination(db)
+
+    content = await _get_or_generate(db, destination, user_id=None)
+
+    assert (content.provider, content.locale, content.mobility_type) == ("fake", "fr", "erasmus")
+    assert content.prompt_version == CHECKLIST_PROMPT_VERSION
+    assert content.source_id is None
+    assert len(content.payload["tasks"]) == 20
+    assert [request.kind for request, _ in ai.calls] == ["checklist"]
+    assert ai.calls[0][1] == 8
+    assert await _count(db) == 1
+
+
+async def test_other_languages_are_translated_from_the_french_reference(db, ai):
     destination = await make_destination(db)
 
     content = await _get_or_generate(db, destination, locale="es", user_id=None)
 
-    assert (content.provider, content.locale, content.mobility_type) == ("fake", "es", "erasmus")
-    assert content.prompt_version == CHECKLIST_PROMPT_VERSION
-    assert len(content.payload["tasks"]) == 20
-    assert ai.calls[0][1] == 8
+    reference = await ai_content_service.reference_of(db, content)
+    assert (content.locale, reference.locale) == ("es", "fr")
+    assert content.source_id == reference.id
+    assert [request.kind for request, _ in ai.calls] == ["checklist", "checklist_translation"]
+    assert "Write every text value in French" in ai.calls[0][0].system
+    assert ai.calls[0][1] == 8 and 0 <= ai.calls[1][1] <= 8
+    for original, translated in zip(
+        reference.payload["tasks"], content.payload["tasks"], strict=True
+    ):
+        assert translated["title"] == f"[Spanish (Spain)] {original['title']}"
+        assert {k: v for k, v in translated.items() if k not in ("title", "description")} == {
+            k: v for k, v in original.items() if k not in ("title", "description")
+        }
+    assert await _count(db) == 2
+
+
+async def test_an_existing_reference_is_only_translated(db, ai):
+    destination = await make_destination(db)
+    reference = await _store(db, destination)
+
+    content = await _get_or_generate(db, destination, locale="en-GB")
+
+    assert content.source_id == reference.id
+    assert [request.kind for request, _ in ai.calls] == ["checklist_translation"]
+
+
+async def test_content_not_translated_from_french_is_hidden(db, ai):
+    destination = await make_destination(db)
+    reference = await _store(db, destination)
+    await _store(db, destination, locale="es")
+
+    assert (
+        await ai_content_service.get_content(
+            db,
+            kind="checklist",
+            destination_id=destination.id,
+            locale="es",
+            mobility_type="erasmus",
+        )
+        is None
+    )
+    content = await _get_or_generate(db, destination, locale="es")
+
+    assert content.source_id == reference.id
+    assert await _count(db) == 2
+
+
+async def test_a_new_reference_drops_its_translations(db, ai):
+    destination = await make_destination(db)
+    await _get_or_generate(db, destination, locale="es")
+
+    await _store(db, destination, payload=checklist_data(18))
+
     assert await _count(db) == 1
+    found = await ai_content_service.get_content(
+        db, kind="checklist", destination_id=destination.id, locale="es", mobility_type="erasmus"
+    )
+    assert found is None
+
+
+async def test_content_in_another_locale(db, ai):
+    destination = await make_destination(db)
+    spanish = await _get_or_generate(db, destination, locale="es")
+    reference = await ai_content_service.reference_of(db, spanish)
+
+    assert (await ai_content_service.content_in_locale(db, spanish, "fr")).id == reference.id
+    assert (await ai_content_service.content_in_locale(db, reference, "es")).id == spanish.id
+    assert await ai_content_service.content_in_locale(db, spanish, "en-GB") is None
+    legacy = await _store(db, destination, locale="en-GB", mobility_type="stage")
+    assert await ai_content_service.content_in_locale(db, legacy, "fr") is None
+
+
+async def test_a_failed_translation_keeps_the_reference(db, ai):
+    destination = await make_destination(db)
+    ai.fail_when = "Content to translate"
+
+    assert await _get_or_generate(db, destination, locale="es") is None
+
+    assert await _count(db) == 1
+    assert ai.scheduled[0]["locale"] == "es"
 
 
 async def test_ai_disabled_returns_nothing(db, ai, monkeypatch):
@@ -327,13 +416,18 @@ async def test_schedule_without_cache_does_nothing(monkeypatch):
     assert not ai_content_service._background_tasks
 
 
-async def _table_exists() -> bool:
+async def _schema() -> tuple[bool, bool]:
     engine = make_engine()
     try:
         async with engine.connect() as conn:
-            return bool(
-                await conn.scalar(text("SELECT to_regclass('public.ai_content') IS NOT NULL"))
+            table = await conn.scalar(text("SELECT to_regclass('public.ai_content') IS NOT NULL"))
+            column = await conn.scalar(
+                text(
+                    "SELECT 1 FROM information_schema.columns "
+                    "WHERE table_name = 'ai_content' AND column_name = 'source_id'"
+                )
             )
+            return bool(table), column is not None
     finally:
         await engine.dispose()
 
@@ -341,9 +435,37 @@ async def _table_exists() -> bool:
 def test_migration_round_trip():
     run(truncate_all())
     try:
-        assert run(_table_exists())
+        assert run(_schema()) == (True, True)
+        alembic("downgrade", "c0d1e2f3a4b5")
+        assert run(_schema()) == (True, False)
         alembic("downgrade", "c5d6e7f8a9b0")
-        assert not run(_table_exists())
+        assert run(_schema()) == (False, False)
     finally:
         alembic("upgrade", "head")
-    assert run(_table_exists())
+    assert run(_schema()) == (True, True)
+
+
+async def test_content_without_a_french_reference_is_not_translated(db, ai):
+    destination = await make_destination(db)
+    legacy = await _store(db, destination, locale="es")
+
+    found = await ai_content_service.translate_now(
+        db, legacy, "en-GB", budget_s=8, user_id=uuid.uuid4()
+    )
+
+    assert found is None
+    assert ai.calls == []
+
+
+@pytest.mark.parametrize("limit", ["AI_USER_DAILY_LIMIT", "AI_GLOBAL_DAILY_LIMIT"])
+async def test_translation_respects_the_quotas(db, ai, monkeypatch, limit):
+    monkeypatch.setattr(ai_content_service.settings, limit, 0)
+    destination = await make_destination(db)
+    reference = await _store(db, destination)
+
+    found = await ai_content_service.translate_now(
+        db, reference, "es", budget_s=8, user_id=uuid.uuid4()
+    )
+
+    assert found is None
+    assert ai.calls == []

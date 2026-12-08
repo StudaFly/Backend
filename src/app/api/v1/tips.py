@@ -3,7 +3,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.app.core.dependencies import get_current_user
+from src.app.core.dependencies import get_ai_access, get_current_user
 from src.app.core.locale import get_request_locale
 from src.app.db.session import get_db
 from src.app.models.user import User
@@ -20,8 +20,9 @@ async def get_tips(
     destination_id: UUID,
     db: AsyncSession = Depends(get_db),
     locale: str = Depends(get_request_locale),
+    ai_access: bool = Depends(get_ai_access),
 ) -> ResponseBase[DestinationTips]:
-    tips = await tips_service.get_tips(db, destination_id, locale)
+    tips = await tips_service.get_tips(db, destination_id, locale, ai_access=ai_access)
     return ResponseBase(data=tips, message="OK")
 
 
@@ -31,6 +32,9 @@ async def get_daily_tip(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),
     locale: str = Depends(get_request_locale),
+    ai_access: bool = Depends(get_ai_access),
 ) -> ResponseBase[DailyTip]:
-    tip = await tips_service.get_daily_tip(db, current_user.id, mobility_id, locale)
+    tip = await tips_service.get_daily_tip(
+        db, current_user.id, mobility_id, locale, ai_access=ai_access
+    )
     return ResponseBase(data=tip, message="OK")

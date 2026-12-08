@@ -80,7 +80,9 @@ async def test_budget_not_found(destination):
 
 @pytest.mark.asyncio
 async def test_guide_maps_reference_data():
-    guide = await guide_service.get_guide(_db(_destination(guide_content=GUIDE)), DESTINATION_ID)
+    guide = await guide_service.get_guide(
+        _db(_destination(guide_content=GUIDE)), DESTINATION_ID, ai_access=False
+    )
 
     assert [s.key for s in guide.sections] == ["overview", "housing", "transport"]
     assert guide.sections[0].title == "Présentation"
@@ -93,4 +95,4 @@ async def test_guide_maps_reference_data():
 @pytest.mark.parametrize("destination", [None, _destination(guide_content=None)])
 async def test_guide_not_found(destination):
     with pytest.raises(NotFoundError):
-        await guide_service.get_guide(_db(destination), DESTINATION_ID)
+        await guide_service.get_guide(_db(destination), DESTINATION_ID, ai_access=False)

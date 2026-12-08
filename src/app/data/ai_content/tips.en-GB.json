@@ -1,0 +1,65 @@
+{
+  "promptVersion": 2,
+  "kind": "tips",
+  "locale": "en-GB",
+  "translatedFrom": "fr",
+  "items": [
+    {
+      "destination": {
+        "city": "Dublin",
+        "country": "Irlande"
+      },
+      "mobilityType": "",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "payload": {
+        "daily": [
+          "Sign up at your university library on day one so you can borrow books for free.",
+          "Buy a Leap Card at a Luas station as soon as you arrive and you’ll be ready to travel the next day.",
+          "Visit Phoenix Park on Sunday morning to run or have a picnic at no cost.",
+          "Use Dublin Bikes for trips under 30 minutes to save on transport.",
+          "Grab a fish and chips from a small shop near St Stephen’s Green to taste the local fare.",
+          "Join the Student Union’s student nights to broaden your social network.",
+          "Explore Dublin’s city‑gate market on Saturday for fresh, local produce.",
+          "Listen to RTÉ radio on your journeys to get used to the Irish accent.",
+          "Learn to say ‘How’s the craic?’ to ask how someone’s doing in a typically Irish way.",
+          "Respect the ban on smoking in enclosed public spaces – it’s strictly enforced.",
+          "Take the 46A bus from the city centre to reach the campus quickly.",
+          "Adjust to driving on the left if you’re from a right‑hand traffic country – stay alert.",
+          "Check tram timetables on the official Transport for Ireland website before you set off.",
+          "Enjoy free concerts at the St Stephen’s Green Summer Festival each summer.",
+          "Use your student card for discounts at city‑centre cinemas.",
+          "Shop second‑hand at Dublin’s Vintage Market to save on clothes.",
+          "Always carry an umbrella – Irish weather changes quickly, even in summer.",
+          "When you enter a pub, wait to be invited to sit down before ordering.",
+          "Use An Post services to send mail without extra student fees.",
+          "Take part in language workshops run by the Irish Cultural Centre to improve your English.",
+          "Visit the Trinity College Library on Wednesday – entry is free for students.",
+          "Avoid speaking loudly on the DART – Irish passengers appreciate a quiet ride.",
+          "Take a moment to greet your building neighbours – Irish people are very sociable.",
+          "Use the free drink dispensers in university residences to save money."
+        ],
+        "saving": [
+          "Cook at home in your shared flat and shop at the Temple Bar market later in the day to catch the discounts.",
+          "Prefer a house‑share in Rathmines or Phibsborough where rents tend to be cheaper.",
+          "Use a Leap Card for buses, trams and trains – it lowers the cost of your daily journeys.",
+          "Take advantage of student discounts at museums such as the National Museum of Ireland or the Modern Art Gallery.",
+          "Open an Irish bank account to avoid currency‑conversion fees and withdraw cash for free.",
+          "Buy second‑hand books from campus bookshops or at student rummage sales.",
+          "Join the free nights run by the Student Union or university clubs.",
+          "Use Dublin Bikes for short trips to save on bus fares."
+        ],
+        "cultural": [
+          "Irish people are very welcoming – feel free to start a chat in a pub with a simple ‘How are you?’",
+          "You’ll often hear ‘Cheers’ raised with a glass – it’s the usual polite toast.",
+          "Tipping isn’t compulsory, but leaving around 5‑10 % in a restaurant is appreciated.",
+          "Learn a few Irish words like ‘Sláinte’ (cheers) to make a good impression.",
+          "Being on time matters, though a slight 5‑10‑minute delay is usually tolerated.",
+          "Talking about the weather is a safe topic – the Irish love to discuss the forecast.",
+          "Rugby and Gaelic football are hugely popular; attending a local match will help you meet locals.",
+          "In public transport, keep quiet or speak softly – it’s the courteous norm."
+        ]
+      }
+    }
+  ]
+}

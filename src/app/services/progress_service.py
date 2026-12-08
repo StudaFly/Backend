@@ -12,7 +12,7 @@ from src.app.models.mobility import Mobility
 from src.app.models.task import Task
 from src.app.schemas.progress import CategoryProgress, MobilityProgress
 from src.app.schemas.task import TaskRead
-from src.app.services import task_generation_service
+from src.app.services import task_generation_service, task_locale_service
 
 NEXT_TASKS_COUNT = 3
 
@@ -41,6 +41,7 @@ async def get_progress(
         .order_by(Task.deadline.asc().nulls_last(), Task.priority.asc())
     )
     tasks = list(tasks_result.scalars().all())
+    await task_locale_service.localize_tasks(db, mobility, tasks, locale)
     return compute_progress(mobility, tasks, today)
 
 

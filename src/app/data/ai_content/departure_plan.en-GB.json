@@ -1,0 +1,105 @@
+{
+  "promptVersion": 2,
+  "kind": "departure_plan",
+  "locale": "en-GB",
+  "translatedFrom": "fr",
+  "items": [
+    {
+      "destination": {
+        "city": "Dublin",
+        "country": "Irlande"
+      },
+      "mobilityType": "erasmus",
+      "provider": "ollama",
+      "model": "qwen3.6:35b",
+      "payload": {
+        "steps": [
+          {
+            "title": "Check your entry documents (passport, enrolment letter, insurance)",
+            "category": "admin",
+            "description": "Make sure your passport is valid for at least six months. Print out your Erasmus enrolment letter and European Health Insurance Card, then keep them in your hand luggage.",
+            "hours_before_departure": 48
+          },
+          {
+            "title": "Check visa or authorisation requirements for Ireland",
+            "category": "admin",
+            "description": "If you are not an EU citizen, check the Irish Immigration Service website or ask your university to find out whether you need a visa.",
+            "hours_before_departure": 36
+          },
+          {
+            "title": "Get ready with local cash and payment methods",
+            "category": "finance",
+            "description": "Grab a few euros for immediate expenses, but rely mainly on foreign-transaction-free bank cards and let your bank know you are travelling.",
+            "hours_before_departure": 30
+          },
+          {
+            "title": "Pack your main suitcase for the Irish weather",
+            "category": "practical",
+            "description": "Pack waterproof clothes, jumpers and toiletries in a dry bag, and leave some space for the souvenirs you will bring back.",
+            "hours_before_departure": 24
+          },
+          {
+            "title": "Prepare your hand luggage with documents and essentials",
+            "category": "practical",
+            "description": "Put your passport, enrolment letter, cash, phone, charger and a small first-aid kit in a backpack that you will keep with you at all times.",
+            "hours_before_departure": 18
+          },
+          {
+            "title": "Book your transport to the airport",
+            "category": "practical",
+            "description": "Check the train or bus timetables from your home to the airport, and buy your ticket online to skip the queues.",
+            "hours_before_departure": 12
+          },
+          {
+            "title": "Arrive at the airport and check in",
+            "category": "practical",
+            "description": "Head to the check-in desk, show your passport and enrolment letter, then drop off your checked luggage.",
+            "hours_before_departure": 6
+          },
+          {
+            "title": "Go through security and wait for boarding",
+            "category": "practical",
+            "description": "Keep your passport and papers within easy reach, and use the time to read up on the arrival instructions for Ireland.",
+            "hours_before_departure": 3
+          },
+          {
+            "title": "Board the plane and enjoy your flight to Dublin",
+            "category": "practical",
+            "description": "Settle in comfortably and keep your headphones and course book close at hand for the journey.",
+            "hours_before_departure": 0
+          },
+          {
+            "title": "Take the Aircoach bus from the airport to central Dublin",
+            "category": "practical",
+            "description": "Follow the Airport Express signs, buy your ticket on board or through the app, and expect the journey to take around half an hour.",
+            "hours_before_departure": 0
+          },
+          {
+            "title": "Buy a local SIM card or activate a European data plan",
+            "category": "finance",
+            "description": "In the city centre, pop into a mobile phone shop like Three or Vodafone to get a pay-as-you-go SIM, which is essential for online classes and browsing.",
+            "hours_before_departure": 0
+          },
+          {
+            "title": "Head to your student accommodation and collect the keys",
+            "category": "housing",
+            "description": "Take the bus or walk depending on the address, let your landlord or residence manager know you have arrived, and pick up your keys.",
+            "hours_before_departure": 0
+          },
+          {
+            "title": "Meet with the international office at your host university",
+            "category": "admin",
+            "description": "Show your enrolment letter and insurance details, then collect your student ID card and class timetable.",
+            "hours_before_departure": 0
+          },
+          {
+            "title": "Check if you need to register for an Irish health card (PPS)",
+            "category": "health",
+            "description": "Ask your university health service whether you need to get a Personal Public Service number or can simply use your European Health Insurance Card.",
+            "hours_before_departure": 0
+          }
+        ]
+      }
+    }
+  ]
+}

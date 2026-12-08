@@ -11,6 +11,7 @@ from pathlib import Path
 from src.app.services.ai.errors import AIError, AIInvalidOutput, AIRateLimited
 from src.app.services.ai.prompts.checklist import build_checklist_request
 from src.app.services.ai.providers import OpenAICompatProvider, RawCompletion
+from src.app.services.official_sources import sources_for
 
 RATE_LIMIT_RETRIES = 2
 RATE_LIMIT_DEFAULT_WAIT_S = 10.0
@@ -149,6 +150,7 @@ class BenchmarkCase:
     mobility_type: str
     locale: str
     run: int
+    country_code: str | None = None
 
 
 async def run_case(
@@ -158,7 +160,13 @@ async def run_case(
     *,
     sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
 ) -> BenchmarkRecord:
-    request = build_checklist_request(case.city, case.country, case.mobility_type, case.locale)
+    request = build_checklist_request(
+        case.city,
+        case.country,
+        case.mobility_type,
+        case.locale,
+        sources_for(case.country_code, case.mobility_type),
+    )
     raw: RawCompletion | None = None
     payload = None
     invalid_reason = None

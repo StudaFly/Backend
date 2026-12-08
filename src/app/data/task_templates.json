@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Parcours de base (mode dégradé, sans IA). days_before_departure > 0 : avant le départ ; < 0 : après l'arrivée. mobility_types absent = tous les types. zone absent = toutes les destinations. priority : 1 = haute, 2 = moyenne, 3 = basse. title et description : un texte par langue (en-GB, fr, es).",
+  "description": "Parcours de base (mode dégradé, sans IA). days_before_departure > 0 : avant le départ ; < 0 : après l'arrivée. mobility_types absent = tous les types. zone absent = toutes les destinations. priority : 1 = haute, 2 = moyenne, 3 = basse. title et description : un texte par langue (en-GB, fr, es). id : identifiant stable, gardé par les tâches pour changer de langue.",
   "zones": {
     "eu": [
       "Allemagne", "Autriche", "Belgique", "Bulgarie", "Chypre", "Croatie", "Danemark",
@@ -12,6 +12,7 @@
   },
   "tasks": [
     {
+      "id": "passport-validity",
       "title": {
         "en-GB": "Check your passport or ID card is valid",
         "fr": "Vérifier la validité du passeport ou de la carte d'identité",
@@ -27,6 +28,7 @@
       "days_before_departure": 150
     },
     {
+      "id": "visa-check",
       "title": {
         "en-GB": "Check whether you need a visa or residence permit",
         "fr": "Vérifier si un visa ou un titre de séjour est nécessaire",
@@ -43,6 +45,7 @@
       "zone": "non_eu"
     },
     {
+      "id": "visa-application",
       "title": {
         "en-GB": "Submit your visa application",
         "fr": "Déposer la demande de visa",
@@ -59,6 +62,7 @@
       "zone": "non_eu"
     },
     {
+      "id": "mobility-grants",
       "title": {
         "en-GB": "Look into mobility grants and funding",
         "fr": "Se renseigner sur les aides financières à la mobilité",
@@ -74,6 +78,7 @@
       "days_before_departure": 120
     },
     {
+      "id": "provisional-budget",
       "title": {
         "en-GB": "Draw up a provisional budget",
         "fr": "Établir un budget prévisionnel",
@@ -89,6 +94,7 @@
       "days_before_departure": 90
     },
     {
+      "id": "accommodation",
       "title": {
         "en-GB": "Find accommodation",
         "fr": "Trouver un logement",
@@ -104,6 +110,7 @@
       "days_before_departure": 90
     },
     {
+      "id": "health-check-up",
       "title": {
         "en-GB": "Get a health check-up and check your vaccinations",
         "fr": "Faire un bilan de santé et vérifier ses vaccins",
@@ -119,6 +126,7 @@
       "days_before_departure": 60
     },
     {
+      "id": "outbound-journey",
       "title": {
         "en-GB": "Book your outbound journey",
         "fr": "Réserver le transport aller",
@@ -134,6 +142,7 @@
       "days_before_departure": 60
     },
     {
+      "id": "health-insurance",
       "title": {
         "en-GB": "Take out health and repatriation insurance",
         "fr": "Souscrire une assurance santé et rapatriement",
@@ -149,6 +158,7 @@
       "days_before_departure": 45
     },
     {
+      "id": "ehic",
       "title": {
         "en-GB": "Apply for the European Health Insurance Card (EHIC)",
         "fr": "Demander la carte européenne d'assurance maladie (CEAM)",
@@ -165,6 +175,7 @@
       "zone": "eu"
     },
     {
+      "id": "first-nights",
       "title": {
         "en-GB": "Book somewhere to stay for the first few days",
         "fr": "Réserver un hébergement pour les premiers jours",
@@ -180,6 +191,7 @@
       "days_before_departure": 30
     },
     {
+      "id": "bank-payment-methods",
       "title": {
         "en-GB": "Tell your bank and check your payment methods",
         "fr": "Prévenir sa banque et vérifier ses moyens de paiement",
@@ -195,6 +207,7 @@
       "days_before_departure": 30
     },
     {
+      "id": "french-paperwork",
       "title": {
         "en-GB": "Update your paperwork in France",
         "fr": "Mettre à jour ses démarches administratives en France",
@@ -210,6 +223,7 @@
       "days_before_departure": 21
     },
     {
+      "id": "medication",
       "title": {
         "en-GB": "Plan your medication and prescriptions",
         "fr": "Prévoir ses traitements et ordonnances",
@@ -225,6 +239,7 @@
       "days_before_departure": 21
     },
     {
+      "id": "document-scans",
       "title": {
         "en-GB": "Scan your important documents",
         "fr": "Numériser ses documents importants",
@@ -240,6 +255,7 @@
       "days_before_departure": 14
     },
     {
+      "id": "phone-plan",
       "title": {
         "en-GB": "Choose a suitable phone plan",
         "fr": "Choisir un forfait téléphone adapté",
@@ -255,6 +271,7 @@
       "days_before_departure": 14
     },
     {
+      "id": "packing",
       "title": {
         "en-GB": "Pack your bags",
         "fr": "Préparer ses bagages",
@@ -270,6 +287,7 @@
       "days_before_departure": 3
     },
     {
+      "id": "arrival-formalities",
       "title": {
         "en-GB": "Complete the arrival formalities",
         "fr": "Accomplir les formalités d'arrivée",
@@ -285,6 +303,7 @@
       "days_before_departure": -7
     },
     {
+      "id": "local-bank-account",
       "title": {
         "en-GB": "Open a local bank account if needed",
         "fr": "Ouvrir un compte bancaire local si nécessaire",
@@ -300,6 +319,7 @@
       "days_before_departure": -14
     },
     {
+      "id": "learning-agreement",
       "title": {
         "en-GB": "Sign the Learning Agreement",
         "fr": "Signer le contrat pédagogique (Learning Agreement)",
@@ -316,6 +336,7 @@
       "mobility_types": ["erasmus"]
     },
     {
+      "id": "erasmus-grant-agreement",
       "title": {
         "en-GB": "Sign the Erasmus+ grant agreement",
         "fr": "Signer le contrat de mobilité Erasmus+",
@@ -332,6 +353,7 @@
       "mobility_types": ["erasmus"]
     },
     {
+      "id": "certificate-of-arrival",
       "title": {
         "en-GB": "Get your certificate of arrival signed",
         "fr": "Faire signer l'attestation d'arrivée",
@@ -348,6 +370,7 @@
       "mobility_types": ["erasmus", "semestre"]
     },
     {
+      "id": "course-choice",
       "title": {
         "en-GB": "Confirm your choice of courses with the host university",
         "fr": "Valider le choix de cours avec l'université d'accueil",
@@ -364,6 +387,7 @@
       "mobility_types": ["semestre"]
     },
     {
+      "id": "host-enrolment",
       "title": {
         "en-GB": "Enrol at the host university",
         "fr": "S'inscrire administrativement à l'université d'accueil",
@@ -380,6 +404,7 @@
       "mobility_types": ["semestre", "double_diplome"]
     },
     {
+      "id": "double-degree-agreement",
       "title": {
         "en-GB": "Confirm the double degree programme with both institutions",
         "fr": "Valider le programme de double diplôme avec les deux établissements",
@@ -396,6 +421,7 @@
       "mobility_types": ["double_diplome"]
     },
     {
+      "id": "credit-recognition",
       "title": {
         "en-GB": "Get your credit recognition approved",
         "fr": "Faire valider la reconnaissance des crédits",
@@ -412,6 +438,7 @@
       "mobility_types": ["double_diplome"]
     },
     {
+      "id": "internship-agreement",
       "title": {
         "en-GB": "Sign the internship agreement",
         "fr": "Signer la convention de stage",
@@ -428,6 +455,7 @@
       "mobility_types": ["stage"]
     },
     {
+      "id": "internship-allowance",
       "title": {
         "en-GB": "Clarify your internship allowance and conditions",
         "fr": "Clarifier la gratification et les conditions du stage",
@@ -444,6 +472,7 @@
       "mobility_types": ["stage"]
     },
     {
+      "id": "work-accident-cover",
       "title": {
         "en-GB": "Check your work accident cover during the internship",
         "fr": "Vérifier la couverture accident du travail pendant le stage",
@@ -460,6 +489,7 @@
       "mobility_types": ["stage"]
     },
     {
+      "id": "first-day-at-company",
       "title": {
         "en-GB": "Prepare your first day at the company",
         "fr": "Préparer son premier jour en entreprise",

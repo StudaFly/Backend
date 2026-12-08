@@ -68,7 +68,7 @@ def test_departure_is_noon_utc():
     ],
 )
 def test_due_at_is_the_departure_minus_the_hours(hours, expected):
-    [step] = schedule([_item(hours)], DEPARTURE)
+    [step] = schedule([_item(hours)], DEPARTURE, set())
 
     assert step.due_at == expected
     assert step.hours_before_departure == hours
@@ -78,9 +78,18 @@ def test_steps_are_sorted_by_due_time_and_keep_their_order_on_ties():
     steps = schedule(
         [_item(0, "Arrive"), _item(48, "First"), _item(24, "Pack"), _item(48, "Second")],
         DEPARTURE,
+        set(),
     )
 
     assert [step.title for step in steps] == ["First", "Second", "Pack", "Arrive"]
+
+
+def test_only_the_ticked_steps_are_checked():
+    first, second = _item(48, "First"), _item(24, "Second")
+
+    steps = schedule([first, second], DEPARTURE, {second.id, "9-00000000"})
+
+    assert [(step.title, step.checked) for step in steps] == [("First", False), ("Second", True)]
 
 
 def test_step_ids_are_deterministic():
@@ -116,3 +125,20 @@ def test_ai_items_keep_the_payload_and_get_stable_ids():
     assert first[2].title == "AI departure step 2"
     assert first[2].hours_before_departure == 38
     assert len({item.id for item in first}) == len(first)
+
+
+def test_translated_ai_items_take_their_ids_from_the_french_reference():
+    french = DeparturePlanPayload.model_validate(departure_plan_data("IA"))
+    english = DeparturePlanPayload.model_validate(departure_plan_data("EN"))
+
+    translated = ai_items(english, french)
+
+    assert [item.id for item in translated] == [item.id for item in ai_items(french)]
+    assert translated[0].title == "EN departure step 0"
+
+
+def test_ai_items_keep_their_own_ids_when_the_reference_does_not_match():
+    french = DeparturePlanPayload.model_validate(departure_plan_data("IA", count=8))
+    english = DeparturePlanPayload.model_validate(departure_plan_data("EN"))
+
+    assert ai_items(english, french) == ai_items(english)

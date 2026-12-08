@@ -7,12 +7,13 @@ from src.app.services.ai.prompts.checklist import (
     CHECKLIST_PROMPT_VERSION,
     build_checklist_request,
 )
-from src.app.services.ai.prompts.common import country_in_english
+from src.app.services.ai.prompts.common import STUDENT_CONTEXT, country_in_english
 from src.app.services.ai.schemas import ChecklistPayload
+from src.app.services.official_sources import sources_for
 
 
 def test_prompt_version():
-    assert CHECKLIST_PROMPT_VERSION == 1
+    assert CHECKLIST_PROMPT_VERSION == 2
 
 
 @pytest.mark.parametrize(
@@ -63,8 +64,33 @@ def test_only_destination_type_and_language_are_sent():
     request = build_checklist_request("Lisbonne", "Portugal", "erasmus", "fr")
 
     lines = [line for line in request.user.splitlines() if line.strip()]
-    assert len(lines) == 4
-    assert lines[-1] == "Write the preparation checklist for this student."
+    assert lines == [
+        STUDENT_CONTEXT,
+        "Destination city: Lisbonne (the name may be written in French)",
+        "Destination country: Portugal",
+        "Mobility: Erasmus exchange",
+        "Official sources you may cite: none. Leave every source_ids list empty.",
+        "Write the preparation checklist for this student.",
+    ]
+
+
+def test_the_official_sources_are_listed_by_id_without_their_address():
+    sources = sources_for("PT", "erasmus")
+
+    request = build_checklist_request("Lisbonne", "Portugal", "erasmus", "fr", sources)
+
+    assert "Official sources you may cite (id: what the page covers):" in request.user
+    for source in sources:
+        assert f"- {source.id}: {source.about}" in request.user
+    assert "http" not in request.user
+    assert "source_ids" in request.system
+
+
+def test_the_example_cites_a_source_of_the_library():
+    request = build_checklist_request("Lisbonne", "Portugal", "erasmus", "en-GB")
+
+    assert '"source_ids": ["fr-passport"]' in request.system
+    assert "fr-passport" in {source.id for source in sources_for("PT", "erasmus")}
 
 
 @pytest.mark.parametrize(

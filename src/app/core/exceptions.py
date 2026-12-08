@@ -55,6 +55,15 @@ class ForbiddenError(StudaFlyException):
         )
 
 
+class PremiumRequiredError(StudaFlyException):
+    def __init__(self, message: str = "Premium subscription required"):
+        super().__init__(
+            message=message,
+            code="PREMIUM_REQUIRED",
+            status_code=status.HTTP_403_FORBIDDEN,
+        )
+
+
 class ConflictError(StudaFlyException):
     def __init__(self, message: str, code: str = "CONFLICT"):
         super().__init__(

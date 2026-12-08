@@ -3,13 +3,13 @@ from uuid import UUID
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.app.core.dependencies import get_current_user
+from src.app.core.dependencies import get_current_user, require_premium
 from src.app.core.locale import get_request_locale
 from src.app.db.session import get_db
 from src.app.models.user import User
 from src.app.schemas.common import ResponseBase
-from src.app.schemas.task import TaskCreate, TaskRead, TaskUpdate
-from src.app.services import checklist_service
+from src.app.schemas.task import ChecklistUpgrade, TaskCreate, TaskRead, TaskUpdate
+from src.app.services import checklist_service, task_generation_service
 
 mobility_router = APIRouter()
 
@@ -42,6 +42,21 @@ async def create_task(
         db, user_id=current_user.id, mobility_id=mobility_id, payload=payload
     )
     return ResponseBase(data=task, message="Task created successfully")
+
+
+@mobility_router.post(
+    "/{mobility_id}/tasks/ai-upgrade", response_model=ResponseBase[ChecklistUpgrade]
+)
+async def upgrade_to_ai_checklist(
+    mobility_id: UUID,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(require_premium),
+    locale: str = Depends(get_request_locale),
+) -> ResponseBase[ChecklistUpgrade]:
+    result = await task_generation_service.upgrade_to_ai_checklist(
+        db, user_id=current_user.id, mobility_id=mobility_id, locale=locale
+    )
+    return ResponseBase(data=result, message="OK")
 
 
 @task_router.patch("/tasks/{task_id}", response_model=ResponseBase[TaskRead])

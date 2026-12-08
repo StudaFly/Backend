@@ -39,6 +39,7 @@ def _make_task_orm(user_id=USER_ID):
         deadline=date(2025, 3, 22),
         is_completed=False,
         priority=2,
+        content_ref=None,
         mobility=_make_mobility(user_id=user_id),
     )
 

@@ -1,0 +1,236 @@
+{
+  "promptVersion": 2,
+  "kind": "checklist",
+  "locale": "es",
+  "translatedFrom": "fr",
+  "items": [
+    {
+      "destination": {
+        "city": "Dublin",
+        "country": "Irlande"
+      },
+      "mobilityType": "erasmus",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "payload": {
+        "tasks": [
+          {
+            "title": "Comprueba la validez de tu pasaporte o de tu documento de identidad",
+            "category": "admin",
+            "priority": 1,
+            "source_ids": [
+              "fr-passport"
+            ],
+            "description": "Irlanda exige un documento de identidad válido durante toda tu estancia. Revisa la fecha de caducidad de tu pasaporte o de tu DNI y, si es necesario, pide cita en el ayuntamiento con foto de identidad y justificante de domicilio. Comprueba los requisitos exactos en la página del servicio de pasaportes francés.",
+            "days_before_departure": 120
+          },
+          {
+            "title": "Obtén un visado si tu nacionalidad lo requiere",
+            "category": "admin",
+            "priority": 1,
+            "source_ids": [
+              "ie-travel-advice"
+            ],
+            "description": "Si no eres ciudadano de la UE, deberás solicitar un visado de corta duración. Reúne tu pasaporte, la carta de aceptación, el certificado de seguro y el formulario del consulado irlandés, y entrega el expediente en el consulado de París. Comprueba los criterios de visado en la página del consulado irlandés o del consejo de viajes francés.",
+            "days_before_departure": 120
+          },
+          {
+            "title": "Inscríbete en el registro de franceses en el extranjero",
+            "category": "admin",
+            "priority": 2,
+            "source_ids": [
+              "fr-consular-register"
+            ],
+            "description": "Para estar informado en caso de emergencia, regístrate en el consulado de Dublín mediante el formulario online del consulado francés. Necesitarás tu pasaporte, tu dirección irlandesa y tu correo electrónico. La confirmación de la inscripción se realiza en la página del consulado.",
+            "days_before_departure": 60
+          },
+          {
+            "title": "Declara tu estancia en el servicio Ariane",
+            "category": "admin",
+            "priority": 2,
+            "source_ids": [
+              "fr-ariane"
+            ],
+            "description": "El servicio Ariane te permite recibir alertas de seguridad y seguir tu itinerario. Accede a tu cuenta Ariane, indica las fechas, la ciudad y el motivo de estudios, y confirma. Consulta la guía Ariane para saber qué campos son obligatorios.",
+            "days_before_departure": 60
+          },
+          {
+            "title": "Finaliza el Acuerdo de Aprendizaje Erasmus con tu universidad",
+            "category": "admin",
+            "priority": 1,
+            "source_ids": [
+              "fr-erasmus",
+              "fr-erasmus-agency"
+            ],
+            "description": "Rellena el Acuerdo de Aprendizaje en línea, haz que lo firmen tu tutor en Francia y el coordinador irlandés. Envía el PDF a la oficina de movilidad de tu universidad. Comprueba los requisitos de validación en la página de la Agencia Nacional Erasmus.",
+            "days_before_departure": 90
+          },
+          {
+            "title": "Presenta tu solicitud de beca Erasmus a través de la Agencia Nacional",
+            "category": "admin",
+            "priority": 1,
+            "source_ids": [
+              "fr-erasmus-agency",
+              "eu-erasmus-plus"
+            ],
+            "description": "Accede al portal de la Agencia Erasmus, completa el formulario de solicitud de movilidad y adjunta el convenio de prácticas o el certificado de notas. Envía todo antes de la fecha límite indicada. Consulta la guía de la beca en la página de la agencia.",
+            "days_before_departure": 90
+          },
+          {
+            "title": "Comprueba tu elegibilidad a las ayudas francesas para el extranjero",
+            "category": "admin",
+            "priority": 2,
+            "source_ids": [
+              "fr-grants-abroad",
+              "fr-student-services"
+            ],
+            "description": "Accede al portal de los servicios estudiantiles para verificar los criterios de la beca y el programa de movilidad. Si cumples los requisitos, prepara los documentos justificativos (certificados de notas, certificado de recursos). Consulta las fichas de ayuda en la página de los servicios estudiantiles.",
+            "days_before_departure": 90
+          },
+          {
+            "title": "Abre una cuenta bancaria en Irlanda o prepara los documentos",
+            "category": "finance",
+            "priority": 2,
+            "source_ids": [
+              "eu-bank-account"
+            ],
+            "description": "Infórmate sobre los requisitos para abrir una cuenta básica (documento de identidad, dirección irlandesa, justificante de ingresos). Puedes iniciar el trámite en línea o pedir cita en una entidad bancaria al llegar. Comprueba los requisitos en la página del banco o en la guía de la UE sobre cuentas bancarias.",
+            "days_before_departure": 30
+          },
+          {
+            "title": "Elige una oferta móvil adecuada para Irlanda",
+            "category": "finance",
+            "priority": 3,
+            "source_ids": [
+              "eu-roaming"
+            ],
+            "description": "Compara los planes de roaming de tu operador francés con las ofertas locales irlandesas. Suscríbete a una tarjeta SIM o activa el roaming antes de partir. Consulta las normas de roaming de la UE sobre la duración de la estancia y las tarifas.",
+            "days_before_departure": 30
+          },
+          {
+            "title": "Busca y reserva tu alojamiento en Dublín",
+            "category": "housing",
+            "priority": 1,
+            "source_ids": [
+              "ie-study",
+              "ie-third-level"
+            ],
+            "description": "Utiliza las plataformas universitarias o los sitios de pisos compartidos para encontrar un apartamento o una residencia. Contacta al propietario, firma el contrato y solicita un certificado de alojamiento. Guarda el contrato para los trámites de visado y residencia.",
+            "days_before_departure": 90
+          },
+          {
+            "title": "Firma el contrato y prepara los documentos de llegada",
+            "category": "housing",
+            "priority": 1,
+            "source_ids": [],
+            "description": "Una vez elegido el alojamiento, firma el contrato de alquiler, paga la fianza (si procede) y obtén el certificado de alojamiento. Necesitarás tu pasaporte, la prueba de recursos y el acuerdo Erasmus. Guarda estos documentos en una carpeta digital.",
+            "days_before_departure": 60
+          },
+          {
+            "title": "Registra tu dirección ante las autoridades irlandesas",
+            "category": "housing",
+            "priority": 2,
+            "source_ids": [
+              "ie-eu-residence"
+            ],
+            "description": "En los tres meses siguientes a tu llegada, acude a la oficina de inmigración (INIS) con tu pasaporte, contrato de alquiler y matrícula universitaria para obtener el certificado de residencia. Comprueba los documentos requeridos en la página oficial irlandesa.",
+            "days_before_departure": 0
+          },
+          {
+            "title": "Obtén tu Tarjeta Sanitaria Europea (TSE)",
+            "category": "health",
+            "priority": 1,
+            "source_ids": [
+              "fr-ameli-study-abroad",
+              "eu-health-cover"
+            ],
+            "description": "Accede a tu cuenta Ameli, solicita la TSE e indica tu estancia en Irlanda. Imprime la tarjeta y guárdala con tus documentos de viaje. Comprueba las condiciones de uso en Irlanda en la página de la Seguridad Social europea.",
+            "days_before_departure": 30
+          },
+          {
+            "title": "Comprueba la cobertura de la seguridad social francesa",
+            "category": "health",
+            "priority": 2,
+            "source_ids": [
+              "fr-cleiss"
+            ],
+            "description": "Confirma que tu afiliación a la seguridad social francesa sigue activa durante tu intercambio. Consulta el portal del servicio público o contacta a la CPAM para saber si debes declarar tu estancia. La información está detallada en la página del servicio de salud francés.",
+            "days_before_departure": 30
+          },
+          {
+            "title": "Contrata un seguro de salud complementario si es necesario",
+            "category": "health",
+            "priority": 2,
+            "source_ids": [
+              "ie-third-level"
+            ],
+            "description": "Algunas universidades irlandesas exigen un seguro de salud estudiantil. Compara las ofertas estudiantiles o la mutua francesa que cubra Irlanda, y contrata antes de partir. Comprueba los requisitos de tu institución de acogida.",
+            "days_before_departure": 30
+          },
+          {
+            "title": "Realiza un control médico si el programa lo exige",
+            "category": "health",
+            "priority": 3,
+            "source_ids": [],
+            "description": "Si tu Acuerdo Erasmus menciona un examen médico, pide cita con tu médico, realiza las vacunas requeridas y obtén el certificado. Envía el documento a la oficina de movilidad. Consulta la guía del programa para conocer los requisitos sanitarios.",
+            "days_before_departure": 30
+          },
+          {
+            "title": "Solicita tu número PPS (Personal Public Service) en Irlanda",
+            "category": "practical",
+            "priority": 2,
+            "source_ids": [],
+            "description": "El número PPS es útil para trabajar, abrir una cuenta o acceder a los servicios públicos. Acude a la oficina de Integración Social con tu pasaporte, contrato de alquiler y un justificante de matrícula universitaria. Comprueba los documentos requeridos en la página del servicio público irlandés.",
+            "days_before_departure": 14
+          },
+          {
+            "title": "Comprueba el reconocimiento de tu permiso de conducir francés",
+            "category": "practical",
+            "priority": 3,
+            "source_ids": [
+              "eu-driving-licence"
+            ],
+            "description": "En Irlanda, tu permiso francés es válido durante tu estancia de estudios. Consulta la página del Ministerio de Transportes irlandés para saber si debes cambiarlo después de seis meses. No necesitas ningún formulario antes de partir.",
+            "days_before_departure": 14
+          },
+          {
+            "title": "Prepara los documentos de llegada para el control en el aeropuerto",
+            "category": "practical",
+            "priority": 2,
+            "source_ids": [],
+            "description": "Imprime tu certificado de matrícula, contrato de alquiler, tu TSE y tu visado (si procede). Guarda estos papeles en una carpeta accesible para mostrarlos a las autoridades al llegar. Comprueba la lista de documentos requeridos en la página del consulado irlandés.",
+            "days_before_departure": 7
+          },
+          {
+            "title": "Planifica tu transporte del aeropuerto a tu alojamiento",
+            "category": "practical",
+            "priority": 3,
+            "source_ids": [],
+            "description": "Reserva con antelación un billete de Aircoach, un taxi o un servicio de coche compartido para el trayecto entre el aeropuerto de Dublín y tu dirección. Consulta horarios y tarifas en la página del transporte público irlandés. Anota la dirección exacta y el número de teléfono del conductor.",
+            "days_before_departure": 7
+          },
+          {
+            "title": "Inscríbete en la biblioteca de tu universidad de acogida",
+            "category": "practical",
+            "priority": 3,
+            "source_ids": [
+              "ie-study"
+            ],
+            "description": "Una vez en el campus, acude al servicio de biblioteca con tu carné de estudiante y un documento de identidad. Solicita la tarjeta de lector para acceder a los recursos. Los detalles de la inscripción están en la página de la universidad irlandesa.",
+            "days_before_departure": 0
+          },
+          {
+            "title": "Actualiza tu CV y prepara los documentos para una posible práctica",
+            "category": "practical",
+            "priority": 3,
+            "source_ids": [
+              "eu-erasmus-plus"
+            ],
+            "description": "Si tu Erasmus incluye una práctica, prepara tu CV en inglés, tu carta de motivación y tus referencias. Envíalos al coordinador de prácticas irlandés para su validación. Consulta los requisitos de tu programa en el portal Erasmus.",
+            "days_before_departure": 30
+          }
+        ]
+      }
+    }
+  ]
+}

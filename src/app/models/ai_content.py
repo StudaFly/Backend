@@ -36,6 +36,12 @@ class AIContent(Base):
         String(50), nullable=False, default="", server_default=""
     )
     locale: Mapped[str] = mapped_column(String(10), nullable=False)
+    source_id: Mapped[uuid.UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("ai_content.id", ondelete="CASCADE"),
+        nullable=True,
+        index=True,
+    )
     prompt_version: Mapped[int] = mapped_column(Integer, nullable=False)
     payload: Mapped[dict] = mapped_column(JSONB, nullable=False)
     provider: Mapped[str] = mapped_column(String(50), nullable=False)

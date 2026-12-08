@@ -1,11 +1,13 @@
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 Category = Literal["admin", "finance", "housing", "health", "practical"]
 Title = Annotated[str, Field(min_length=1, max_length=120)]
 Description = Annotated[str, Field(min_length=1, max_length=400)]
 Tip = Annotated[str, Field(min_length=1, max_length=220)]
+TaskDescription = Annotated[str, Field(min_length=1, max_length=600)]
+SourceId = Annotated[str, Field(min_length=1, max_length=60)]
 
 
 class ContentModel(BaseModel):
@@ -14,10 +16,16 @@ class ContentModel(BaseModel):
 
 class ChecklistTask(ContentModel):
     title: Title
-    description: Description
+    description: TaskDescription
     category: Category
     priority: int = Field(ge=1, le=3)
     days_before_departure: int = Field(ge=0, le=365)
+    source_ids: list[SourceId] = Field(default_factory=list, max_length=3)
+
+    @field_validator("source_ids")
+    @classmethod
+    def _unique_ids(cls, value: list[str]) -> list[str]:
+        return list(dict.fromkeys(value))
 
 
 class ChecklistPayload(ContentModel):

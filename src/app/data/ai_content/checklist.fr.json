@@ -1,0 +1,235 @@
+{
+  "promptVersion": 2,
+  "kind": "checklist",
+  "locale": "fr",
+  "items": [
+    {
+      "destination": {
+        "city": "Dublin",
+        "country": "Irlande"
+      },
+      "mobilityType": "erasmus",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "payload": {
+        "tasks": [
+          {
+            "title": "Vérifier la validité de ton passeport ou de ta carte d’identité",
+            "category": "admin",
+            "priority": 1,
+            "source_ids": [
+              "fr-passport"
+            ],
+            "description": "L’Irlande exige un document d’identité valable pendant tout ton séjour. Consulte la date d’expiration de ton passeport ou de ta carte nationale et, si besoin, prends rendez‑vous à la mairie avec photo d’identité et justificatif de domicile. Vérifie les exigences exactes sur le site du service passeport français.",
+            "days_before_departure": 120
+          },
+          {
+            "title": "Obtenir un visa si ta nationalité le requiert",
+            "category": "admin",
+            "priority": 1,
+            "source_ids": [
+              "ie-travel-advice"
+            ],
+            "description": "Si tu n’es pas citoyen de l’UE, il faut demander un visa de court séjour. Rassemble ton passeport, la lettre d’acceptation, l’attestation d’assurance et le formulaire du consulat irlandais, puis dépose le dossier au consulat à Paris. Vérifie les critères de visa sur le site du consulat irlandais ou le conseil de voyage français.",
+            "days_before_departure": 120
+          },
+          {
+            "title": "S’inscrire au registre des Français à l’étranger",
+            "category": "admin",
+            "priority": 2,
+            "source_ids": [
+              "fr-consular-register"
+            ],
+            "description": "Pour être informé en cas d’urgence, inscris‑toi auprès du consulat de Dublin via le formulaire en ligne du consulat français. Tu auras besoin de ton passeport, ton adresse irlandaise et ton email. La confirmation d’inscription se fait sur le site du consulat.",
+            "days_before_departure": 60
+          },
+          {
+            "title": "Déclarer ton séjour sur le service Ariane",
+            "category": "admin",
+            "priority": 2,
+            "source_ids": [
+              "fr-ariane"
+            ],
+            "description": "Le service Ariane te permet de recevoir les alertes de sécurité et de suivre ton itinéraire. Connecte‑toi à ton compte Ariane, indique les dates, la ville et le motif d’études, puis valide. Consulte le guide Ariane pour les champs obligatoires.",
+            "days_before_departure": 60
+          },
+          {
+            "title": "Finaliser l’accord d’apprentissage Erasmus avec ton université",
+            "category": "admin",
+            "priority": 1,
+            "source_ids": [
+              "fr-erasmus",
+              "fr-erasmus-agency"
+            ],
+            "description": "Remplis le Learning Agreement en ligne, fais‑le signer par ton tuteur en France et par le coordinateur irlandais. Envoie le PDF au bureau des mobilités de ton université. Vérifie les exigences de validation sur le site de l’agence nationale Erasmus.",
+            "days_before_departure": 90
+          },
+          {
+            "title": "Déposer ta demande de bourse Erasmus via l’agence nationale",
+            "category": "admin",
+            "priority": 1,
+            "source_ids": [
+              "fr-erasmus-agency",
+              "eu-erasmus-plus"
+            ],
+            "description": "Connecte‑toi au portail de l’agence Erasmus, remplis le formulaire de demande de mobilité et joins la convention de stage ou le relevé de notes. Envoie le tout avant la date limite indiquée. Consulte le guide de la bourse sur le site de l’agence.",
+            "days_before_departure": 90
+          },
+          {
+            "title": "Vérifier ton éligibilité aux aides françaises pour l’étranger",
+            "category": "admin",
+            "priority": 2,
+            "source_ids": [
+              "fr-grants-abroad",
+              "fr-student-services"
+            ],
+            "description": "Connecte‑toi au portail des services étudiants pour vérifier les critères de la bourse sur moyens et le dispositif de mobilité. Si tu remplis les conditions, prépare les pièces justificatives (relevés de notes, attestation de ressources). Consulte les fiches d’aide sur le site des services étudiants.",
+            "days_before_departure": 90
+          },
+          {
+            "title": "Ouvrir un compte bancaire en Irlande ou préparer les documents",
+            "category": "finance",
+            "priority": 2,
+            "source_ids": [
+              "eu-bank-account"
+            ],
+            "description": "Renseigne‑toi sur les conditions d’ouverture d’un compte basique (pièce d’identité, adresse irlandaise, justificatif de revenus). Tu peux commencer la démarche en ligne ou prendre rendez‑vous dans une banque dès ton arrivée. Vérifie les exigences sur le site de la banque ou le guide UE sur les comptes bancaires.",
+            "days_before_departure": 30
+          },
+          {
+            "title": "Choisir une offre mobile adaptée à l’Irlande",
+            "category": "finance",
+            "priority": 3,
+            "source_ids": [
+              "eu-roaming"
+            ],
+            "description": "Compare les forfaits roaming de ton opérateur français et les offres locales irlandaises. Souscris à une carte SIM ou active le roaming avant le départ. Consulte les règles de roaming de l’UE pour les durées de séjour et les tarifs.",
+            "days_before_departure": 30
+          },
+          {
+            "title": "Rechercher et réserver ton logement à Dublin",
+            "category": "housing",
+            "priority": 1,
+            "source_ids": [
+              "ie-study",
+              "ie-third-level"
+            ],
+            "description": "Utilise les plateformes universitaires ou les sites de colocation pour identifier un appartement ou une résidence. Contacte le propriétaire, signe le bail et demande une attestation d’hébergement. Conserve le contrat pour les démarches de visa et de résidence.",
+            "days_before_departure": 90
+          },
+          {
+            "title": "Signer le bail et préparer les documents d’arrivée",
+            "category": "housing",
+            "priority": 1,
+            "source_ids": [],
+            "description": "Après avoir choisi le logement, signe le contrat de location, paie le dépôt (si requis) et récupère l’attestation d’hébergement. Tu auras besoin de ton passeport, de la preuve de ressources et de l’accord Erasmus. Garde ces documents dans un dossier numérique.",
+            "days_before_departure": 60
+          },
+          {
+            "title": "Enregistrer ton adresse auprès des autorités irlandaises",
+            "category": "housing",
+            "priority": 2,
+            "source_ids": [
+              "ie-eu-residence"
+            ],
+            "description": "Dans les trois mois suivant ton arrivée, rends‑toi au bureau de l’immigration (INIS) avec ton passeport, ton contrat de location et ton inscription universitaire pour obtenir le certificat de résidence. Vérifie les pièces à fournir sur le site officiel irlandais.",
+            "days_before_departure": 0
+          },
+          {
+            "title": "Obtenir ta Carte Européenne d’Assurance Maladie (CEAM)",
+            "category": "health",
+            "priority": 1,
+            "source_ids": [
+              "fr-ameli-study-abroad",
+              "eu-health-cover"
+            ],
+            "description": "Connecte‑toi à ton compte Ameli, demande la CEAM et indique ton séjour en Irlande. Imprime la carte et garde‑la avec tes documents de voyage. Vérifie les modalités d’utilisation en Irlande sur le site de l’Assurance Maladie européenne.",
+            "days_before_departure": 30
+          },
+          {
+            "title": "Vérifier la prise en charge de la sécurité sociale française",
+            "category": "health",
+            "priority": 2,
+            "source_ids": [
+              "fr-cleiss"
+            ],
+            "description": "Confirme que ton affiliation à la Sécurité sociale française reste active pendant ton échange. Consulte le portail du service public ou contacte la CPAM pour savoir si tu dois déclarer ton séjour. Les informations sont détaillées sur le site du service santé français.",
+            "days_before_departure": 30
+          },
+          {
+            "title": "Souscrire une assurance santé complémentaire si nécessaire",
+            "category": "health",
+            "priority": 2,
+            "source_ids": [
+              "ie-third-level"
+            ],
+            "description": "Certaines universités irlandaises demandent une assurance santé étudiante. Compare les offres étudiantes ou la mutuelle française qui couvre l’Irlande, puis souscris avant le départ. Vérifie les exigences de ton établissement d’accueil.",
+            "days_before_departure": 30
+          },
+          {
+            "title": "Faire un contrôle médical si le programme l’exige",
+            "category": "health",
+            "priority": 3,
+            "source_ids": [],
+            "description": "Si ton accord Erasmus mentionne un examen de santé, prends rendez‑vous chez ton médecin, fais les vaccins requis et récupère le certificat. Envoie le document à ton bureau des mobilités. Consulte le guide du programme pour les exigences sanitaires.",
+            "days_before_departure": 30
+          },
+          {
+            "title": "Demander ton numéro PPS (Personal Public Service) en Irlande",
+            "category": "practical",
+            "priority": 2,
+            "source_ids": [],
+            "description": "Le numéro PPS est utile pour travailler, ouvrir un compte ou accéder aux services publics. Rends‑toi au bureau de l’Intégration sociale avec ton passeport, ton contrat de location et une preuve d’inscription universitaire. Vérifie les pièces à fournir sur le site du service public irlandais.",
+            "days_before_departure": 14
+          },
+          {
+            "title": "Vérifier la reconnaissance de ton permis de conduire français",
+            "category": "practical",
+            "priority": 3,
+            "source_ids": [
+              "eu-driving-licence"
+            ],
+            "description": "En Irlande, ton permis français est valable pendant ton séjour d’études. Consulte le site du ministère des Transports irlandais pour savoir si tu dois l’échanger après six mois. Aucun formulaire n’est nécessaire avant le départ.",
+            "days_before_departure": 14
+          },
+          {
+            "title": "Préparer les documents d’arrivée pour le contrôle à l’aéroport",
+            "category": "practical",
+            "priority": 2,
+            "source_ids": [],
+            "description": "Imprime ton attestation d’inscription, ton contrat de location, ta CEAM et ton visa (si applicable). Garde ces papiers dans un dossier accessible pour les présenter aux autorités à l’arrivée. Vérifie la liste des documents requis sur le site du consulat irlandais.",
+            "days_before_departure": 7
+          },
+          {
+            "title": "Planifier ton transport de l’aéroport à ton logement",
+            "category": "practical",
+            "priority": 3,
+            "source_ids": [],
+            "description": "Réserve à l’avance un ticket Aircoach, un taxi ou un service de covoiturage pour le trajet entre l’aéroport de Dublin et ton adresse. Consulte les horaires et les tarifs sur le site de transport public irlandais. Note l’adresse exacte et le numéro de téléphone du conducteur.",
+            "days_before_departure": 7
+          },
+          {
+            "title": "S’inscrire à la bibliothèque de ton université d’accueil",
+            "category": "practical",
+            "priority": 3,
+            "source_ids": [
+              "ie-study"
+            ],
+            "description": "Une fois sur le campus, rends‑toi au service de la bibliothèque avec ta carte d’étudiant et une pièce d’identité. Demande la carte de lecteur pour accéder aux ressources. Les modalités d’inscription sont détaillées sur le site de l’université irlandaise.",
+            "days_before_departure": 0
+          },
+          {
+            "title": "Mettre à jour ton CV et préparer les documents de stage éventuel",
+            "category": "practical",
+            "priority": 3,
+            "source_ids": [
+              "eu-erasmus-plus"
+            ],
+            "description": "Si ton Erasmus inclut un stage, prépare ton CV en anglais, ta lettre de motivation et les références. Envoie‑les au coordinateur de stage irlandais pour validation. Consulte les exigences de ton programme sur le portail Erasmus.",
+            "days_before_departure": 30
+          }
+        ]
+      }
+    }
+  ]
+}

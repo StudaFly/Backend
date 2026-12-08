@@ -34,6 +34,8 @@ from src.app.services.ai_content_tools import (
     import_content,
     pregenerate,
 )
+from src.app.services.link_check import check_links, format_report
+from src.app.services.official_sources import load_library
 
 
 async def _with_sessions(action: Callable[[async_sessionmaker[AsyncSession]], Awaitable]):
@@ -145,11 +147,13 @@ def _benchmark_providers(names: list[str]) -> list[OpenAICompatProvider]:
     return providers
 
 
-async def _benchmark_destinations(db: AsyncSession, count: int) -> list[tuple[str, str]]:
+async def _benchmark_destinations(
+    db: AsyncSession, count: int
+) -> list[tuple[str, str, str | None]]:
     rows = await db.scalars(
         select(Destination).order_by(Destination.country, Destination.city).limit(count)
     )
-    return [(d.city, country_in_english(d.country, d.country_code)) for d in rows]
+    return [(d.city, country_in_english(d.country, d.country_code), d.country_code) for d in rows]
 
 
 def run_ai_benchmark(args: argparse.Namespace) -> None:
@@ -160,8 +164,8 @@ def run_ai_benchmark(args: argparse.Namespace) -> None:
     if not destinations:
         sys.exit("Error: the destinations table is empty (run `make seed`)")
     cases = [
-        BenchmarkCase(city, country, mobility_type, locale, run)
-        for city, country in destinations
+        BenchmarkCase(city, country, mobility_type, locale, run, country_code)
+        for city, country, country_code in destinations
         for mobility_type in args.types
         for locale in args.locales
         for run in range(1, args.runs + 1)
@@ -209,6 +213,7 @@ def run_ai_pregenerate(args: argparse.Namespace) -> None:
     if args.dry_run:
         print(f"planned: {report.planned}")
     print(f"generated: {report.generated}")
+    print(f"translated: {report.translated}")
     print(f"skipped: {report.skipped}")
     print(f"failed: {report.failed}")
     print(f"duration: {report.duration_s:.1f} s")
@@ -235,6 +240,23 @@ def run_ai_import(args: argparse.Namespace) -> None:
     print(f"imported: {report.imported}")
     print(f"skipped: {report.skipped}")
     print(f"invalid: {report.invalid}")
+    print(f"untranslated: {report.untranslated}")
+
+
+def run_ai_check_links(args: argparse.Namespace) -> None:
+    sources = load_library().sources
+    if args.only:
+        unknown = set(args.only) - {source.id for source in sources}
+        if unknown:
+            sys.exit(f"Error: unknown source ids: {', '.join(sorted(unknown))}")
+        sources = tuple(source for source in sources if source.id in args.only)
+    statuses = asyncio.run(
+        check_links(sources, concurrency=args.concurrency, timeout_s=args.timeout)
+    )
+    for line in format_report(statuses):
+        print(line)
+    if any(status.outcome == "broken" for status in statuses):
+        sys.exit(1)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -277,7 +299,8 @@ def build_parser() -> argparse.ArgumentParser:
     kinds = _csv(tuple(KINDS))
     locales = _csv(SUPPORTED_LOCALES)
     generate = commands.add_parser(
-        "ai-pregenerate", help="Generate and store the missing AI content (real API calls)"
+        "ai-pregenerate",
+        help="Generate the missing AI content in French, then translate it (real API calls)",
     )
     generate.add_argument("--kinds", type=kinds, default=",".join(KINDS))
     generate.add_argument("--locales", type=locales, default=",".join(SUPPORTED_LOCALES))
@@ -298,7 +321,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     generate.add_argument("--concurrency", type=_positive_int, default=1)
     generate.add_argument("--max", type=_positive_int)
-    generate.add_argument("--force", action="store_true", help="Regenerate existing content")
+    generate.add_argument(
+        "--force", action="store_true", help="Regenerate and retranslate existing content"
+    )
     generate.add_argument("--dry-run", action="store_true", help="List the work, call nothing")
 
     export = commands.add_parser("ai-export", help="Write the stored AI content to JSON files")
@@ -311,6 +336,13 @@ def build_parser() -> argparse.ArgumentParser:
     load.add_argument(
         "--keep-existing", action="store_true", help="Do not overwrite content already stored"
     )
+
+    links = commands.add_parser(
+        "ai-check-links", help="Open every official source link and report the broken ones"
+    )
+    links.add_argument("--only", action="append", help="Source id to check (repeatable)")
+    links.add_argument("--concurrency", type=_positive_int, default=6)
+    links.add_argument("--timeout", type=_positive_int, default=20)
     return parser
 
 
@@ -336,6 +368,8 @@ def main(argv: list[str] | None = None) -> None:
             run_ai_export(args)
         elif args.command == "ai-import":
             run_ai_import(args)
+        elif args.command == "ai-check-links":
+            run_ai_check_links(args)
         else:
             run_maintenance("contracts", "invitations", "accounts", "audit", "reminders")
     except StudaFlyException as exc:

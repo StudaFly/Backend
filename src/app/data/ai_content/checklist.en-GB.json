@@ -1,0 +1,236 @@
+{
+  "promptVersion": 2,
+  "kind": "checklist",
+  "locale": "en-GB",
+  "translatedFrom": "fr",
+  "items": [
+    {
+      "destination": {
+        "city": "Dublin",
+        "country": "Irlande"
+      },
+      "mobilityType": "erasmus",
+      "provider": "ollama",
+      "model": "qwen3.6:35b",
+      "payload": {
+        "tasks": [
+          {
+            "title": "Check your passport or ID card validity",
+            "category": "admin",
+            "priority": 1,
+            "source_ids": [
+              "fr-passport"
+            ],
+            "description": "Ireland requires an identity document that remains valid throughout your stay. Check the expiry date and, if necessary, book an appointment at your local town hall with a recent photo and proof of address. Check the exact requirements on the French Passport Service website.",
+            "days_before_departure": 120
+          },
+          {
+            "title": "Get a visa if your nationality requires it",
+            "category": "admin",
+            "priority": 1,
+            "source_ids": [
+              "ie-travel-advice"
+            ],
+            "description": "If you are not an EU citizen, you will need to apply for a short-stay visa. Gather your passport, acceptance letter, insurance certificate and the Irish consulate application form, then submit everything at the Paris consulate. Check the visa criteria on the Irish consulate website or the French travel advice site.",
+            "days_before_departure": 120
+          },
+          {
+            "title": "Register with the French citizens abroad registry",
+            "category": "admin",
+            "priority": 2,
+            "source_ids": [
+              "fr-consular-register"
+            ],
+            "description": "To stay informed in an emergency, sign up with the Dublin consulate using the French consulate online form. You will need your passport, Irish address and email. Registration confirmation is processed on the consulate website.",
+            "days_before_departure": 60
+          },
+          {
+            "title": "Declare your stay on the Ariane service",
+            "category": "admin",
+            "priority": 2,
+            "source_ids": [
+              "fr-ariane"
+            ],
+            "description": "The Ariane system allows you to receive security alerts and keep track of your itinerary. Log in to your account, enter the dates, city and study purpose, then confirm. Check the Ariane guide for mandatory fields.",
+            "days_before_departure": 60
+          },
+          {
+            "title": "Finalise the Erasmus learning agreement with your university",
+            "category": "admin",
+            "priority": 1,
+            "source_ids": [
+              "fr-erasmus",
+              "fr-erasmus-agency"
+            ],
+            "description": "Complete the Learning Agreement online, get it signed by your home supervisor and the Irish coordinator. Email the PDF to your university's mobility office. Check the validation requirements on the national Erasmus agency website.",
+            "days_before_departure": 90
+          },
+          {
+            "title": "Submit your Erasmus scholarship application via the national agency",
+            "category": "admin",
+            "priority": 1,
+            "source_ids": [
+              "fr-erasmus-agency",
+              "eu-erasmus-plus"
+            ],
+            "description": "Log in to the Erasmus agency portal, complete the mobility request form and attach the internship agreement or transcript. Send everything before the stated deadline. Consult the scholarship guide on the agency website.",
+            "days_before_departure": 90
+          },
+          {
+            "title": "Check your eligibility for French financial aid while abroad",
+            "category": "admin",
+            "priority": 2,
+            "source_ids": [
+              "fr-grants-abroad",
+              "fr-student-services"
+            ],
+            "description": "Log in to the student services portal to verify the means-tested scholarship criteria and mobility scheme. If you meet the conditions, gather the required documents (transcripts, proof of income). Consult the support guides on the student services website.",
+            "days_before_departure": 90
+          },
+          {
+            "title": "Open a bank account in Ireland or prepare the necessary documents",
+            "category": "finance",
+            "priority": 2,
+            "source_ids": [
+              "eu-bank-account"
+            ],
+            "description": "Find out the requirements for opening a basic account (ID, Irish address, proof of income). You can start the process online or book an appointment at a bank as soon as you arrive. Check the requirements on the bank website or the EU guide on bank accounts.",
+            "days_before_departure": 30
+          },
+          {
+            "title": "Choose a mobile plan suitable for Ireland",
+            "category": "finance",
+            "priority": 3,
+            "source_ids": [
+              "eu-roaming"
+            ],
+            "description": "Compare your French operator's roaming packages with Irish local offers. Subscribe to a SIM card or activate roaming before you leave. Check the EU roaming rules for stay durations and pricing.",
+            "days_before_departure": 30
+          },
+          {
+            "title": "Search and secure your accommodation in Dublin",
+            "category": "housing",
+            "priority": 1,
+            "source_ids": [
+              "ie-study",
+              "ie-third-level"
+            ],
+            "description": "Use university platforms or shared housing sites to find a flat or student residence. Contact the landlord, sign the tenancy agreement and request an accommodation confirmation letter. Keep the contract handy for visa and residency procedures.",
+            "days_before_departure": 90
+          },
+          {
+            "title": "Sign the lease and prepare your arrival paperwork",
+            "category": "housing",
+            "priority": 1,
+            "source_ids": [],
+            "description": "Once you have chosen a place, sign the tenancy agreement, pay the deposit if needed and collect the accommodation confirmation letter. You will need your passport, proof of income and the Erasmus agreement. Store these documents safely in a digital folder.",
+            "days_before_departure": 60
+          },
+          {
+            "title": "Register your address with Irish authorities",
+            "category": "housing",
+            "priority": 2,
+            "source_ids": [
+              "ie-eu-residence"
+            ],
+            "description": "Register your address with Irish authorities promptly after arrival. Check the exact deadline with the immigration office before visiting INIS with your passport, tenancy agreement and university enrolment proof to obtain a residence certificate.",
+            "days_before_departure": 0
+          },
+          {
+            "title": "Get your European Health Insurance Card (EHIC)",
+            "category": "health",
+            "priority": 1,
+            "source_ids": [
+              "fr-ameli-study-abroad",
+              "eu-health-cover"
+            ],
+            "description": "Log in to your Ameli account, request the EHIC and specify your stay in Ireland. Print the card and keep it with your travel documents. Check how to use it in Ireland on the European Health Insurance website.",
+            "days_before_departure": 30
+          },
+          {
+            "title": "Check French social security coverage",
+            "category": "health",
+            "priority": 2,
+            "source_ids": [
+              "fr-cleiss"
+            ],
+            "description": "Confirm that your French social security registration stays active during your exchange. Consult the public service portal or contact your local CPAM to see if you need to declare your stay. Details are available on the French health service website.",
+            "days_before_departure": 30
+          },
+          {
+            "title": "Take out supplementary health insurance if necessary",
+            "category": "health",
+            "priority": 2,
+            "source_ids": [
+              "ie-third-level"
+            ],
+            "description": "Some Irish universities require student health cover. Compare student plans or your French mutual insurer that covers Ireland, then subscribe before you leave. Check your host institution's specific requirements.",
+            "days_before_departure": 30
+          },
+          {
+            "title": "Have a medical check-up if the programme requires it",
+            "category": "health",
+            "priority": 3,
+            "source_ids": [],
+            "description": "If your Erasmus agreement mentions a health exam, book an appointment with your GP, get the required vaccinations and collect the certificate. Send the document to your mobility office. Consult the programme guide for health requirements.",
+            "days_before_departure": 30
+          },
+          {
+            "title": "Apply for your PPS number (Personal Public Service) in Ireland",
+            "category": "practical",
+            "priority": 2,
+            "source_ids": [],
+            "description": "The PPS number is essential for working, opening a bank account or accessing public services. Visit the Social Welfare office with your passport, tenancy agreement and university enrolment proof. Check the required paperwork on the Irish public service website.",
+            "days_before_departure": 14
+          },
+          {
+            "title": "Check recognition of your French driving licence",
+            "category": "practical",
+            "priority": 3,
+            "source_ids": [
+              "eu-driving-licence"
+            ],
+            "description": "In Ireland, your French licence remains valid throughout your study stay. Check if you need to exchange it after a set period with the transport authority. No paperwork is required before you leave.",
+            "days_before_departure": 14
+          },
+          {
+            "title": "Prepare arrival documents for airport checks",
+            "category": "practical",
+            "priority": 2,
+            "source_ids": [],
+            "description": "Print your enrolment confirmation, tenancy agreement, EHIC and visa (if applicable). Keep these papers in a handy folder to show officials on arrival. Check the required document list on the Irish consulate website.",
+            "days_before_departure": 7
+          },
+          {
+            "title": "Plan your journey from the airport to your accommodation",
+            "category": "practical",
+            "priority": 3,
+            "source_ids": [],
+            "description": "Book in advance an Aircoach ticket, taxi or shared ride service for the trip between Dublin airport and your flat. Check schedules and fares on the Irish public transport website. Note the exact drop-off address and driver contact details.",
+            "days_before_departure": 7
+          },
+          {
+            "title": "Register with your host university library",
+            "category": "practical",
+            "priority": 3,
+            "source_ids": [
+              "ie-study"
+            ],
+            "description": "Once you arrive on campus, visit the library desk with your student card and photo ID. Request a reader card to access study resources. Registration details are outlined on the Irish university website.",
+            "days_before_departure": 0
+          },
+          {
+            "title": "Update your CV and prepare internship paperwork if applicable",
+            "category": "practical",
+            "priority": 3,
+            "source_ids": [
+              "eu-erasmus-plus"
+            ],
+            "description": "If your Erasmus includes a placement, draft your English CV, cover letter and professional references. Send them to the Irish internship coordinator for approval. Check your programme requirements on the Erasmus portal.",
+            "days_before_departure": 30
+          }
+        ]
+      }
+    }
+  ]
+}

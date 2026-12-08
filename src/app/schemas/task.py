@@ -2,12 +2,14 @@ import uuid
 from datetime import date
 from typing import Annotated, Literal
 
-from pydantic import Field, computed_field
+from pydantic import Field, computed_field, field_validator
 
 from src.app.schemas.common import StudaFlyBaseModel
 
 TaskCategory = Literal["admin", "finance", "housing", "health", "practical"]
 TaskPriority = Annotated[int, Field(ge=1, le=3)]
+TaskSource = Literal["template", "ai", "custom"]
+ChecklistUpgradeStatus = Literal["upgraded", "unavailable", "nothing_to_replace"]
 
 
 class TaskCreate(StudaFlyBaseModel):
@@ -16,6 +18,11 @@ class TaskCreate(StudaFlyBaseModel):
     category: TaskCategory
     deadline: date | None = None
     priority: TaskPriority = 2
+
+
+class TaskLink(StudaFlyBaseModel):
+    label: str
+    url: str
 
 
 class TaskRead(StudaFlyBaseModel):
@@ -27,6 +34,13 @@ class TaskRead(StudaFlyBaseModel):
     deadline: date | None
     is_completed: bool
     priority: int
+    source: TaskSource | None = None
+    links: list[TaskLink] = []
+
+    @field_validator("links", mode="before")
+    @classmethod
+    def _no_links(cls, value):
+        return value or []
 
     @computed_field(alias="daysUntilDeadline")
     @property
@@ -41,3 +55,9 @@ class TaskUpdate(StudaFlyBaseModel):
     deadline: date | None = None
     priority: TaskPriority | None = None
     is_completed: bool | None = None
+
+
+class ChecklistUpgrade(StudaFlyBaseModel):
+    status: ChecklistUpgradeStatus
+    removed: int
+    added: int

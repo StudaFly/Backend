@@ -15,7 +15,7 @@ async def test_benchmark_destinations_come_from_the_table(db):
 
     destinations = await cli._benchmark_destinations(db, 2)
 
-    assert destinations == [("Berlin", "Germany"), ("Santiago", "Chili")]
+    assert destinations == [("Berlin", "Germany", "DE"), ("Santiago", "Chili", None)]
 
 
 def test_benchmark_command(monkeypatch, capsys, tmp_path):
@@ -23,7 +23,7 @@ def test_benchmark_command(monkeypatch, capsys, tmp_path):
 
     async def fake_destinations(db, count):
         seen["count"] = count
-        return [("Lisbonne", "Portugal")]
+        return [("Lisbonne", "Portugal", "PT")]
 
     async def fake_run(providers, cases, out_dir):
         seen["providers"] = [p.name for p in providers]
@@ -62,5 +62,6 @@ def test_benchmark_command(monkeypatch, capsys, tmp_path):
         ("Lisbonne", "stage", "es", 1),
         ("Lisbonne", "stage", "es", 2),
     ]
+    assert {c.country_code for c in seen["cases"]} == {"PT"}
     output = capsys.readouterr().out
     assert "groq" in output and "1 (100%)" in output

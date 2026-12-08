@@ -27,12 +27,18 @@ async def _stored_tips(db: AsyncSession, destination_id: UUID, locale: str) -> T
         return None
 
 
-async def get_tips(db: AsyncSession, destination_id: UUID, locale: str) -> DestinationTips:
+async def get_tips(
+    db: AsyncSession, destination_id: UUID, locale: str, *, ai_access: bool
+) -> DestinationTips:
     if await db.get(Destination, destination_id) is None:
         raise NotFoundError("Destination not found")
     tips = await _stored_tips(db, destination_id, locale)
     if tips is None:
         return DestinationTips(locale=locale, saving=[], cultural=[])
+    if not ai_access:
+        return DestinationTips(
+            locale=locale, saving=[], cultural=[], ai_locked=bool(tips.saving or tips.cultural)
+        )
     return DestinationTips(locale=locale, saving=tips.saving, cultural=tips.cultural)
 
 
@@ -45,6 +51,8 @@ async def get_daily_tip(
     user_id: UUID,
     mobility_id: UUID,
     locale: str,
+    *,
+    ai_access: bool,
     today: date | None = None,
 ) -> DailyTip:
     destination_id = await db.scalar(
@@ -55,8 +63,10 @@ async def get_daily_tip(
     if destination_id is None:
         raise NotFoundError("Mobility not found")
     tips = await _stored_tips(db, destination_id, locale)
-    if tips is None:
+    if tips is None or not tips.daily:
         return DailyTip(locale=locale, tip=None)
+    if not ai_access:
+        return DailyTip(locale=locale, tip=None, ai_locked=True)
     return DailyTip(
         locale=locale, tip=pick_daily(tips.daily, mobility_id, today or datetime.now(UTC).date())
     )

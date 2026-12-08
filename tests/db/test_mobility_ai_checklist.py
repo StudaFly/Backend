@@ -9,11 +9,16 @@ from sqlalchemy import select
 from src.app.models.task import Task
 from src.app.services import ai_content_service, cache_service
 from src.app.services.ai.errors import AITimeout
-from src.app.services.ai.prompts.checklist import CHECKLIST_PROMPT_VERSION
 from src.app.services.ai.router import AIRouter
 
-from tests.db.ai_fakes import FakeRouter
-from tests.db.factories import auth_headers, make_destination, make_mobility, make_user
+from tests.db.ai_fakes import FakeRouter, store_ai_content, translated_title
+from tests.db.factories import (
+    auth_headers,
+    grant_premium,
+    make_destination,
+    make_mobility,
+    make_user,
+)
 from tests.unit.ai.fakes import checklist_data
 
 DEPARTURE = date.today() + timedelta(days=200)
@@ -32,6 +37,7 @@ def scheduled(monkeypatch):
 
 async def _setup(db, **user_fields):
     student = await make_user(db, **user_fields)
+    await grant_premium(db, student)
     destination = await make_destination(db, city="Lisbonne", country="Portugal", country_code="PT")
     await db.commit()
     return student, destination
@@ -53,29 +59,30 @@ async def _create(api, student, destination, locale=None, departure=DEPARTURE, *
     return response.json()["data"]["id"]
 
 
-async def _tasks(api, student, mobility_id) -> dict[str, dict]:
-    response = await api.get(f"/mobilities/{mobility_id}/tasks", headers=auth_headers(student))
+async def _tasks(api, student, mobility_id, locale=None) -> dict[str, dict]:
+    response = await api.get(
+        f"/mobilities/{mobility_id}/tasks",
+        params={"locale": locale} if locale else None,
+        headers=auth_headers(student),
+    )
     assert response.status_code == 200
     return {t["title"]: t for t in response.json()["data"]}
 
 
 async def test_stored_english_checklist(api, db, scheduled):
     student, destination = await _setup(db)
-    await ai_content_service.store_content(
+    await store_ai_content(
         db,
         kind="checklist",
         destination_id=destination.id,
         locale="en-GB",
         mobility_type="erasmus",
-        prompt_version=CHECKLIST_PROMPT_VERSION,
         payload=checklist_data(20),
-        provider="ollama",
-        model="small",
     )
 
     mobility_id = await _create(api, student, destination, "en-GB")
 
-    tasks = await _tasks(api, student, mobility_id)
+    tasks = await _tasks(api, student, mobility_id, "en-GB")
     assert len(tasks) == 20
     step = tasks["Prepare step 3"]
     assert step["deadline"] == (DEPARTURE - timedelta(days=30)).isoformat()
@@ -88,7 +95,7 @@ async def test_templates_in_the_requested_language_when_ai_is_off(api, db, sched
 
     mobility_id = await _create(api, student, destination, "es")
 
-    tasks = await _tasks(api, student, mobility_id)
+    tasks = await _tasks(api, student, mobility_id, "es")
     assert "Encuentra alojamiento" in tasks
     assert "Trouver un logement" not in tasks
     assert scheduled == []
@@ -159,11 +166,14 @@ async def test_generated_checklist_is_used_and_stored(api, db, scheduled, ai_on,
 
     mobility_id = await _create(api, student, destination, "es")
 
-    assert "Prepare step 0" in await _tasks(api, student, mobility_id)
+    tasks = await _tasks(api, student, mobility_id, "es")
+    assert translated_title("Prepare step 0", "Spanish (Spain)") in tasks
     stored = await ai_content_service.get_content(
         db, kind="checklist", destination_id=destination.id, locale="es", mobility_type="erasmus"
     )
-    assert stored is not None
+    reference = await ai_content_service.reference_of(db, stored)
+    assert reference.locale == "fr"
+    assert reference.payload["tasks"][0]["title"] == "Prepare step 0"
 
 
 async def test_prompt_holds_no_personal_data(api, db, scheduled, ai_on, monkeypatch):

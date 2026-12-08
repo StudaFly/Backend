@@ -2,7 +2,7 @@ from src.app.services.ai.prompts.common import build_system_prompt, place_facts
 from src.app.services.ai.schemas import GuidePayload
 from src.app.services.ai.types import AIRequest
 
-GUIDE_PROMPT_VERSION = 1
+GUIDE_PROMPT_VERSION = 2
 
 _ROLE = (
     "You help students prepare a study or work stay abroad. You write the destination guide "

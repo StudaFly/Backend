@@ -3,6 +3,7 @@
 import json
 
 import pytest
+from src.app.services.ai.prompts.common import STUDENT_CONTEXT
 from src.app.services.ai.prompts.departure_plan import (
     DEPARTURE_PLAN_PROMPT_VERSION,
     build_departure_plan_request,
@@ -11,7 +12,7 @@ from src.app.services.ai.schemas import DeparturePlanPayload
 
 
 def test_prompt_version():
-    assert DEPARTURE_PLAN_PROMPT_VERSION == 1
+    assert DEPARTURE_PLAN_PROMPT_VERSION == 2
 
 
 @pytest.mark.parametrize(
@@ -36,6 +37,7 @@ def test_only_city_country_mobility_type_and_language_are_sent():
     assert request.schema is DeparturePlanPayload
     lines = [line for line in request.user.splitlines() if line.strip()]
     assert lines == [
+        STUDENT_CONTEXT,
         "Destination city: Lisbonne (the name may be written in French)",
         "Destination country: Portugal",
         "Mobility: internship abroad",

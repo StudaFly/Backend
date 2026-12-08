@@ -5,6 +5,7 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import func, select
 from src.app import cli
 from src.app.models.audit_log import AuditLog
+from src.app.models.departure_step_check import DepartureStepCheck
 from src.app.models.document import Document
 from src.app.models.enums import InvitationKind, InvitationStatus, OrgRole, UserStatus
 from src.app.models.invitation import Invitation
@@ -181,6 +182,7 @@ async def test_export_contains_my_data_and_no_secret(api, db, school):
     db.add(
         Task(mobility_id=school.mobilities["madrid"].id, title="Visa", category="admin", priority=1)
     )
+    db.add(DepartureStepCheck(mobility_id=school.mobilities["madrid"].id, step_id="0-abcdef12"))
     await db.commit()
 
     response = await api.get("/users/me/export", headers=auth_headers(student))
@@ -190,6 +192,8 @@ async def test_export_contains_my_data_and_no_secret(api, db, school):
     data = response.json()
     assert data["profile"]["email"] == student.email
     assert data["mobilities"][0]["tasks"][0]["title"] == "Visa"
+    [check] = data["mobilities"][0]["departure_checked_steps"]
+    assert check["step_id"] == "0-abcdef12"
     assert data["notes_written_about_you"] == [
         {
             "organization": "École Démo",

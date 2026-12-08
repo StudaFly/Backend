@@ -106,7 +106,9 @@ def test_guide_content():
         country="Spain",
         locale="en-GB",
         source="ai",
-        sections=[GuideSection(key="culture", title="Culture", content="Friendly people.")],
+        sections=[
+            GuideSection(key="culture", title="Culture", content="Friendly people.", source="ai")
+        ],
     )
     assert g.city == "Madrid"
     assert g.sections[0].title == "Culture"

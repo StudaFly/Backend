@@ -34,6 +34,7 @@ def _make_task(title="Apply for Erasmus", category="admin", deadline=date(2025, 
         deadline=deadline,
         is_completed=False,
         priority=1,
+        content_ref=None,
     )
 
 

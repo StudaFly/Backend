@@ -18,6 +18,7 @@ def checklist_data(count: int = 20) -> dict:
                 "category": CATEGORIES[i % len(CATEGORIES)],
                 "priority": 1 + i % 3,
                 "days_before_departure": 10 * i,
+                "source_ids": [],
             }
             for i in range(count)
         ]

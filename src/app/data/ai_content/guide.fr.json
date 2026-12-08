@@ -1,0 +1,60 @@
+{
+  "promptVersion": 2,
+  "kind": "guide",
+  "locale": "fr",
+  "items": [
+    {
+      "destination": {
+        "city": "Dublin",
+        "country": "Irlande"
+      },
+      "mobilityType": "",
+      "provider": "ollama",
+      "model": "qwen3.6:35b",
+      "payload": {
+        "health": {
+          "title": "Gérer ta santé",
+          "content": "Pour couvrir tes besoins médicaux, tu devras d'abord vérifier si ta carte européenne de santé s'applique à ton statut d'étudiant étranger en Irlande. Si ce n'est pas le cas, souscris une assurance privée adaptée avant ton départ pour éviter toute surprise financière. Une fois sur place, inscrit-toi auprès d'un médecin généraliste local qui pourra te diriger vers les spécialistes si nécessaire. N'oublie pas de faire valider tes vaccins et de rapporter un stock de médicaments prescrits pour les premières semaines."
+        },
+        "culture": {
+          "title": "Vivre en Irlande",
+          "content": "La vie sociale irlandaise tourne autour des pubs et des cafés, où l'on aime discuter, écouter de la musique et partager un bon moment entre amis. L'anglais est la langue courante, mais tu entendras souvent des expressions locales qu'il faut prendre avec bienveillance. Attention aux malentendus liés à l'humour direct et aux horaires de fermeture précoce des commerces le soir. Les Irlandais sont généralement très accueillants, alors n'hésite pas à initier la conversation pour t'intégrer rapidement."
+        },
+        "housing": {
+          "title": "Trouver un logement",
+          "content": "À Dublin, les étudiants logent généralement dans des colocations privées, des résidences universitaires ou des studios meublés en centre-ville. Depuis la France, commence tes recherches très tôt car le marché est tendu et les offres partent rapidement. Fie-toi toujours aux contrats écrits détaillés et vérifie l'identité de ton propriétaire avant de verser le moindre acompte. Demande à ton établissement des recommandations officielles pour sécuriser ton installation sans risque."
+        },
+        "overview": {
+          "title": "Découvrir Dublin",
+          "content": "Dublin est une capitale dynamique au bord de la mer, mêlant histoire riche et ambiance studieuse très ouverte. Tu y trouveras des quartiers verdoyants, des cafés chaleureux et un rythme de vie qui privilégie les échanges et la créativité. L'université t'accueillera dans un environnement où l'anglais est roi, mais où l'irlandais reste fièrement présent dans les rues et les institutions. Prépare-toi à un climat changeant car une bonne veste imperméable sera ton meilleur allié tout au long de ton séjour."
+        },
+        "key_steps": [
+          {
+            "title": "Réserver un logement sécurisé",
+            "timing": "-4 mois",
+            "description": "Lance tes recherches de colocation ou de résidence étudiante dès que ton admission est confirmée."
+          },
+          {
+            "title": "Vérifier la couverture médicale",
+            "timing": "-2 mois",
+            "description": "Confirme la validité de ta carte européenne et complète ton dossier d'assurance avant le départ."
+          },
+          {
+            "title": "Préparer les documents administratifs",
+            "timing": "-6 semaines",
+            "description": "Rassemble ton certificat d'inscription, ton passeport et tes relevés de notes pour ton arrivée en Irlande."
+          },
+          {
+            "title": "S'équiper pour le climat local",
+            "timing": "-3 semaines",
+            "description": "Achète des vêtements imperméables et des couches adaptées aux pluies fréquentes de la côte irlandaise."
+          }
+        ],
+        "transport": {
+          "title": "Se déplacer en ville",
+          "content": "Tu te déplaceras surtout à pied dans le centre, mais le réseau de bus et les trains légers couvrent efficacement toute la métropole. Les étudiants utilisent généralement des cartes de transport rechargeables pour bénéficier de tarifs préférentiels sur l'ensemble du réseau. Pense à vérifier les horaires avant chaque trajet et à éviter les heures de pointe pour voyager plus sereinement. Regroupe tes déplacements en journée pour limiter le nombre de recharges et optimiser ton budget mobilité."
+        }
+      }
+    }
+  ]
+}

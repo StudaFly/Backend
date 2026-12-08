@@ -6,6 +6,7 @@ from src.app.schemas.common import StudaFlyBaseModel
 from src.app.schemas.task import TaskCategory
 
 DeparturePlanSource = Literal["ai", "template"]
+STEP_ID_PATTERN = r"^\d{1,3}-[0-9a-f]{8}$"
 
 
 class DeparturePlanStep(StudaFlyBaseModel):
@@ -15,6 +16,7 @@ class DeparturePlanStep(StudaFlyBaseModel):
     category: TaskCategory
     hours_before_departure: int
     due_at: datetime
+    checked: bool
 
 
 class DeparturePlan(StudaFlyBaseModel):

@@ -9,7 +9,7 @@ from src.app.core.locale import DEFAULT_LOCALE
 from src.app.models.mobility import Mobility
 from src.app.models.task import Task
 from src.app.schemas.task import TaskRead
-from src.app.services import task_generation_service
+from src.app.services import task_generation_service, task_locale_service
 
 
 async def get_timeline(
@@ -33,4 +33,5 @@ async def get_timeline(
         .order_by(Task.deadline.asc().nulls_last(), Task.priority.asc())
     )
     tasks = tasks_result.scalars().all()
+    await task_locale_service.localize_tasks(db, mobility, tasks, locale)
     return [TaskRead.model_validate(t) for t in tasks]

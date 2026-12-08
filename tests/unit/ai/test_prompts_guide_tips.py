@@ -3,6 +3,7 @@
 import json
 
 import pytest
+from src.app.services.ai.prompts.common import STUDENT_CONTEXT
 from src.app.services.ai.prompts.guide import GUIDE_PROMPT_VERSION, build_guide_request
 from src.app.services.ai.prompts.tips import TIPS_PROMPT_VERSION, build_tips_request
 from src.app.services.ai.schemas import GuidePayload, TipsPayload
@@ -14,7 +15,7 @@ BUILDERS = [
 
 
 def test_prompt_versions():
-    assert (GUIDE_PROMPT_VERSION, TIPS_PROMPT_VERSION) == (1, 1)
+    assert (GUIDE_PROMPT_VERSION, TIPS_PROMPT_VERSION) == (2, 2)
 
 
 @pytest.mark.parametrize(("build", "kind", "schema"), BUILDERS)
@@ -40,11 +41,12 @@ def test_only_city_country_and_language_are_sent(build, kind, schema):
     assert request.kind == kind
     assert request.schema is schema
     lines = [line for line in request.user.splitlines() if line.strip()]
-    assert lines[:2] == [
+    assert lines[:3] == [
+        STUDENT_CONTEXT,
         "Destination city: Lisbonne (the name may be written in French)",
         "Destination country: Portugal",
     ]
-    assert len(lines) == 3
+    assert len(lines) == 4
     assert "Mobility" not in request.user
 
 

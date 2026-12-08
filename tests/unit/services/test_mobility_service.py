@@ -40,18 +40,26 @@ async def test_create_generates_parcours_in_same_transaction():
     mock_db = _db(destination)
     generated = [MagicMock(), MagicMock()]
 
-    with patch.object(
-        mobility_service.task_generation_service,
-        "build_tasks",
-        new_callable=AsyncMock,
-        return_value=generated,
-    ) as mock_build:
+    with (
+        patch.object(
+            mobility_service.task_generation_service,
+            "build_tasks",
+            new_callable=AsyncMock,
+            return_value=generated,
+        ) as mock_build,
+        patch.object(
+            mobility_service,
+            "premium_for",
+            new_callable=AsyncMock,
+            return_value=SimpleNamespace(active=True),
+        ),
+    ):
         result = await mobility_service.create(mock_db, USER_ID, PAYLOAD)
 
     mock_db.flush.assert_awaited_once()
     mobility = mock_db.add.call_args.args[0]
     mock_build.assert_awaited_once_with(
-        mock_db, mobility, destination, locale="fr", user_id=USER_ID
+        mock_db, mobility, destination, locale="fr", user_id=USER_ID, ai_access=True
     )
     mock_db.add_all.assert_called_once_with(generated)
     mock_db.commit.assert_awaited_once()

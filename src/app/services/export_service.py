@@ -3,6 +3,7 @@ from datetime import UTC, datetime
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from src.app.models.departure_step_check import DepartureStepCheck
 from src.app.models.destination import Destination
 from src.app.models.document import Document
 from src.app.models.invitation import Invitation
@@ -34,6 +35,11 @@ async def export_user(db: AsyncSession, user: User) -> dict:
             select(Task).where(Task.mobility_id == mobility.id).order_by(Task.deadline, Task.title)
         )
         documents = await db.scalars(select(Document).where(Document.mobility_id == mobility.id))
+        checks = await db.scalars(
+            select(DepartureStepCheck)
+            .where(DepartureStepCheck.mobility_id == mobility.id)
+            .order_by(DepartureStepCheck.checked_at)
+        )
         mobilities.append(
             {
                 "id": str(mobility.id),
@@ -57,6 +63,9 @@ async def export_user(db: AsyncSession, user: User) -> dict:
                 ],
                 "documents": [
                     {"category": d.category, "uploaded_at": _iso(d.uploaded_at)} for d in documents
+                ],
+                "departure_checked_steps": [
+                    {"step_id": c.step_id, "checked_at": _iso(c.checked_at)} for c in checks
                 ],
             }
         )

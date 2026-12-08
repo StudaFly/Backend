@@ -3,6 +3,7 @@ from datetime import date
 from typing import TYPE_CHECKING
 
 from sqlalchemy import Boolean, Date, ForeignKey, Integer, String, Text
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -27,5 +28,8 @@ class Task(Base):
     deadline: Mapped[date | None] = mapped_column(Date, nullable=True)
     is_completed: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     priority: Mapped[int] = mapped_column(Integer, nullable=False)
+    source: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    links: Mapped[list[dict] | None] = mapped_column(JSONB, nullable=True)
+    content_ref: Mapped[str | None] = mapped_column(String(80), nullable=True)
 
     mobility: Mapped["Mobility"] = relationship("Mobility", back_populates="tasks")
