@@ -59,6 +59,11 @@ class User(Base):
     apple_id: Mapped[str | None] = mapped_column(
         String(255), unique=True, nullable=True, index=True
     )
+    # Microsoft account identifier, "{tid}:{oid}": the object ID is only unique within
+    # its Entra tenant, and the email of a Microsoft account can change.
+    microsoft_id: Mapped[str | None] = mapped_column(
+        String(255), unique=True, nullable=True, index=True
+    )
     # Apple refresh token (encrypted) and the client ID it was issued to (bundle ID or
     # Services ID): needed to revoke the token when the account is deleted.
     apple_refresh_token: Mapped[str | None] = mapped_column(Text, nullable=True)
