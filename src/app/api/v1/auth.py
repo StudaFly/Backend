@@ -15,6 +15,7 @@ from src.app.schemas.user import (
     MfaActivationResponse,
     MfaCodeRequest,
     MfaSetupRead,
+    MicrosoftAuthRequest,
     RefreshRequest,
     ResetPasswordRequest,
     UserCreate,
@@ -69,10 +70,10 @@ async def oauth_google(payload: GoogleAuthRequest, db: AsyncSession = Depends(ge
     return ResponseBase(data=auth, message="Login successful")
 
 
-@router.post("/oauth/microsoft")
-async def oauth_microsoft():
-    # TODO: implement like oauth_google
-    raise NotImplementedError
+@router.post("/oauth/microsoft", response_model=ResponseBase[AuthResponse])
+async def oauth_microsoft(payload: MicrosoftAuthRequest, db: AsyncSession = Depends(get_db)):
+    auth = await auth_service.microsoft_login(db, payload)
+    return ResponseBase(data=auth, message="Login successful")
 
 
 @router.post("/oauth/apple", response_model=ResponseBase[AuthResponse])

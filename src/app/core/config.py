@@ -86,6 +86,8 @@ class Settings(BaseSettings):
 
     GOOGLE_CLIENT_ID: str = ""
     GOOGLE_CLIENT_SECRET: str = ""
+    # Microsoft sign-in: Application (client) ID of the Entra ID app registration
+    # (supported accounts: any Entra ID tenant + personal accounts, i.e. tenant "common").
     MICROSOFT_CLIENT_ID: str = ""
     MICROSOFT_CLIENT_SECRET: str = ""
     # Sign in with Apple. Native iOS tokens are issued for the app bundle ID, web ones for

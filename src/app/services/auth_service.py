@@ -29,6 +29,7 @@ from src.app.schemas.user import (
     AppleAuthRequest,
     AuthResponse,
     GoogleAuthRequest,
+    MicrosoftAuthRequest,
     UserCreate,
     UserLogin,
 )
@@ -36,6 +37,7 @@ from src.app.services import (
     apple_oauth_service,
     cache_service,
     google_oauth_service,
+    microsoft_oauth_service,
     user_service,
 )
 
@@ -354,4 +356,60 @@ async def revoke_apple_authorization(user: User) -> None:
     user.apple_token_client_id = None
 
 
-# TODO: Microsoft sign-in, same shape as google_login.
+async def microsoft_login(db: AsyncSession, payload: MicrosoftAuthRequest) -> AuthResponse:
+    identity = await microsoft_oauth_service.verify_id_token(payload.id_token)
+
+    try:
+        user, is_new_user = await _find_or_create_microsoft_user(db, identity)
+    except IntegrityError:
+        # Two simultaneous first sign-ins: the other request created the account.
+        await db.rollback()
+        user, is_new_user = await _find_or_create_microsoft_user(db, identity)
+
+    user.last_login_at = datetime.now(UTC)
+    await db.commit()
+    await db.refresh(user)
+    return await issue_tokens(db, user, is_new_user=is_new_user)
+
+
+async def _find_or_create_microsoft_user(
+    db: AsyncSession, identity: microsoft_oauth_service.MicrosoftIdentity
+) -> tuple[User, bool]:
+    user = await db.scalar(select(User).where(User.microsoft_id == identity.microsoft_id))
+    if user:
+        _ensure_can_sign_in(user)
+        return user, False
+
+    # Any Entra tenant admin can put any address on an account: an unverified email
+    # must neither take over an existing account nor create one in its name.
+    if not identity.email_verified:
+        raise UnauthorizedError(
+            "The email address of this Microsoft account is not verified",
+            code="OAUTH_EMAIL_NOT_VERIFIED",
+        )
+
+    # Same email as an existing account (email/password…): Microsoft verified the
+    # address, so the Microsoft account is linked to it. The password stays valid.
+    user = await db.scalar(select(User).where(func.lower(User.email) == identity.email.lower()))
+    if user:
+        _ensure_can_sign_in(user)
+        user.microsoft_id = identity.microsoft_id
+        user.email_verified = True
+        user.oauth_provider = user.oauth_provider or "microsoft"
+        await db.commit()
+        await db.refresh(user)
+        return user, False
+
+    user = User(
+        email=identity.email,
+        name=identity.name or identity.email.split("@")[0],
+        password_hash=None,
+        account_type=AccountType.STUDENT,
+        email_verified=True,
+        oauth_provider="microsoft",
+        microsoft_id=identity.microsoft_id,
+    )
+    db.add(user)
+    await db.commit()
+    await db.refresh(user)
+    return user, True

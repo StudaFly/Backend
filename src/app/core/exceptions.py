@@ -74,10 +74,10 @@ class ConflictError(StudaFlyException):
 
 
 class UnauthorizedError(StudaFlyException):
-    def __init__(self, message: str = "Authentication required"):
+    def __init__(self, message: str = "Authentication required", code: str = "UNAUTHORIZED"):
         super().__init__(
             message=message,
-            code="UNAUTHORIZED",
+            code=code,
             status_code=status.HTTP_401_UNAUTHORIZED,
             headers={"WWW-Authenticate": "Bearer"},
         )

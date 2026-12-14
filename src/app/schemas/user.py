@@ -90,6 +90,12 @@ class GoogleAuthRequest(StudaFlyBaseModel):
         return self
 
 
+class MicrosoftAuthRequest(StudaFlyBaseModel):
+    """ID token obtained by the client from Microsoft (MSAL, web or mobile)."""
+
+    id_token: str = Field(min_length=1)
+
+
 class AppleAuthRequest(StudaFlyBaseModel):
     """What Sign in with Apple returns to the client (iOS native sheet or web popup)."""
 
